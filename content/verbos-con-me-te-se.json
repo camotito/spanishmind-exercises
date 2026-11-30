@@ -4,6 +4,76 @@
  "descripcion_gramatical": "Verbos con me, te, se",
  "ejercicios": [
   {
+   "tipologia": "T5",
+   "enunciado": "Choose the correct word.",
+   "una_a_una": true,
+   "items": [
+    {
+     "texto_enunciado": "Mi amigo (se/me) levanta tarde.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My friend gets up late."
+    },
+    {
+     "texto_enunciado": "Yo (me/se) ducho antes de trabajar.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "I shower before working."
+    },
+    {
+     "texto_enunciado": "¿A qué hora (te/se) levantas?",
+     "solucion_correcta": [
+      "te"
+     ],
+     "traduccion": "What time do you get up?"
+    },
+    {
+     "texto_enunciado": "Mis amigos (se/te) levantan temprano.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My friends get up early."
+    },
+    {
+     "texto_enunciado": "No tengo ganas de levantar(me/se) temprano.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "I don't feel like getting up early."
+    },
+    {
+     "texto_enunciado": "Mi amigo (me/se) despierta a las siete.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My friend wakes up at seven."
+    },
+    {
+     "texto_enunciado": "Mi amigo (me/se) despierta temprano.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "My friend wakes me up early."
+    },
+    {
+     "texto_enunciado": "Mi amigo (lo/se) llama Tom.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My friend's name is Tom."
+    },
+    {
+     "texto_enunciado": "Yo (lo/se) llamo cada día.",
+     "solucion_correcta": [
+      "lo"
+     ],
+     "traduccion": "I call him every day."
+    }
+   ]
+  },
+  {
    "tipologia": "T2",
    "enunciado": "Look at the pictures and complete the sentences with the verbs from the box.",
    "items": [

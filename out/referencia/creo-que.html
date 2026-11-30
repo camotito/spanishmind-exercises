@@ -157,6 +157,33 @@ input.blank-example { color: var(--text); font-weight: 600; border-bottom-color:
     margin: 24px 0; gap: 12px; }
 #page-indicator { font-family: var(--font-heading); color: var(--secondary); font-size: 1rem; }
 button:disabled { opacity: .4; cursor: default; }
+/* ejercicios "una_a_una": una frase por pantalla (migracion a movil) */
+.pasos .progreso { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 4px 0 8px; }
+.pasos .progreso span { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 99px; transition: width .4s ease; }
+.paso { min-height: 44vh; display: flex; flex-direction: column; justify-content: center; }
+.paso[hidden], .pasos .control[hidden] { display: none; }
+.frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
+.frase .linea { display: block; }
+.trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
+.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+    border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
+.hueco.activo { border-bottom-color: var(--accent); }
+.hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
+.hueco.revelado { border-bottom-color: var(--bad); color: var(--bad); }
+.pasos .opciones { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+button.opcion { min-width: 120px; min-height: 56px; padding: 10px 22px; font-size: 1.25rem; font-weight: 600;
+    background: var(--card); color: var(--secondary); border: 2px solid var(--line); border-bottom-width: 4px;
+    border-radius: 14px; transition: border-color .2s, background .2s, opacity .2s; }
+button.opcion.ok { border-color: var(--ok); background: #eef5ea; color: var(--ok); opacity: 1; }
+button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
+.pasos .escribir { display: flex; gap: 10px; justify-content: center; align-items: center; }
+.pasos .escribir input.blank { font-size: 1.25rem; width: 12ch; text-align: center; }
+.pasos .escribir button { min-width: 56px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
+.fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
+    border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
+.sacude { animation: sacude .35s; }
+@keyframes sacude { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 
 .ref h2 { font-family: var(--font-heading); color: var(--secondary); font-size: 1.25rem; margin-top: 1.6em; }
 .ref h3 { color: var(--primary); font-size: 1rem; margin: 1.4em 0 .3em; }

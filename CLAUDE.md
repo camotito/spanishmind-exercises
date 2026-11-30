@@ -24,6 +24,7 @@ Ver `README.md` para el resumen corto.
 - `grafico_necesario` (bool, por ejercicio): si el gráfico del libro es decorativo (el texto del ítem ya trae todo) se omite el sustituto en texto. Calculado a mano contra el libro real, no con heurística — ver el campo en `ejemplos/*.json`.
 - El ejemplo resuelto (primer ítem ya completado, como en el libro) solo se muestra si el enunciado menciona "example(s)" o `forzar_ejemplo: true`.
 - Paginación: cada tema se sirve como una serie de páginas (una por ejercicio por defecto) navegables con JS client-side, no una sola página larga.
+- **Una frase por pantalla (`"una_a_una": true` en el ejercicio).** Migración a móvil que Javi quiere para todos los ejercicios (30 nov 2026): cada ítem ocupa la pantalla solo, con barra de progreso; una elección `(a/b)` se responde con botones grandes y un hueco libre con campo y ✓. Al acertar pasa solo a la siguiente frase; al fallar, la opción se apaga y se vuelve a intentar (en un hueco libre, al segundo fallo se enseña la solución). Sin ejemplo resuelto ni Check/Show solutions. Cada ítem puede llevar `"traduccion"`, que sale en cursiva bajo la frase. Primer ejercicio migrado: el primero de `verbos-con-me-te-se`. Los demás se migran poniendo la marca y revisándolos en móvil.
 
 ## Convenciones de trabajo
 
