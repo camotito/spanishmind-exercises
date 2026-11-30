@@ -96,8 +96,8 @@
     pcd-los-las: it-him-her
   teoria: [ref-lo-miro]
 - slug: me-miro
-  titulo: "me miro, me levanto"
-  resumen: "<b>me</b> = <i>myself</i>: <b>me miro</b> = <i>I look at myself</i>."
+  titulo: "me miro"
+  resumen: "<b>me miro</b> = <i>I look at myself</i>"
   puntos:
     reflexivo-se: myself-yourself-himself
     reflexividad-sentirse: when-english-doesnt-say-myself
