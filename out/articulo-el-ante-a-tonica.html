@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,7 +202,7 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="articulo-el-ante-a-tonica">
 
 <button class="ghost btn-teoria" onclick="document.getElementById('teoria').showModal()" aria-label="Theory">&#128214;<span class="btn-label"> Theory</span></button>
 <dialog id="teoria" class="teoria">
@@ -228,109 +234,7 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 <button class="teoria-cerrar no-print" onclick="document.getElementById('teoria').close()">&larr; Back to the exercises</button>
 </dialog>
 <h1>El agua, las aguas</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the sentences with the definite article ("el, la, los, las"). Leave the blank empty if no article is needed.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="El" data-hint="" style="width: 4ch" autocomplete="off"> agua de este pozo está helada.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="El" data-hint="" style="width: 4ch" autocomplete="off"> hambre es un problema mundial.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Las" data-hint="" style="width: 5ch" autocomplete="off"> pequeñas alas del colibrí son muy rápidas.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Sabes si <input type="text" class="blank" data-sol="la" data-hint="" style="width: 4ch" autocomplete="off"> árbitra pita el partido de mañana?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="La" data-hint="" style="width: 4ch" autocomplete="off"> almohada de mi cama es muy cómoda.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Las" data-hint="" style="width: 5ch" autocomplete="off"> águilas reales vuelan a gran altura.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Odio <input type="text" class="blank" data-sol="el" data-hint="" style="width: 4ch" autocomplete="off"> álgebra, prefiero la geometría.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La tormenta rompe <input type="text" class="blank" data-sol="el" data-hint="" style="width: 4ch" autocomplete="off"> ancla del barco.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Varios soldados levantan <input type="text" class="blank" data-sol="las" data-hint="" style="width: 5ch" autocomplete="off"> hachas para atacar.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="La" data-hint="" style="width: 4ch" autocomplete="off"> abeja está sobre la flor.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="El" data-hint="" style="width: 4ch" autocomplete="off"> hampa controla los negocios ilegales del puerto.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Siempre escribo mal <input type="text" class="blank" data-sol="la" data-hint="" style="width: 4ch" autocomplete="off"> &quot;a&quot; minúscula en caligrafía.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>En esta época del año no hay <input type="text" class="blank" data-sol="ø" data-hint="" style="width: 4ch" autocomplete="off"> agua suficiente en la presa.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Te atiende <input type="text" class="blank" data-sol="la" data-hint="" style="width: 4ch" autocomplete="off"> amable ama de llaves del palacio.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Las" data-hint="" style="width: 5ch" autocomplete="off"> amapolas rojas crecen salvajes en el campo.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Choose the correct option in each case.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No bebo <select class="blank" data-sol="esta"><option value="">—</option><option>esta</option><option>este</option></select> agua del grifo, sabe a cloro.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Coge <select class="blank" data-sol="aquella"><option value="">—</option><option>aquella</option><option>aquel</option></select> hacha que está apoyada en el árbol.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><select class="blank" data-sol="Esa"><option value="">—</option><option>Esa</option><option>Ese</option></select> área del parque está reservada para los niños.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Mira <select class="blank" data-sol="aquellas"><option value="">—</option><option>aquellas</option><option>aquellos</option></select> alas tan coloridas que tiene esa mariposa.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><select class="blank" data-sol="Esta"><option value="">—</option><option>Esta</option><option>Este</option></select> alma bondadosa siempre ayuda a los más necesitados.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Complete the sentences with the definite article (*el, la, los, las*). Leave the blank empty if no article is needed."><p class="enunciado">Complete the sentences with the definite article ("el, la, los, las"). Leave the blank empty if no article is needed.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="El agua de este pozo está helada." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="El" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> agua de este pozo está helada.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="El hambre es un problema mundial." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="El" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> hambre es un problema mundial.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Las pequeñas alas del colibrí son muy rápidas." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="Las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> pequeñas alas del colibrí son muy rápidas.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="¿Sabes si la árbitra pita el partido de mañana?" hidden><p class="frase"><span class="linea">¿Sabes si <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="la" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> árbitra pita el partido de mañana?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="La almohada de mi cama es muy cómoda." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="La" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> almohada de mi cama es muy cómoda.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="Las águilas reales vuelan a gran altura." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="Las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> águilas reales vuelan a gran altura.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Odio el álgebra, prefiero la geometría." hidden><p class="frase"><span class="linea">Odio <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="el" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> álgebra, prefiero la geometría.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="La tormenta rompe el ancla del barco." hidden><p class="frase"><span class="linea">La tormenta rompe <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="el" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ancla del barco.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="Varios soldados levantan las hachas para atacar." hidden><p class="frase"><span class="linea">Varios soldados levantan <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> hachas para atacar.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="La abeja está sobre la flor." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="La" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> abeja está sobre la flor.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="11" data-es="El hampa controla los negocios ilegales del puerto." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="El" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> hampa controla los negocios ilegales del puerto.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="12" data-es="Siempre escribo mal la &quot;a&quot; minúscula en caligrafía." hidden><p class="frase"><span class="linea">Siempre escribo mal <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="la" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> &quot;a&quot; minúscula en caligrafía.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="13" data-es="En esta época del año no hay ø agua suficiente en la presa." hidden><p class="frase"><span class="linea">En esta época del año no hay <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="ø" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> agua suficiente en la presa.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="14" data-es="Te atiende la amable ama de llaves del palacio." hidden><p class="frase"><span class="linea">Te atiende <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="la" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> amable ama de llaves del palacio.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="15" data-es="Las amapolas rojas crecen salvajes en el campo." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="Las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> amapolas rojas crecen salvajes en el campo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Choose the correct option in each case."><p class="enunciado">Choose the correct option in each case.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="No bebo esta agua del grifo, sabe a cloro." hidden><p class="frase"><span class="linea">No bebo <span class="hueco" data-w="0" data-sol="esta">&nbsp;</span> agua del grifo, sabe a cloro.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">esta</button><button class="opcion" onclick="elegir(this)">este</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Coge aquella hacha que está apoyada en el árbol." hidden><p class="frase"><span class="linea">Coge <span class="hueco" data-w="0" data-sol="aquella">&nbsp;</span> hacha que está apoyada en el árbol.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">aquella</button><button class="opcion" onclick="elegir(this)">aquel</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Esa área del parque está reservada para los niños." hidden><p class="frase"><span class="linea"><span class="hueco" data-w="0" data-sol="Esa">&nbsp;</span> área del parque está reservada para los niños.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">Esa</button><button class="opcion" onclick="elegir(this)">Ese</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Mira aquellas alas tan coloridas que tiene esa mariposa." hidden><p class="frase"><span class="linea">Mira <span class="hueco" data-w="0" data-sol="aquellas">&nbsp;</span> alas tan coloridas que tiene esa mariposa.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">aquellas</button><button class="opcion" onclick="elegir(this)">aquellos</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Esta alma bondadosa siempre ayuda a los más necesitados." hidden><p class="frase"><span class="linea"><span class="hueco" data-w="0" data-sol="Esta">&nbsp;</span> alma bondadosa siempre ayuda a los más necesitados.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">Esta</button><button class="opcion" onclick="elegir(this)">Este</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -413,8 +317,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -480,21 +420,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

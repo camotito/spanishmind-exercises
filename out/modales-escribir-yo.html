@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,62 +202,11 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="modales-escribir-yo">
 
 <button class="ghost btn-teoria" onclick="location.href='referencia/quiero-puedo-tengo-que.html'" aria-label="Theory">&#128214;<span class="btn-label"> Theory</span></button>
 <h1>Escribe: quiero, puedo, necesito, voy a, intento</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Complete each sentence with the right form of a verb from the box.</p><div class="wordbox"><span class="word-chip">querer</span><span class="word-chip">poder</span><span class="word-chip">necesitar</span><span class="word-chip">ir a</span><span class="word-chip">intentar</span></div>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I want to go to the bank.)</em> <input type="text" class="blank" data-sol="quiero" data-hint="" style="width: 8ch" autocomplete="off"> ir al banco.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I need water.)</em> <input type="text" class="blank" data-sol="necesito" data-hint="" style="width: 10ch" autocomplete="off"> agua.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I try to arrive early.)</em> <input type="text" class="blank" data-sol="intento" data-hint="" style="width: 9ch" autocomplete="off"> llegar temprano.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I can come tomorrow.)</em> <input type="text" class="blank" data-sol="puedo" data-hint="" style="width: 7ch" autocomplete="off"> venir mañana.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I&#x27;m going to eat with my friend.)</em> <input type="text" class="blank" data-sol="voy a" data-hint="" style="width: 7ch" autocomplete="off"> comer con mi amigo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I can&#x27;t come today.)</em> No <input type="text" class="blank" data-sol="puedo" data-hint="" style="width: 7ch" autocomplete="off"> venir hoy.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I&#x27;m going to work today.)</em> <input type="text" class="blank" data-sol="voy a" data-hint="" style="width: 7ch" autocomplete="off"> trabajar hoy.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I want to have dinner with my friend.)</em> <input type="text" class="blank" data-sol="quiero" data-hint="" style="width: 8ch" autocomplete="off"> cenar con mi amigo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I need the bill.)</em> <input type="text" class="blank" data-sol="necesito" data-hint="" style="width: 10ch" autocomplete="off"> la cuenta.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(I try to speak Spanish.)</em> <input type="text" class="blank" data-sol="intento" data-hint="" style="width: 9ch" autocomplete="off"> hablar español.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Complete each sentence with the right form of a verb from the box."><p class="enunciado">Complete each sentence with the right form of a verb from the box.</p><div class="wordbox"><span class="word-chip">querer</span><span class="word-chip">poder</span><span class="word-chip">necesitar</span><span class="word-chip">ir a</span><span class="word-chip">intentar</span></div><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="quiero ir al banco." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I want to go to the bank.)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="quiero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ir al banco.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="necesito agua." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I need water.)</em> <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="necesito" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> agua.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="intento llegar temprano." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I try to arrive early.)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="intento" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> llegar temprano.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="puedo venir mañana." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I can come tomorrow.)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="puedo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> venir mañana.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="voy a comer con mi amigo." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I&#x27;m going to eat with my friend.)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="voy a" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> comer con mi amigo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="No puedo venir hoy." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I can&#x27;t come today.)</em> No <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="puedo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> venir hoy.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="voy a trabajar hoy." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I&#x27;m going to work today.)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="voy a" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> trabajar hoy.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="quiero cenar con mi amigo." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I want to have dinner with my friend.)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="quiero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> cenar con mi amigo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="necesito la cuenta." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I need the bill.)</em> <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="necesito" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> la cuenta.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="intento hablar español." hidden><p class="frase"><span class="linea"><em class="hint-paren">(I try to speak Spanish.)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="intento" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> hablar español.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -334,8 +289,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -401,21 +392,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

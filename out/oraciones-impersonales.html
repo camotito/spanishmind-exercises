@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,7 +202,7 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="oraciones-impersonales">
 
 <h1>Aquí se trabaja mucho</h1>
 <div class="page" data-page="0" hidden><section class="ejercicio">
@@ -205,8 +211,8 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
         
         <div class="wordbox"><span class="word-chip">necesitar</span><span class="word-chip">relacionarse</span><span class="word-chip">tener</span><span class="word-chip">vivir</span><span class="word-chip">vivir</span></div>
         <div class="item" data-solved="0">
-            <div class="item-row"><span>En un pueblo pequeño <input type="text" class="blank" data-sol="se vive" data-hint="" style="width: 9ch" autocomplete="off"> mejor. <input type="text" class="blank" data-sol="Se vive" data-hint="" style="width: 9ch" autocomplete="off"> más tranquilo, <input type="text" class="blank" data-sol="se tiene" data-hint="" style="width: 10ch" autocomplete="off"> más tiempo libre, <input type="text" class="blank" data-sol="uno se relaciona / se relaciona uno" data-hint="hint-35" style="width: 18ch" autocomplete="off"> más con la gente y <input type="text" class="blank" data-sol="se necesita" data-hint="" style="width: 13ch" autocomplete="off"> menos dinero.</span></div>
-            <span class="alt-hint" id="hint-35" hidden></span>
+            <div class="item-row"><span>En un pueblo pequeño <input type="text" class="blank" data-sol="se vive" data-hint="" style="width: 9ch" autocomplete="off"> mejor. <input type="text" class="blank" data-sol="Se vive" data-hint="" style="width: 9ch" autocomplete="off"> más tranquilo, <input type="text" class="blank" data-sol="se tiene" data-hint="" style="width: 10ch" autocomplete="off"> más tiempo libre, <input type="text" class="blank" data-sol="uno se relaciona / se relaciona uno" data-hint="hint-2" style="width: 18ch" autocomplete="off"> más con la gente y <input type="text" class="blank" data-sol="se necesita" data-hint="" style="width: 13ch" autocomplete="off"> menos dinero.</span></div>
+            <span class="alt-hint" id="hint-2" hidden></span>
         </div><div class="wordbox"><span class="word-chip">divertirse</span><span class="word-chip">sentirse</span><span class="word-chip">tener</span><span class="word-chip">vivir</span><span class="word-chip">vivir</span></div>
         <div class="item" data-solved="0">
             <div class="item-row"><span>En una gran ciudad <input type="text" class="blank" data-sol="se tiene" data-hint="" style="width: 10ch" autocomplete="off"> más libertad y <input type="text" class="blank" data-sol="se divierte uno" data-hint="" style="width: 17ch" autocomplete="off"> más, aunque a veces <input type="text" class="blank" data-sol="se siente uno" data-hint="" style="width: 15ch" autocomplete="off"> solo. Antes <input type="text" class="blank" data-sol="se vivía" data-hint="" style="width: 10ch" autocomplete="off"> mejor en las ciudades, pero ahora <input type="text" class="blank" data-sol="se vive" data-hint="" style="width: 9ch" autocomplete="off"> bien en todas partes.</span></div>
@@ -218,132 +224,7 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
             <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
             <span class="group-feedback"></span>
         </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Rewrite the sentences starting with one of the expressions from the box.</p><div class="wordbox"><span class="word-chip">se dice</span><span class="word-chip">se espera</span><span class="word-chip">se necesita</span><span class="word-chip">se puede</span><span class="word-chip">se sospechaba</span><span class="word-chip">se suele</span><span class="word-chip">se supone</span><span class="word-chip">se veía</span></div>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Estaba claro que Olga estaba contenta. <input type="text" class="blank blank-wide" data-sol="Se veía que Olga estaba contenta" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>En Chile es costumbre bailar la cueca en las fiestas populares. <input type="text" class="blank blank-wide" data-sol="En Chile se suele bailar la cueca en las fiestas populares" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Alguien dice que Norma no se encuentra bien. <input type="text" class="blank blank-wide" data-sol="Se dice que Norma no se encuentra bien" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Es posible hablar por teléfono desde aquí. <input type="text" class="blank blank-wide" data-sol="Se puede hablar por teléfono desde aquí" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Alguien sospechaba que Andrés había causado la discusión. <input type="text" class="blank blank-wide" data-sol="Se sospechaba que Andrés había causado la discusión" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La gente supone que Nacho es muy inteligente. <input type="text" class="blank blank-wide" data-sol="Se supone que Nacho es muy inteligente" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Para jugar bien al baloncesto no es necesario ser alto. <input type="text" class="blank blank-wide" data-sol="No se necesita ser alto para jugar bien al baloncesto" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Algunas personas esperan que el Presidente hable mañana. <input type="text" class="blank blank-wide" data-sol="Se espera que el Presidente hable mañana" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="2" hidden><section class="ejercicio">
-        <p class="enunciado">Join the two sentences as in the example. Make the necessary changes.</p>
-        
-        <div class="ejemplo"><span class="ejemplo-tag">Example</span><div class="item-row"><span>La gente se equivoca. Es fácil. <input type="text" class="blank blank-example" value="Es fácil equivocarse" style="width: 22ch" readonly tabindex="-1">.</span></div></div>
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No hay que equivocarse. Es importante. <input type="text" class="blank" data-sol="Es importante no equivocarse" data-hint="" style="width: 30ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Hay que ser abiertos. Es mejor. <input type="text" class="blank" data-sol="Es mejor ser abiertos" data-hint="" style="width: 23ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Hay que saber cocinar. Es útil. <input type="text" class="blank" data-sol="Es útil saber cocinar" data-hint="" style="width: 23ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Hay que hacer ejercicio. Es bueno. <input type="text" class="blank" data-sol="Es bueno hacer ejercicio" data-hint="" style="width: 26ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No hay que ser egoísta. Es malo. <input type="text" class="blank" data-sol="Es malo ser egoísta" data-hint="" style="width: 21ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No se puede estudiar con tanto ruido. Es difícil. <input type="text" class="blank blank-wide" data-sol="Es difícil estudiar con tanto ruido" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No se puede salir con este tiempo. Es imposible. <input type="text" class="blank blank-wide" data-sol="Es imposible salir con este tiempo" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="3" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the sentences with the following verbs in the appropriate form: "amanecer", "anochecer", "haber", "hacer", "nevar", "ser".</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Hizo" data-hint="" style="width: 6ch" autocomplete="off"> bastante frío durante la noche.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Hay" data-hint="" style="width: 5ch" autocomplete="off"> que acostarse temprano. Mañana salimos a las siete.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ya <input type="text" class="blank" data-sol="hace" data-hint="" style="width: 6ch" autocomplete="off"> dos meses que no voy a la piscina.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿A qué hora <input type="text" class="blank" data-sol="anochece" data-hint="" style="width: 10ch" autocomplete="off"> en esta parte de México? —Pronto. A las cinco de la tarde.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Abre la ventana. <input type="text" class="blank" data-sol="Hace" data-hint="" style="width: 6ch" autocomplete="off"> calor.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Cuánto tiempo <input type="text" class="blank" data-sol="hace/hacía" data-hint="hint-36" style="width: 7ch" autocomplete="off"> que no nos veíamos?</span></div>
-            <span class="alt-hint" id="hint-36" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Hoy <input type="text" class="blank" data-sol="ha nevado" data-hint="" style="width: 11ch" autocomplete="off"> en la sierra. Las cumbres están blancas.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Es" data-hint="" style="width: 4ch" autocomplete="off"> temprano. Aún no <input type="text" class="blank" data-sol="hay" data-hint="" style="width: 5ch" autocomplete="off"> luz. En invierno <input type="text" class="blank" data-sol="amanece" data-hint="" style="width: 9ch" autocomplete="off"> muy tarde.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+    </section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Rewrite the sentences starting with one of the expressions from the box."><p class="enunciado">Rewrite the sentences starting with one of the expressions from the box.</p><div class="wordbox"><span class="word-chip">se dice</span><span class="word-chip">se espera</span><span class="word-chip">se necesita</span><span class="word-chip">se puede</span><span class="word-chip">se sospechaba</span><span class="word-chip">se suele</span><span class="word-chip">se supone</span><span class="word-chip">se veía</span></div><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Estaba claro que Olga estaba contenta. Se veía que Olga estaba contenta." hidden><p class="frase"><span class="linea">Estaba claro que Olga estaba contenta. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Se veía que Olga estaba contenta" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="En Chile es costumbre bailar la cueca en las fiestas populares. En Chile se suele bailar la cueca en las fiestas populares." hidden><p class="frase"><span class="linea">En Chile es costumbre bailar la cueca en las fiestas populares. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="En Chile se suele bailar la cueca en las fiestas populares" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Alguien dice que Norma no se encuentra bien. Se dice que Norma no se encuentra bien." hidden><p class="frase"><span class="linea">Alguien dice que Norma no se encuentra bien. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Se dice que Norma no se encuentra bien" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Es posible hablar por teléfono desde aquí. Se puede hablar por teléfono desde aquí." hidden><p class="frase"><span class="linea">Es posible hablar por teléfono desde aquí. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Se puede hablar por teléfono desde aquí" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Alguien sospechaba que Andrés había causado la discusión. Se sospechaba que Andrés había causado la discusión." hidden><p class="frase"><span class="linea">Alguien sospechaba que Andrés había causado la discusión. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Se sospechaba que Andrés había causado la discusión" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="La gente supone que Nacho es muy inteligente. Se supone que Nacho es muy inteligente." hidden><p class="frase"><span class="linea">La gente supone que Nacho es muy inteligente. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Se supone que Nacho es muy inteligente" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Para jugar bien al baloncesto no es necesario ser alto. No se necesita ser alto para jugar bien al baloncesto." hidden><p class="frase"><span class="linea">Para jugar bien al baloncesto no es necesario ser alto. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="No se necesita ser alto para jugar bien al baloncesto" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Algunas personas esperan que el Presidente hable mañana. Se espera que el Presidente hable mañana." hidden><p class="frase"><span class="linea">Algunas personas esperan que el Presidente hable mañana. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Se espera que el Presidente hable mañana" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="2" hidden><section class="ejercicio pasos" data-nv="Join the two sentences as in the example. Make the necessary changes."><p class="enunciado">Join the two sentences as in the example. Make the necessary changes.</p><div class="ejemplo"><span class="ejemplo-tag">Example</span><div class="item-row"><span>La gente se equivoca. Es fácil. <input type="text" class="blank blank-example" value="Es fácil equivocarse" style="width: 22ch" readonly tabindex="-1">.</span></div></div><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="No hay que equivocarse. Es importante. Es importante no equivocarse." hidden><p class="frase"><span class="linea">No hay que equivocarse. Es importante. <input type="text" class="hueco" style="width: 29ch" data-w="0" data-sol="Es importante no equivocarse" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Hay que ser abiertos. Es mejor. Es mejor ser abiertos." hidden><p class="frase"><span class="linea">Hay que ser abiertos. Es mejor. <input type="text" class="hueco" style="width: 22ch" data-w="0" data-sol="Es mejor ser abiertos" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Hay que saber cocinar. Es útil. Es útil saber cocinar." hidden><p class="frase"><span class="linea">Hay que saber cocinar. Es útil. <input type="text" class="hueco" style="width: 22ch" data-w="0" data-sol="Es útil saber cocinar" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Hay que hacer ejercicio. Es bueno. Es bueno hacer ejercicio." hidden><p class="frase"><span class="linea">Hay que hacer ejercicio. Es bueno. <input type="text" class="hueco" style="width: 25ch" data-w="0" data-sol="Es bueno hacer ejercicio" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="No hay que ser egoísta. Es malo. Es malo ser egoísta." hidden><p class="frase"><span class="linea">No hay que ser egoísta. Es malo. <input type="text" class="hueco" style="width: 20ch" data-w="0" data-sol="Es malo ser egoísta" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="No se puede estudiar con tanto ruido. Es difícil. Es difícil estudiar con tanto ruido." hidden><p class="frase"><span class="linea">No se puede estudiar con tanto ruido. Es difícil. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Es difícil estudiar con tanto ruido" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="No se puede salir con este tiempo. Es imposible. Es imposible salir con este tiempo." hidden><p class="frase"><span class="linea">No se puede salir con este tiempo. Es imposible. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Es imposible salir con este tiempo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="3" hidden><section class="ejercicio pasos" data-nv="Complete the sentences with the following verbs in the appropriate form: *amanecer*, *anochecer*, *haber*, *hacer*, *nevar*, *ser*."><p class="enunciado">Complete the sentences with the following verbs in the appropriate form: "amanecer", "anochecer", "haber", "hacer", "nevar", "ser".</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Hizo bastante frío durante la noche." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Hizo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> bastante frío durante la noche.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Hay que acostarse temprano. Mañana salimos a las siete." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="Hay" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> que acostarse temprano. Mañana salimos a las siete.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Ya hace dos meses que no voy a la piscina." hidden><p class="frase"><span class="linea">Ya <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="hace" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> dos meses que no voy a la piscina.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="—¿A qué hora anochece en esta parte de México? —Pronto. A las cinco de la tarde." hidden><p class="frase"><span class="linea">—¿A qué hora <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="anochece" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en esta parte de México? —Pronto. A las cinco de la tarde.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Abre la ventana. Hace calor." hidden><p class="frase"><span class="linea">Abre la ventana. <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Hace" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> calor.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="¿Cuánto tiempo hace que no nos veíamos?" hidden><p class="frase"><span class="linea">¿Cuánto tiempo <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="hace/hacía" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> que no nos veíamos?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Hoy ha nevado en la sierra. Las cumbres están blancas." hidden><p class="frase"><span class="linea">Hoy <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="ha nevado" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en la sierra. Las cumbres están blancas.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Es temprano. Aún no hay luz. En invierno amanece muy tarde." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="Es" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> temprano. Aún no <input type="text" class="hueco" style="width: 4ch" data-w="1" data-sol="hay" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> luz. En invierno <input type="text" class="hueco" style="width: 8ch" data-w="2" data-sol="amanece" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> muy tarde.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -426,8 +307,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -493,21 +410,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

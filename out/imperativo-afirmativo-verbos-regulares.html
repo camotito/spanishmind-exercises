@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,123 +202,10 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="imperativo-afirmativo-verbos-regulares">
 
 <h1>Abre la ventana</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Write the doctor&#x27;s advice. Use the verbs from the box.</p><div class="wordbox"><span class="word-chip">andar</span><span class="word-chip">beber</span><span class="word-chip">comer</span><span class="word-chip">descansar</span><span class="word-chip">practicar</span></div>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Practica" data-hint="" style="width: 10ch" autocomplete="off"> algún deporte.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Descansa" data-hint="" style="width: 10ch" autocomplete="off"> después de las comidas.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Come" data-hint="" style="width: 6ch" autocomplete="off"> mucha fruta.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Bebe" data-hint="" style="width: 6ch" autocomplete="off"> mucha agua.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Anda" data-hint="" style="width: 6ch" autocomplete="off"> dos kilómetros al día.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">What would you say in each case?</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a un amigo)</em> Están llamando. <em class="hint-paren">(Abrir)</em> <input type="text" class="blank" data-sol="Abre" data-hint="" style="width: 6ch" autocomplete="off"> la puerta, por favor.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a unos niños)</em> <em class="hint-paren">(Cruzar)</em> <input type="text" class="blank" data-sol="Cruzad" data-hint="" style="width: 8ch" autocomplete="off"> por el paso de cebra.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a unos amigos)</em> La paella está riquísima. <em class="hint-paren">(Comer)</em> <input type="text" class="blank" data-sol="Comed" data-hint="" style="width: 7ch" autocomplete="off"> más.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a un amigo)</em> <em class="hint-paren">(Hablar)</em> <input type="text" class="blank" data-sol="Habla" data-hint="" style="width: 7ch" autocomplete="off"> más bajo. No soy sorda.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a alguien de su familia)</em> <em class="hint-paren">(Bajar)</em> <input type="text" class="blank" data-sol="Baja" data-hint="" style="width: 6ch" autocomplete="off"> la televisión. Está muy alta.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a un amigo)</em> </span></div><div class="item-row"><span>–¿Puedo llamar por teléfono? </span></div><div class="item-row"><span>–Sí, por supuesto. <em class="hint-paren">(Llamar)</em> <input type="text" class="blank" data-sol="Llama" data-hint="" style="width: 7ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a un niño)</em> </span></div><div class="item-row"><span>–¿Puedo comer otro pastel? </span></div><div class="item-row"><span>–Sí, claro. <em class="hint-paren">(Comer)</em> <input type="text" class="blank" data-sol="Come" data-hint="" style="width: 6ch" autocomplete="off"> todos los que quieras.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a unos señores mayores)</em> </span></div><div class="item-row"><span>–¿Podemos pasar? </span></div><div class="item-row"><span>–Sí, <em class="hint-paren">(pasar)</em> <input type="text" class="blank" data-sol="pasen" data-hint="" style="width: 7ch" autocomplete="off"> ustedes, por favor.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a unos desconocidos)</em> <em class="hint-paren">(Cruzar)</em> <input type="text" class="blank" data-sol="Crucen" data-hint="" style="width: 8ch" autocomplete="off"> por aquí; es más seguro.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(a unos clientes)</em> <em class="hint-paren">(Pagar)</em> <input type="text" class="blank" data-sol="Paguen" data-hint="" style="width: 8ch" autocomplete="off"> en la caja, por favor.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="2" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the following announcements. Use the verbs in parentheses.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>«Mes del ahorro en Supermás. <em class="hint-paren">(Comprar)</em> <input type="text" class="blank" data-sol="Compre" data-hint="" style="width: 8ch" autocomplete="off"> dos y <em class="hint-paren">(pagar)</em> <input type="text" class="blank" data-sol="pague" data-hint="" style="width: 7ch" autocomplete="off"> uno.»</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>«<em class="hint-paren">(Visitar)</em> <input type="text" class="blank" data-sol="Visite" data-hint="" style="width: 8ch" autocomplete="off"> Andalucía. <em class="hint-paren">(Recorrer)</em> <input type="text" class="blank" data-sol="Recorra" data-hint="" style="width: 9ch" autocomplete="off"> sus ciudades y sus pueblos. <em class="hint-paren">(Descansar)</em> <input type="text" class="blank" data-sol="Descanse" data-hint="" style="width: 10ch" autocomplete="off"> en sus playas. <em class="hint-paren">(Vivir)</em> <input type="text" class="blank" data-sol="Viva" data-hint="" style="width: 6ch" autocomplete="off"> unos días mágicos.»</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>«Restaurante Nuevo Mundo. Algo nuevo para usted. <em class="hint-paren">(Comer)</em> <input type="text" class="blank" data-sol="Coma" data-hint="" style="width: 6ch" autocomplete="off"> en un ambiente especial y <em class="hint-paren">(disfrutar)</em> <input type="text" class="blank" data-sol="disfrute" data-hint="" style="width: 10ch" autocomplete="off"> de un espectáculo inolvidable. <em class="hint-paren">(Ver)</em> <input type="text" class="blank" data-sol="Vea" data-hint="" style="width: 5ch" autocomplete="off"> las mejores actuaciones de América Latina.»</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>«¿Te gustaría hablar español? <em class="hint-paren">(Estudiar)</em> <input type="text" class="blank" data-sol="Estudia" data-hint="" style="width: 9ch" autocomplete="off"> con el revolucionario método Naturalia y <em class="hint-paren">(aprender)</em> <input type="text" class="blank" data-sol="aprende" data-hint="" style="width: 9ch" autocomplete="off"> español en diez meses.»</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>«¿No conoce usted América Latina? <em class="hint-paren">(Enviar)</em> <input type="text" class="blank" data-sol="Envíe" data-hint="" style="width: 7ch" autocomplete="off"> una etiqueta de leche CAM a Radio Central. <em class="hint-paren">(Participar)</em> <input type="text" class="blank" data-sol="Participe" data-hint="" style="width: 11ch" autocomplete="off"> en nuestro concurso y <em class="hint-paren">(ganar)</em> <input type="text" class="blank" data-sol="gane" data-hint="" style="width: 6ch" autocomplete="off"> un viaje a Perú para dos personas.»</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Write the doctor&#x27;s advice. Use the verbs from the box."><p class="enunciado">Write the doctor&#x27;s advice. Use the verbs from the box.</p><div class="wordbox"><span class="word-chip">andar</span><span class="word-chip">beber</span><span class="word-chip">comer</span><span class="word-chip">descansar</span><span class="word-chip">practicar</span></div><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Practica algún deporte." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="Practica" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> algún deporte.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Descansa después de las comidas." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="Descansa" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> después de las comidas.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Come mucha fruta." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Come" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> mucha fruta.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Bebe mucha agua." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Bebe" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> mucha agua.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Anda dos kilómetros al día." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Anda" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> dos kilómetros al día.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="What would you say in each case?"><p class="enunciado">What would you say in each case?</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Están llamando. Abre la puerta, por favor." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a un amigo)</em> Están llamando. <em class="hint-paren">(Abrir)</em> <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Abre" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> la puerta, por favor.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Cruzad por el paso de cebra." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a unos niños)</em> <em class="hint-paren">(Cruzar)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="Cruzad" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> por el paso de cebra.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="La paella está riquísima. Comed más." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a unos amigos)</em> La paella está riquísima. <em class="hint-paren">(Comer)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="Comed" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> más.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Habla más bajo. No soy sorda." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a un amigo)</em> <em class="hint-paren">(Hablar)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="Habla" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> más bajo. No soy sorda.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Baja la televisión. Está muy alta." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a alguien de su familia)</em> <em class="hint-paren">(Bajar)</em> <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Baja" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> la televisión. Está muy alta.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="–¿Puedo llamar por teléfono? –Sí, por supuesto. Llama." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a un amigo)</em> </span><span class="linea">–¿Puedo llamar por teléfono? </span><span class="linea">–Sí, por supuesto. <em class="hint-paren">(Llamar)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="Llama" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="–¿Puedo comer otro pastel? –Sí, claro. Come todos los que quieras." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a un niño)</em> </span><span class="linea">–¿Puedo comer otro pastel? </span><span class="linea">–Sí, claro. <em class="hint-paren">(Comer)</em> <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Come" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> todos los que quieras.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="–¿Podemos pasar? –Sí, pasen ustedes, por favor." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a unos señores mayores)</em> </span><span class="linea">–¿Podemos pasar? </span><span class="linea">–Sí, <em class="hint-paren">(pasar)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="pasen" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ustedes, por favor.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="Crucen por aquí; es más seguro." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a unos desconocidos)</em> <em class="hint-paren">(Cruzar)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="Crucen" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> por aquí; es más seguro.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="Paguen en la caja, por favor." hidden><p class="frase"><span class="linea"><em class="hint-paren">(a unos clientes)</em> <em class="hint-paren">(Pagar)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="Paguen" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en la caja, por favor.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="2" hidden><section class="ejercicio pasos" data-nv="Complete the following announcements. Use the verbs in parentheses."><p class="enunciado">Complete the following announcements. Use the verbs in parentheses.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="«Mes del ahorro en Supermás. Compre dos y pague uno.»" hidden><p class="frase"><span class="linea">«Mes del ahorro en Supermás. <em class="hint-paren">(Comprar)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="Compre" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> dos y <em class="hint-paren">(pagar)</em> <input type="text" class="hueco" style="width: 6ch" data-w="1" data-sol="pague" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> uno.»</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="« Visite Andalucía. Recorra sus ciudades y sus pueblos. Descanse en sus playas. Viva unos días mágicos.»" hidden><p class="frase"><span class="linea">«<em class="hint-paren">(Visitar)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="Visite" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> Andalucía. <em class="hint-paren">(Recorrer)</em> <input type="text" class="hueco" style="width: 8ch" data-w="1" data-sol="Recorra" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> sus ciudades y sus pueblos. <em class="hint-paren">(Descansar)</em> <input type="text" class="hueco" style="width: 9ch" data-w="2" data-sol="Descanse" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en sus playas. <em class="hint-paren">(Vivir)</em> <input type="text" class="hueco" style="width: 5ch" data-w="3" data-sol="Viva" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> unos días mágicos.»</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="3" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="«Restaurante Nuevo Mundo. Algo nuevo para usted. Coma en un ambiente especial y disfrute de un espectáculo inolvidable. Vea las mejores actuaciones de América Latina.»" hidden><p class="frase"><span class="linea">«Restaurante Nuevo Mundo. Algo nuevo para usted. <em class="hint-paren">(Comer)</em> <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="Coma" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en un ambiente especial y <em class="hint-paren">(disfrutar)</em> <input type="text" class="hueco" style="width: 9ch" data-w="1" data-sol="disfrute" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> de un espectáculo inolvidable. <em class="hint-paren">(Ver)</em> <input type="text" class="hueco" style="width: 4ch" data-w="2" data-sol="Vea" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> las mejores actuaciones de América Latina.»</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="«¿Te gustaría hablar español? Estudia con el revolucionario método Naturalia y aprende español en diez meses.»" hidden><p class="frase"><span class="linea">«¿Te gustaría hablar español? <em class="hint-paren">(Estudiar)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="Estudia" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> con el revolucionario método Naturalia y <em class="hint-paren">(aprender)</em> <input type="text" class="hueco" style="width: 8ch" data-w="1" data-sol="aprende" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> español en diez meses.»</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="«¿No conoce usted América Latina? Envíe una etiqueta de leche CAM a Radio Central. Participe en nuestro concurso y gane un viaje a Perú para dos personas.»" hidden><p class="frase"><span class="linea">«¿No conoce usted América Latina? <em class="hint-paren">(Enviar)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="Envíe" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> una etiqueta de leche CAM a Radio Central. <em class="hint-paren">(Participar)</em> <input type="text" class="hueco" style="width: 10ch" data-w="1" data-sol="Participe" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en nuestro concurso y <em class="hint-paren">(ganar)</em> <input type="text" class="hueco" style="width: 5ch" data-w="2" data-sol="gane" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> un viaje a Perú para dos personas.»</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -395,8 +288,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -462,21 +391,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

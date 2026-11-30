@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,147 +202,10 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="pronombres-complemento-directo">
 
 <h1>Te amo</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Complete with "lo", "la", "los" or "las".</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde está Andrés? No <input type="text" class="blank" data-sol="lo" data-hint="" style="width: 4ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde están las cucharas? No <input type="text" class="blank" data-sol="las" data-hint="" style="width: 5ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde están tus amigos? No <input type="text" class="blank" data-sol="los" data-hint="" style="width: 5ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde está el teléfono? No <input type="text" class="blank" data-sol="lo" data-hint="" style="width: 4ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde está Julia? No <input type="text" class="blank" data-sol="la" data-hint="" style="width: 4ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde están tus padres? No <input type="text" class="blank" data-sol="los" data-hint="" style="width: 5ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde está la entrada? No <input type="text" class="blank" data-sol="la" data-hint="" style="width: 4ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Dónde están las naranjas? No <input type="text" class="blank" data-sol="las" data-hint="" style="width: 5ch" autocomplete="off"> veo.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Complete with "me", "te", "lo"...</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="te" data-hint="" style="width: 4ch" autocomplete="off"> conozco. Tú eres amigo de Ana.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="los" data-hint="" style="width: 5ch" autocomplete="off"> conozco. Ellos son los padres de Jesús.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="los" data-hint="" style="width: 5ch" autocomplete="off"> conozco. Ellos son compañeros de Ramón.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="la" data-hint="" style="width: 4ch" autocomplete="off"> conozco. Ella es la madre de Rosario.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="las" data-hint="" style="width: 5ch" autocomplete="off"> conozco. Ellas son las tías de Pepe.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="las" data-hint="" style="width: 5ch" autocomplete="off"> conozco. Ellas son amigas de Raquel.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="lo" data-hint="" style="width: 4ch" autocomplete="off"> conozco. Él es el padre de Pedro.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yo <input type="text" class="blank" data-sol="te" data-hint="" style="width: 4ch" autocomplete="off"> conozco. Tú vives en la calle Arenal.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="2" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the answers with "me", "te", "lo"... and the verb.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Amas a Luis? </span></div><div class="item-row"><span>–Sí, <input type="text" class="blank" data-sol="lo amo" data-hint="" style="width: 8ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Quieres esta foto? </span></div><div class="item-row"><span>–No, <input type="text" class="blank" data-sol="no la quiero" data-hint="" style="width: 14ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Tienes el periódico? </span></div><div class="item-row"><span>–No, <input type="text" class="blank" data-sol="no lo tengo" data-hint="" style="width: 13ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Me quieres, mamá? </span></div><div class="item-row"><span>–Sí, <input type="text" class="blank" data-sol="te quiero" data-hint="" style="width: 11ch" autocomplete="off"> mucho.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Ves mis zapatillas? </span></div><div class="item-row"><span>–No, <input type="text" class="blank" data-sol="no las veo" data-hint="" style="width: 12ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Me recuerdas? </span></div><div class="item-row"><span>–Sí, <input type="text" class="blank" data-sol="te recuerdo" data-hint="" style="width: 13ch" autocomplete="off">. Tú eres Julián.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Ves mucho a Pepe y a Luisa? </span></div><div class="item-row"><span>–Sí, <input type="text" class="blank" data-sol="los veo" data-hint="" style="width: 9ch" autocomplete="off"> mucho.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Te quiere Elena? </span></div><div class="item-row"><span>–No, <input type="text" class="blank" data-sol="no me quiere" data-hint="" style="width: 14ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Conoces a los Sres. Pardo? </span></div><div class="item-row"><span>–No, <input type="text" class="blank" data-sol="no los conozco" data-hint="" style="width: 16ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Te conocen en esta tienda? </span></div><div class="item-row"><span>–Sí, <input type="text" class="blank" data-sol="me conocen" data-hint="" style="width: 12ch" autocomplete="off"> mucho.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Complete with *lo*, *la*, *los* or *las*."><p class="enunciado">Complete with "lo", "la", "los" or "las".</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="¿Dónde está Andrés? No lo veo." hidden><p class="frase"><span class="linea">¿Dónde está Andrés? No <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="lo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="¿Dónde están las cucharas? No las veo." hidden><p class="frase"><span class="linea">¿Dónde están las cucharas? No <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="¿Dónde están tus amigos? No los veo." hidden><p class="frase"><span class="linea">¿Dónde están tus amigos? No <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="los" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="¿Dónde está el teléfono? No lo veo." hidden><p class="frase"><span class="linea">¿Dónde está el teléfono? No <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="lo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="¿Dónde está Julia? No la veo." hidden><p class="frase"><span class="linea">¿Dónde está Julia? No <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="la" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="¿Dónde están tus padres? No los veo." hidden><p class="frase"><span class="linea">¿Dónde están tus padres? No <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="los" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="¿Dónde está la entrada? No la veo." hidden><p class="frase"><span class="linea">¿Dónde está la entrada? No <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="la" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="¿Dónde están las naranjas? No las veo." hidden><p class="frase"><span class="linea">¿Dónde están las naranjas? No <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> veo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Complete with *me*, *te*, *lo*..."><p class="enunciado">Complete with "me", "te", "lo"...</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Yo te conozco. Tú eres amigo de Ana." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="te" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Tú eres amigo de Ana.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Yo los conozco. Ellos son los padres de Jesús." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="los" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Ellos son los padres de Jesús.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Yo los conozco. Ellos son compañeros de Ramón." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="los" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Ellos son compañeros de Ramón.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Yo la conozco. Ella es la madre de Rosario." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="la" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Ella es la madre de Rosario.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Yo las conozco. Ellas son las tías de Pepe." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Ellas son las tías de Pepe.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="Yo las conozco. Ellas son amigas de Raquel." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 4ch" data-w="0" data-sol="las" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Ellas son amigas de Raquel.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Yo lo conozco. Él es el padre de Pedro." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="lo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Él es el padre de Pedro.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Yo te conozco. Tú vives en la calle Arenal." hidden><p class="frase"><span class="linea">Yo <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="te" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> conozco. Tú vives en la calle Arenal.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="2" hidden><section class="ejercicio pasos" data-nv="Complete the answers with *me*, *te*, *lo*... and the verb."><p class="enunciado">Complete the answers with "me", "te", "lo"... and the verb.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="–¿Amas a Luis? –Sí, lo amo." hidden><p class="frase"><span class="linea">–¿Amas a Luis? </span><span class="linea">–Sí, <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="lo amo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="–¿Quieres esta foto? –No, no la quiero." hidden><p class="frase"><span class="linea">–¿Quieres esta foto? </span><span class="linea">–No, <input type="text" class="hueco" style="width: 13ch" data-w="0" data-sol="no la quiero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="–¿Tienes el periódico? –No, no lo tengo." hidden><p class="frase"><span class="linea">–¿Tienes el periódico? </span><span class="linea">–No, <input type="text" class="hueco" style="width: 12ch" data-w="0" data-sol="no lo tengo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="–¿Me quieres, mamá? –Sí, te quiero mucho." hidden><p class="frase"><span class="linea">–¿Me quieres, mamá? </span><span class="linea">–Sí, <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="te quiero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> mucho.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="–¿Ves mis zapatillas? –No, no las veo." hidden><p class="frase"><span class="linea">–¿Ves mis zapatillas? </span><span class="linea">–No, <input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="no las veo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="–¿Me recuerdas? –Sí, te recuerdo. Tú eres Julián." hidden><p class="frase"><span class="linea">–¿Me recuerdas? </span><span class="linea">–Sí, <input type="text" class="hueco" style="width: 12ch" data-w="0" data-sol="te recuerdo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">. Tú eres Julián.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="–¿Ves mucho a Pepe y a Luisa? –Sí, los veo mucho." hidden><p class="frase"><span class="linea">–¿Ves mucho a Pepe y a Luisa? </span><span class="linea">–Sí, <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="los veo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> mucho.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="–¿Te quiere Elena? –No, no me quiere." hidden><p class="frase"><span class="linea">–¿Te quiere Elena? </span><span class="linea">–No, <input type="text" class="hueco" style="width: 13ch" data-w="0" data-sol="no me quiere" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="–¿Conoces a los Sres. Pardo? –No, no los conozco." hidden><p class="frase"><span class="linea">–¿Conoces a los Sres. Pardo? </span><span class="linea">–No, <input type="text" class="hueco" style="width: 15ch" data-w="0" data-sol="no los conozco" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="–¿Te conocen en esta tienda? –Sí, me conocen mucho." hidden><p class="frase"><span class="linea">–¿Te conocen en esta tienda? </span><span class="linea">–Sí, <input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="me conocen" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> mucho.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -419,8 +288,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -486,21 +391,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

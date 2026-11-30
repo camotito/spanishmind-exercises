@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,178 +202,10 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="adverbios-de-tiempo-2">
 
 <h1>Ya, todavía, aún</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the sentences with "todavía", "aún", or "ya no".</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No puedes irte. <input type="text" class="blank" data-sol="Todavía/Aún" data-hint="hint-1" style="width: 9ch" autocomplete="off"> te necesito.</span></div>
-            <span class="alt-hint" id="hint-1" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Está Berta? —No, <input type="text" class="blank" data-sol="ya no" data-hint="" style="width: 7ch" autocomplete="off"> vive aquí.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Sigues jugando al tenis? —Sí, <input type="text" class="blank" data-sol="todavía/aún" data-hint="hint-2" style="width: 9ch" autocomplete="off"> juego de vez en cuando.</span></div>
-            <span class="alt-hint" id="hint-2" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Vas a la oficina? —No, <input type="text" class="blank" data-sol="todavía/aún" data-hint="hint-3" style="width: 9ch" autocomplete="off"> estoy de vacaciones.</span></div>
-            <span class="alt-hint" id="hint-3" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Puedes irte. <input type="text" class="blank" data-sol="Ya no" data-hint="" style="width: 7ch" autocomplete="off"> te necesito.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Me dejas la bici, Manuel? —Lo siento, <input type="text" class="blank" data-sol="ya no" data-hint="" style="width: 7ch" autocomplete="off"> tengo bici. Se me rompió.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Sigue estudiando griego? —Sí, <input type="text" class="blank" data-sol="todavía/aún" data-hint="hint-4" style="width: 9ch" autocomplete="off"> lo estudio. Me encanta.</span></div>
-            <span class="alt-hint" id="hint-4" hidden></span>
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Read the answers and write the questions.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿<input type="text" class="blank" data-sol="¿Se conocen ya ustedes?" data-hint="" style="width: 25ch" autocomplete="off">? —Sí, ya nos conocemos.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿<input type="text" class="blank" data-sol="¿Lo sabes ya?/¿Ya lo sabes?" data-hint="hint-5" style="width: 15ch" autocomplete="off">? —Sí, ya lo sé.</span></div>
-            <span class="alt-hint" id="hint-5" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿<input type="text" class="blank" data-sol="¿Ha llegado ya Paloma?" data-hint="" style="width: 24ch" autocomplete="off">? —No, aún no ha llegado Paloma.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿<input type="text" class="blank" data-sol="¿Han empezado ya las clases?" data-hint="" style="width: 30ch" autocomplete="off">? —No, todavía no hemos empezado las clases.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿<input type="text" class="blank" data-sol="¿Está lista ya la comida?/¿Está ya lista la comida?" data-hint="hint-6" style="width: 27ch" autocomplete="off">? —No, la comida no está lista todavía.</span></div>
-            <span class="alt-hint" id="hint-6" hidden></span>
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="2" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the sentences with "ya", "todavía no" / "aún no".</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Estoy esperando a Lidia desde las seis, pero <input type="text" class="blank" data-sol="todavía no/aún no" data-hint="hint-7" style="width: 12ch" autocomplete="off"> ha llegado.</span></div>
-            <span class="alt-hint" id="hint-7" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Venid. <input type="text" class="blank" data-sol="Ya" data-hint="" style="width: 4ch" autocomplete="off"> han abierto las puertas.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Qué quieres estudiar? —<input type="text" class="blank" data-sol="Todavía no/Aún no" data-hint="hint-8" style="width: 12ch" autocomplete="off"> lo sé.</span></div>
-            <span class="alt-hint" id="hint-8" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Sabes que Lorenzo se marcha a Chile? —Sí, <input type="text" class="blank" data-sol="ya" data-hint="" style="width: 4ch" autocomplete="off"> lo sé.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Has leído <input type="text" class="blank" data-sol="Ya" data-hint="" style="width: 4ch" autocomplete="off"> el fichero que te mandé? —No, <input type="text" class="blank" data-sol="todavía no/aún no" data-hint="hint-9" style="width: 12ch" autocomplete="off"> lo he abierto.</span></div>
-            <span class="alt-hint" id="hint-9" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿<input type="text" class="blank" data-sol="Todavía no/Aún no" data-hint="hint-10" style="width: 12ch" autocomplete="off"> has pagado el alquiler? Se va a enfadar el casero.</span></div>
-            <span class="alt-hint" id="hint-10" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Ha vuelto <input type="text" class="blank" data-sol="ya" data-hint="" style="width: 4ch" autocomplete="off"> Pilar de México? —No, <input type="text" class="blank" data-sol="todavía no/aún no" data-hint="hint-11" style="width: 12ch" autocomplete="off"> ha vuelto.</span></div>
-            <span class="alt-hint" id="hint-11" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Ya" data-hint="" style="width: 4ch" autocomplete="off"> sé dónde está Viña. Me lo ha dicho Tomás.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="3" hidden><section class="ejercicio">
-        <p class="enunciado">Rewrite the sentences with "ya". Make the necessary changes.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Puedes llamar a partir de ahora. <input type="text" class="blank" data-sol="Puedes llamar ya" data-hint="" style="width: 18ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Dentro de unos días te llamaremos. <input type="text" class="blank" data-sol="Ya te llamaremos" data-hint="" style="width: 18ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No creo que venga ahora. <input type="text" class="blank" data-sol="Ya no creo que venga/No creo que venga ya" data-hint="hint-12" style="width: 22ch" autocomplete="off">.</span></div>
-            <span class="alt-hint" id="hint-12" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Te diré algo más adelante. <input type="text" class="blank" data-sol="Ya te diré algo" data-hint="" style="width: 17ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¡Ahora lo entiendo! <input type="text" class="blank" data-sol="¡Ya lo entiendo!" data-hint="" style="width: 18ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Hablaremos otro día. <input type="text" class="blank" data-sol="Ya hablaremos" data-hint="" style="width: 15ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>A partir de ahora podemos comprar las entradas. <input type="text" class="blank blank-wide" data-sol="Ya podemos comprar las entradas" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Os contestaré más adelante. <input type="text" class="blank" data-sol="Ya os contestaré" data-hint="" style="width: 18ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ahora hay que irse. <input type="text" class="blank" data-sol="Hay que irse ya/Ya hay que irse" data-hint="hint-13" style="width: 17ch" autocomplete="off">.</span></div>
-            <span class="alt-hint" id="hint-13" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Hará buen tiempo más adelante. <input type="text" class="blank" data-sol="Ya hará buen tiempo" data-hint="" style="width: 21ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Encontrarán trabajo en el futuro. <input type="text" class="blank" data-sol="Ya encontrarán trabajo" data-hint="" style="width: 24ch" autocomplete="off">.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Complete the sentences with *todavía*, *aún*, or *ya no*."><p class="enunciado">Complete the sentences with "todavía", "aún", or "ya no".</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="No puedes irte. Todavía te necesito." hidden><p class="frase"><span class="linea">No puedes irte. <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="Todavía/Aún" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> te necesito.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="—¿Está Berta? —No, ya no vive aquí." hidden><p class="frase"><span class="linea">—¿Está Berta? —No, <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="ya no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> vive aquí.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="—¿Sigues jugando al tenis? —Sí, todavía juego de vez en cuando." hidden><p class="frase"><span class="linea">—¿Sigues jugando al tenis? —Sí, <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="todavía/aún" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> juego de vez en cuando.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="—¿Vas a la oficina? —No, todavía estoy de vacaciones." hidden><p class="frase"><span class="linea">—¿Vas a la oficina? —No, <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="todavía/aún" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> estoy de vacaciones.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Puedes irte. Ya no te necesito." hidden><p class="frase"><span class="linea">Puedes irte. <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="Ya no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> te necesito.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="—¿Me dejas la bici, Manuel? —Lo siento, ya no tengo bici. Se me rompió." hidden><p class="frase"><span class="linea">—¿Me dejas la bici, Manuel? —Lo siento, <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="ya no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> tengo bici. Se me rompió.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="—¿Sigue estudiando griego? —Sí, todavía lo estudio. Me encanta." hidden><p class="frase"><span class="linea">—¿Sigue estudiando griego? —Sí, <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="todavía/aún" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> lo estudio. Me encanta.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Read the answers and write the questions."><p class="enunciado">Read the answers and write the questions.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="—¿¿Se conocen ya ustedes?? —Sí, ya nos conocemos." hidden><p class="frase"><span class="linea">—¿<input type="text" class="hueco" style="width: 24ch" data-w="0" data-sol="¿Se conocen ya ustedes?" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">? —Sí, ya nos conocemos.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="—¿¿Lo sabes ya?? —Sí, ya lo sé." hidden><p class="frase"><span class="linea">—¿<input type="text" class="hueco" style="width: 14ch" data-w="0" data-sol="¿Lo sabes ya?/¿Ya lo sabes?" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">? —Sí, ya lo sé.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="—¿¿Ha llegado ya Paloma?? —No, aún no ha llegado Paloma." hidden><p class="frase"><span class="linea">—¿<input type="text" class="hueco" style="width: 23ch" data-w="0" data-sol="¿Ha llegado ya Paloma?" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">? —No, aún no ha llegado Paloma.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="—¿¿Han empezado ya las clases?? —No, todavía no hemos empezado las clases." hidden><p class="frase"><span class="linea">—¿<input type="text" class="hueco" style="width: 29ch" data-w="0" data-sol="¿Han empezado ya las clases?" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">? —No, todavía no hemos empezado las clases.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="—¿¿Está lista ya la comida?? —No, la comida no está lista todavía." hidden><p class="frase"><span class="linea">—¿<input type="text" class="hueco" style="width: 26ch" data-w="0" data-sol="¿Está lista ya la comida?/¿Está ya lista la comida?" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">? —No, la comida no está lista todavía.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="2" hidden><section class="ejercicio pasos" data-nv="Complete the sentences with *ya*, *todavía no* / *aún no*."><p class="enunciado">Complete the sentences with "ya", "todavía no" / "aún no".</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Estoy esperando a Lidia desde las seis, pero todavía no ha llegado." hidden><p class="frase"><span class="linea">Estoy esperando a Lidia desde las seis, pero <input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="todavía no/aún no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ha llegado.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Venid. Ya han abierto las puertas." hidden><p class="frase"><span class="linea">Venid. <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="Ya" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> han abierto las puertas.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="—¿Qué quieres estudiar? —Todavía no lo sé." hidden><p class="frase"><span class="linea">—¿Qué quieres estudiar? —<input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="Todavía no/Aún no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> lo sé.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="—¿Sabes que Lorenzo se marcha a Chile? —Sí, ya lo sé." hidden><p class="frase"><span class="linea">—¿Sabes que Lorenzo se marcha a Chile? —Sí, <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="ya" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> lo sé.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="—¿Has leído Ya el fichero que te mandé? —No, todavía no lo he abierto." hidden><p class="frase"><span class="linea">—¿Has leído <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="Ya" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> el fichero que te mandé? —No, <input type="text" class="hueco" style="width: 11ch" data-w="1" data-sol="todavía no/aún no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> lo he abierto.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="¿Todavía no has pagado el alquiler? Se va a enfadar el casero." hidden><p class="frase"><span class="linea">¿<input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="Todavía no/Aún no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> has pagado el alquiler? Se va a enfadar el casero.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="—¿Ha vuelto ya Pilar de México? —No, todavía no ha vuelto." hidden><p class="frase"><span class="linea">—¿Ha vuelto <input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="ya" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> Pilar de México? —No, <input type="text" class="hueco" style="width: 11ch" data-w="1" data-sol="todavía no/aún no" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ha vuelto.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Ya sé dónde está Viña. Me lo ha dicho Tomás." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 3ch" data-w="0" data-sol="Ya" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> sé dónde está Viña. Me lo ha dicho Tomás.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="3" hidden><section class="ejercicio pasos" data-nv="Rewrite the sentences with *ya*. Make the necessary changes."><p class="enunciado">Rewrite the sentences with "ya". Make the necessary changes.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Puedes llamar a partir de ahora. Puedes llamar ya." hidden><p class="frase"><span class="linea">Puedes llamar a partir de ahora. <input type="text" class="hueco" style="width: 17ch" data-w="0" data-sol="Puedes llamar ya" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Dentro de unos días te llamaremos. Ya te llamaremos." hidden><p class="frase"><span class="linea">Dentro de unos días te llamaremos. <input type="text" class="hueco" style="width: 17ch" data-w="0" data-sol="Ya te llamaremos" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="No creo que venga ahora. Ya no creo que venga." hidden><p class="frase"><span class="linea">No creo que venga ahora. <input type="text" class="hueco" style="width: 21ch" data-w="0" data-sol="Ya no creo que venga/No creo que venga ya" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Te diré algo más adelante. Ya te diré algo." hidden><p class="frase"><span class="linea">Te diré algo más adelante. <input type="text" class="hueco" style="width: 16ch" data-w="0" data-sol="Ya te diré algo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="¡Ahora lo entiendo! ¡Ya lo entiendo!." hidden><p class="frase"><span class="linea">¡Ahora lo entiendo! <input type="text" class="hueco" style="width: 17ch" data-w="0" data-sol="¡Ya lo entiendo!" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="Hablaremos otro día. Ya hablaremos." hidden><p class="frase"><span class="linea">Hablaremos otro día. <input type="text" class="hueco" style="width: 14ch" data-w="0" data-sol="Ya hablaremos" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="A partir de ahora podemos comprar las entradas. Ya podemos comprar las entradas." hidden><p class="frase"><span class="linea">A partir de ahora podemos comprar las entradas. <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Ya podemos comprar las entradas" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Os contestaré más adelante. Ya os contestaré." hidden><p class="frase"><span class="linea">Os contestaré más adelante. <input type="text" class="hueco" style="width: 17ch" data-w="0" data-sol="Ya os contestaré" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="Ahora hay que irse. Hay que irse ya." hidden><p class="frase"><span class="linea">Ahora hay que irse. <input type="text" class="hueco" style="width: 16ch" data-w="0" data-sol="Hay que irse ya/Ya hay que irse" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="Hará buen tiempo más adelante. Ya hará buen tiempo." hidden><p class="frase"><span class="linea">Hará buen tiempo más adelante. <input type="text" class="hueco" style="width: 20ch" data-w="0" data-sol="Ya hará buen tiempo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="11" data-es="Encontrarán trabajo en el futuro. Ya encontrarán trabajo." hidden><p class="frase"><span class="linea">Encontrarán trabajo en el futuro. <input type="text" class="hueco" style="width: 23ch" data-w="0" data-sol="Ya encontrarán trabajo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -450,8 +288,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -517,21 +391,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

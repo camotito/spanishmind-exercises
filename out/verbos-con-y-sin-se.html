@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,105 +202,11 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="verbos-con-y-sin-se">
 
 <button class="ghost btn-teoria" onclick="location.href='referencia/me-miro.html'" aria-label="Theory">&#128214;<span class="btn-label"> Theory</span></button>
 <h1>Me lavo / lavo</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the sentences with the verbs from the box.</p><div class="wordbox"><span class="word-chip">aburrirse</span><span class="word-chip">acostar</span><span class="word-chip">acostarse</span><span class="word-chip">divertir</span><span class="word-chip">lavar</span><span class="word-chip">lavarse</span><span class="word-chip">mirarse</span><span class="word-chip">vestir</span><span class="word-chip">vestirse</span></div>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Felipe <input type="text" class="blank" data-sol="se aburre" data-hint="" style="width: 11ch" autocomplete="off"> viendo la tele.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(yo)</em> <input type="text" class="blank" data-sol="Me lavo" data-hint="" style="width: 9ch" autocomplete="off"> las manos antes de las comidas.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Clara <input type="text" class="blank" data-sol="viste" data-hint="" style="width: 7ch" autocomplete="off"> a los niños después de desayunar y después <input type="text" class="blank" data-sol="se viste" data-hint="" style="width: 10ch" autocomplete="off"> ella.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><em class="hint-paren">(yo)</em> <input type="text" class="blank" data-sol="Me acuesto" data-hint="" style="width: 12ch" autocomplete="off"> muy tarde los sábados por la noche.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Alicia <input type="text" class="blank" data-sol="lava" data-hint="" style="width: 6ch" autocomplete="off"> las blusas a mano.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Juan <input type="text" class="blank" data-sol="acuesta" data-hint="" style="width: 9ch" autocomplete="off"> a sus hijos a las diez de la noche.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Miguel <input type="text" class="blank" data-sol="se mira" data-hint="" style="width: 9ch" autocomplete="off"> mucho en el espejo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Los payasos <input type="text" class="blank" data-sol="divierten" data-hint="" style="width: 11ch" autocomplete="off"> a los niños.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Choose the correct option.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><select class="blank" data-sol="Me llamo"><option value="">—</option><option>Llamo</option><option>Me llamo</option></select> Andrés.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Tania siempre <select class="blank" data-sol="se despide"><option value="">—</option><option>despide</option><option>se despide</option></select> con un beso.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿A quién <select class="blank" data-sol="te pareces"><option value="">—</option><option>pareces</option><option>te pareces</option></select>, a tu padre o a tu madre?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><select class="blank" data-sol="Vamos"><option value="">—</option><option>Vamos</option><option>Nos vamos</option></select> al cine dos veces al mes.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Rita <select class="blank" data-sol="parece"><option value="">—</option><option>parece</option><option>se parece</option></select> muy amable.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¡Hasta luego! <select class="blank" data-sol="Nos vamos"><option value="">—</option><option>Vamos</option><option>Nos vamos</option></select> al cine.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Los sábados <select class="blank" data-sol="me encuentro"><option value="">—</option><option>encuentro</option><option>me encuentro</option></select> con Marina en la discoteca.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>No <select class="blank" data-sol="encuentro"><option value="">—</option><option>encuentro</option><option>me encuentro</option></select> mis gafas.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Cuántas horas <select class="blank" data-sol="duermes"><option value="">—</option><option>duermes</option><option>te duermes</option></select> al día?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Siempre <select class="blank" data-sol="me dejo"><option value="">—</option><option>dejo</option><option>me dejo</option></select> las llaves en casa y no puedo entrar.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Complete the sentences with the verbs from the box."><p class="enunciado">Complete the sentences with the verbs from the box.</p><div class="wordbox"><span class="word-chip">aburrirse</span><span class="word-chip">acostar</span><span class="word-chip">acostarse</span><span class="word-chip">divertir</span><span class="word-chip">lavar</span><span class="word-chip">lavarse</span><span class="word-chip">mirarse</span><span class="word-chip">vestir</span><span class="word-chip">vestirse</span></div><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Felipe se aburre viendo la tele." hidden><p class="frase"><span class="linea">Felipe <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="se aburre" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> viendo la tele.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Me lavo las manos antes de las comidas." hidden><p class="frase"><span class="linea"><em class="hint-paren">(yo)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="Me lavo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> las manos antes de las comidas.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Clara viste a los niños después de desayunar y después se viste ella." hidden><p class="frase"><span class="linea">Clara <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="viste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a los niños después de desayunar y después <input type="text" class="hueco" style="width: 9ch" data-w="1" data-sol="se viste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ella.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Me acuesto muy tarde los sábados por la noche." hidden><p class="frase"><span class="linea"><em class="hint-paren">(yo)</em> <input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="Me acuesto" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> muy tarde los sábados por la noche.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Alicia lava las blusas a mano." hidden><p class="frase"><span class="linea">Alicia <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="lava" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> las blusas a mano.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="Juan acuesta a sus hijos a las diez de la noche." hidden><p class="frase"><span class="linea">Juan <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="acuesta" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a sus hijos a las diez de la noche.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Miguel se mira mucho en el espejo." hidden><p class="frase"><span class="linea">Miguel <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="se mira" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> mucho en el espejo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Los payasos divierten a los niños." hidden><p class="frase"><span class="linea">Los payasos <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="divierten" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a los niños.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Choose the correct option."><p class="enunciado">Choose the correct option.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Me llamo Andrés." hidden><p class="frase"><span class="linea"><span class="hueco" data-w="0" data-sol="Me llamo">&nbsp;</span> Andrés.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">Llamo</button><button class="opcion" onclick="elegir(this)">Me llamo</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Tania siempre se despide con un beso." hidden><p class="frase"><span class="linea">Tania siempre <span class="hueco" data-w="0" data-sol="se despide">&nbsp;</span> con un beso.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">despide</button><button class="opcion" onclick="elegir(this)">se despide</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="¿A quién te pareces, a tu padre o a tu madre?" hidden><p class="frase"><span class="linea">¿A quién <span class="hueco" data-w="0" data-sol="te pareces">&nbsp;</span>, a tu padre o a tu madre?</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">pareces</button><button class="opcion" onclick="elegir(this)">te pareces</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Vamos al cine dos veces al mes." hidden><p class="frase"><span class="linea"><span class="hueco" data-w="0" data-sol="Vamos">&nbsp;</span> al cine dos veces al mes.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">Vamos</button><button class="opcion" onclick="elegir(this)">Nos vamos</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Rita parece muy amable." hidden><p class="frase"><span class="linea">Rita <span class="hueco" data-w="0" data-sol="parece">&nbsp;</span> muy amable.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">parece</button><button class="opcion" onclick="elegir(this)">se parece</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="¡Hasta luego! Nos vamos al cine." hidden><p class="frase"><span class="linea">¡Hasta luego! <span class="hueco" data-w="0" data-sol="Nos vamos">&nbsp;</span> al cine.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">Vamos</button><button class="opcion" onclick="elegir(this)">Nos vamos</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Los sábados me encuentro con Marina en la discoteca." hidden><p class="frase"><span class="linea">Los sábados <span class="hueco" data-w="0" data-sol="me encuentro">&nbsp;</span> con Marina en la discoteca.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">encuentro</button><button class="opcion" onclick="elegir(this)">me encuentro</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="No encuentro mis gafas." hidden><p class="frase"><span class="linea">No <span class="hueco" data-w="0" data-sol="encuentro">&nbsp;</span> mis gafas.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">encuentro</button><button class="opcion" onclick="elegir(this)">me encuentro</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="¿Cuántas horas duermes al día?" hidden><p class="frase"><span class="linea">¿Cuántas horas <span class="hueco" data-w="0" data-sol="duermes">&nbsp;</span> al día?</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">duermes</button><button class="opcion" onclick="elegir(this)">te duermes</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="Siempre me dejo las llaves en casa y no puedo entrar." hidden><p class="frase"><span class="linea">Siempre <span class="hueco" data-w="0" data-sol="me dejo">&nbsp;</span> las llaves en casa y no puedo entrar.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">dejo</button><button class="opcion" onclick="elegir(this)">me dejo</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -377,8 +289,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -444,21 +392,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

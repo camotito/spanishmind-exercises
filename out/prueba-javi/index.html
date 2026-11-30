@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba</title>
+<style>
+  html, body { height:100%; margin:0; }
+  body { display:grid; place-items:center; background:#fff; font:800 clamp(40px,14vw,96px)/1 -apple-system,system-ui,sans-serif; letter-spacing:.08em; }
+  @media (prefers-color-scheme: dark) { body { background:#000; } }
+  #e { color:#d70015; }
+  #e.no { color:#8e8e93; text-decoration:line-through; }
+</style>
+</head>
+<body>
+<!-- Marca este navegador como de Javi: las apps de alumnos no envían nada desde él. ?quitar lo desmarca. -->
+<div id="e" role="status">PRUEBA</div>
+<script>
+  var e = document.getElementById("e"), quitar = new URLSearchParams(location.search).has("quitar");
+  try {
+    if (quitar) localStorage.removeItem("spanishmind-dispositivo-javi");
+    else localStorage.setItem("spanishmind-dispositivo-javi", "1");
+    if (localStorage.getItem("spanishmind-dispositivo-javi") !== "1") e.className = "no";
+  } catch (err) { e.className = "no"; }
+</script>
+</body>
+</html>

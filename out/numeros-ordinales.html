@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,171 +202,10 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="numeros-ordinales">
 
 <h1>Primero, segundo, tercero...</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Look at the building directory and complete the sentences.</p><div class="directory"><div class="plate"><span class="plate-name">Antonio Oliva</span><span class="plate-floor">2.º C</span></div><div class="plate"><span class="plate-name">Servicios de Gas</span><span class="plate-floor">11.º A</span></div><div class="plate"><span class="plate-name">Sastrería Moderna</span><span class="plate-floor">10.º D</span></div><div class="plate"><span class="plate-name">Moreno-Arribas abogados</span><span class="plate-floor">3.º D</span></div><div class="plate"><span class="plate-name">Molina Cardoso</span><span class="plate-floor">12.º A</span></div><div class="plate"><span class="plate-name">Gestoría Salvado</span><span class="plate-floor">1.º A</span></div><div class="plate"><span class="plate-name">Hispanosa</span><span class="plate-floor">14.º D</span></div><div class="plate"><span class="plate-name">Academia Cervantes</span><span class="plate-floor">4.º B</span></div><div class="plate"><span class="plate-name">Julia Salinas</span><span class="plate-floor">7.º C</span></div><div class="plate"><span class="plate-name">Editorial Mundisa</span><span class="plate-floor">9.º D</span></div></div>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Antonio Oliva vive en el <input type="text" class="blank" data-sol="segundo" data-hint="" style="width: 9ch" autocomplete="off"> piso.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Las oficinas de Servicios de Gas están en el piso <input type="text" class="blank" data-sol="once/undécimo" data-hint="hint-25" style="width: 10ch" autocomplete="off">.</span></div>
-            <span class="alt-hint" id="hint-25" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La sastrería Moderna está en la <input type="text" class="blank" data-sol="décima" data-hint="" style="width: 8ch" autocomplete="off"> planta.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Hay un despacho de abogados en el <input type="text" class="blank" data-sol="tercer" data-hint="" style="width: 8ch" autocomplete="off"> piso.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La familia Molina Cardoso vive en el piso <input type="text" class="blank" data-sol="doce/duodécimo" data-hint="hint-26" style="width: 11ch" autocomplete="off">.</span></div>
-            <span class="alt-hint" id="hint-26" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La gestoría Salvado está en el <input type="text" class="blank" data-sol="primer" data-hint="" style="width: 8ch" autocomplete="off"> piso.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Las oficinas de Hispanosa están en el piso <input type="text" class="blank" data-sol="catorce/decimocuarto" data-hint="hint-27" style="width: 14ch" autocomplete="off">.</span></div>
-            <span class="alt-hint" id="hint-27" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La academia Cervantes está en la <input type="text" class="blank" data-sol="cuarta" data-hint="" style="width: 8ch" autocomplete="off"> planta.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Julia Salinas vive en el piso <input type="text" class="blank" data-sol="séptimo" data-hint="" style="width: 9ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La editorial Mundisa está en el <input type="text" class="blank" data-sol="noveno" data-hint="" style="width: 8ch" autocomplete="off"> piso.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Write out the ordinal number for each name.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Juan Carlos I → Juan Carlos <input type="text" class="blank" data-sol="primero" data-hint="" style="width: 9ch" autocomplete="off"></span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Isabel I → Isabel <input type="text" class="blank" data-sol="primera" data-hint="" style="width: 9ch" autocomplete="off"></span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Juan XXIII → Juan <input type="text" class="blank" data-sol="veintitrés/vigesimotercero" data-hint="hint-28" style="width: 17ch" autocomplete="off"></span></div>
-            <span class="alt-hint" id="hint-28" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Alfonso XII → Alfonso <input type="text" class="blank" data-sol="doce/duodécimo" data-hint="hint-29" style="width: 11ch" autocomplete="off"></span></div>
-            <span class="alt-hint" id="hint-29" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Luis XV → Luis <input type="text" class="blank" data-sol="quince/decimoquinto" data-hint="hint-30" style="width: 14ch" autocomplete="off"></span></div>
-            <span class="alt-hint" id="hint-30" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Iván IV → Iván <input type="text" class="blank" data-sol="cuarto" data-hint="" style="width: 8ch" autocomplete="off"></span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Margarita II → Margarita <input type="text" class="blank" data-sol="segunda" data-hint="" style="width: 9ch" autocomplete="off"></span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Pío XI → Pío <input type="text" class="blank" data-sol="once/undécimo" data-hint="hint-31" style="width: 10ch" autocomplete="off"></span></div>
-            <span class="alt-hint" id="hint-31" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Juana III → Juana <input type="text" class="blank" data-sol="tercera" data-hint="" style="width: 9ch" autocomplete="off"></span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Juan Pablo II → Juan Pablo <input type="text" class="blank" data-sol="segundo" data-hint="" style="width: 9ch" autocomplete="off"></span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="2" hidden><section class="ejercicio">
-        <p class="enunciado">Write out the numbers in parentheses using words.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Estudio <em class="hint-paren">(2.º)</em> <input type="text" class="blank" data-sol="segundo" data-hint="" style="width: 9ch" autocomplete="off"> curso de Arquitectura.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Enero es el <em class="hint-paren">(1.º)</em> <input type="text" class="blank" data-sol="primer" data-hint="" style="width: 8ch" autocomplete="off"> mes del año.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Estoy leyendo un libro con <em class="hint-paren">(15)</em> <input type="text" class="blank" data-sol="quince" data-hint="" style="width: 8ch" autocomplete="off"> capítulos. Voy por el capítulo <em class="hint-paren">(11.º)</em> <input type="text" class="blank" data-sol="once/undécimo" data-hint="hint-32" style="width: 10ch" autocomplete="off">.</span></div>
-            <span class="alt-hint" id="hint-32" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El Valencia es el <em class="hint-paren">(1.º)</em> <input type="text" class="blank" data-sol="primero" data-hint="" style="width: 9ch" autocomplete="off"> en la Liga de fútbol.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Javi es el <em class="hint-paren">(3.º)</em> <input type="text" class="blank" data-sol="tercero" data-hint="" style="width: 9ch" autocomplete="off"> de sus hermanos.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ellas han sido las <em class="hint-paren">(1.ª)</em> <input type="text" class="blank" data-sol="primeras" data-hint="" style="width: 10ch" autocomplete="off"> en llegar.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La ñ es la letra <em class="hint-paren">(15.ª)</em> <input type="text" class="blank" data-sol="quince/decimoquinta" data-hint="hint-33" style="width: 14ch" autocomplete="off"> del alfabeto.</span></div>
-            <span class="alt-hint" id="hint-33" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El despacho de José está en el <em class="hint-paren">(8.º)</em> <input type="text" class="blank" data-sol="octavo" data-hint="" style="width: 8ch" autocomplete="off"> piso.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Tuerza por la <em class="hint-paren">(2.ª)</em> <input type="text" class="blank" data-sol="segunda" data-hint="" style="width: 9ch" autocomplete="off"> calle a la izquierda.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Voy de vacaciones la <em class="hint-paren">(3.ª)</em> <input type="text" class="blank" data-sol="tercera" data-hint="" style="width: 9ch" autocomplete="off"> semana de agosto.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El siglo <em class="hint-paren">(18)</em> <input type="text" class="blank" data-sol="dieciocho/decimoctavo" data-hint="hint-34" style="width: 13ch" autocomplete="off"> fue el Siglo de las Luces.</span></div>
-            <span class="alt-hint" id="hint-34" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Tina y Carla acaban <em class="hint-paren">(4.ªs)</em> <input type="text" class="blank" data-sol="cuartas" data-hint="" style="width: 9ch" autocomplete="off"> en el campeonato de tenis.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Look at the building directory and complete the sentences."><p class="enunciado">Look at the building directory and complete the sentences.</p><div class="directory"><div class="plate"><span class="plate-name">Antonio Oliva</span><span class="plate-floor">2.º C</span></div><div class="plate"><span class="plate-name">Servicios de Gas</span><span class="plate-floor">11.º A</span></div><div class="plate"><span class="plate-name">Sastrería Moderna</span><span class="plate-floor">10.º D</span></div><div class="plate"><span class="plate-name">Moreno-Arribas abogados</span><span class="plate-floor">3.º D</span></div><div class="plate"><span class="plate-name">Molina Cardoso</span><span class="plate-floor">12.º A</span></div><div class="plate"><span class="plate-name">Gestoría Salvado</span><span class="plate-floor">1.º A</span></div><div class="plate"><span class="plate-name">Hispanosa</span><span class="plate-floor">14.º D</span></div><div class="plate"><span class="plate-name">Academia Cervantes</span><span class="plate-floor">4.º B</span></div><div class="plate"><span class="plate-name">Julia Salinas</span><span class="plate-floor">7.º C</span></div><div class="plate"><span class="plate-name">Editorial Mundisa</span><span class="plate-floor">9.º D</span></div></div><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Antonio Oliva vive en el segundo piso." hidden><p class="frase"><span class="linea">Antonio Oliva vive en el <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="segundo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> piso.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Las oficinas de Servicios de Gas están en el piso once." hidden><p class="frase"><span class="linea">Las oficinas de Servicios de Gas están en el piso <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="once/undécimo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="La sastrería Moderna está en la décima planta." hidden><p class="frase"><span class="linea">La sastrería Moderna está en la <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="décima" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> planta.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Hay un despacho de abogados en el tercer piso." hidden><p class="frase"><span class="linea">Hay un despacho de abogados en el <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="tercer" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> piso.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="La familia Molina Cardoso vive en el piso doce." hidden><p class="frase"><span class="linea">La familia Molina Cardoso vive en el piso <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="doce/duodécimo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="La gestoría Salvado está en el primer piso." hidden><p class="frase"><span class="linea">La gestoría Salvado está en el <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="primer" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> piso.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Las oficinas de Hispanosa están en el piso catorce." hidden><p class="frase"><span class="linea">Las oficinas de Hispanosa están en el piso <input type="text" class="hueco" style="width: 13ch" data-w="0" data-sol="catorce/decimocuarto" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="La academia Cervantes está en la cuarta planta." hidden><p class="frase"><span class="linea">La academia Cervantes está en la <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="cuarta" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> planta.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="Julia Salinas vive en el piso séptimo." hidden><p class="frase"><span class="linea">Julia Salinas vive en el piso <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="séptimo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="La editorial Mundisa está en el noveno piso." hidden><p class="frase"><span class="linea">La editorial Mundisa está en el <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="noveno" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> piso.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Write out the ordinal number for each name."><p class="enunciado">Write out the ordinal number for each name.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Juan Carlos I → Juan Carlos primero" hidden><p class="frase"><span class="linea">Juan Carlos I → Juan Carlos <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="primero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Isabel I → Isabel primera" hidden><p class="frase"><span class="linea">Isabel I → Isabel <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="primera" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Juan XXIII → Juan veintitrés" hidden><p class="frase"><span class="linea">Juan XXIII → Juan <input type="text" class="hueco" style="width: 16ch" data-w="0" data-sol="veintitrés/vigesimotercero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Alfonso XII → Alfonso doce" hidden><p class="frase"><span class="linea">Alfonso XII → Alfonso <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="doce/duodécimo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Luis XV → Luis quince" hidden><p class="frase"><span class="linea">Luis XV → Luis <input type="text" class="hueco" style="width: 13ch" data-w="0" data-sol="quince/decimoquinto" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="Iván IV → Iván cuarto" hidden><p class="frase"><span class="linea">Iván IV → Iván <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="cuarto" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Margarita II → Margarita segunda" hidden><p class="frase"><span class="linea">Margarita II → Margarita <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="segunda" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Pío XI → Pío once" hidden><p class="frase"><span class="linea">Pío XI → Pío <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="once/undécimo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="Juana III → Juana tercera" hidden><p class="frase"><span class="linea">Juana III → Juana <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="tercera" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="Juan Pablo II → Juan Pablo segundo" hidden><p class="frase"><span class="linea">Juan Pablo II → Juan Pablo <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="segundo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="2" hidden><section class="ejercicio pasos" data-nv="Write out the numbers in parentheses using words."><p class="enunciado">Write out the numbers in parentheses using words.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Estudio segundo curso de Arquitectura." hidden><p class="frase"><span class="linea">Estudio <em class="hint-paren">(2.º)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="segundo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> curso de Arquitectura.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Enero es el primer mes del año." hidden><p class="frase"><span class="linea">Enero es el <em class="hint-paren">(1.º)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="primer" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> mes del año.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Estoy leyendo un libro con quince capítulos. Voy por el capítulo once." hidden><p class="frase"><span class="linea">Estoy leyendo un libro con <em class="hint-paren">(15)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="quince" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> capítulos. Voy por el capítulo <em class="hint-paren">(11.º)</em> <input type="text" class="hueco" style="width: 9ch" data-w="1" data-sol="once/undécimo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="El Valencia es el primero en la Liga de fútbol." hidden><p class="frase"><span class="linea">El Valencia es el <em class="hint-paren">(1.º)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="primero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en la Liga de fútbol.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Javi es el tercero de sus hermanos." hidden><p class="frase"><span class="linea">Javi es el <em class="hint-paren">(3.º)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="tercero" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> de sus hermanos.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="Ellas han sido las primeras en llegar." hidden><p class="frase"><span class="linea">Ellas han sido las <em class="hint-paren">(1.ª)</em> <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="primeras" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en llegar.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="La ñ es la letra quince del alfabeto." hidden><p class="frase"><span class="linea">La ñ es la letra <em class="hint-paren">(15.ª)</em> <input type="text" class="hueco" style="width: 13ch" data-w="0" data-sol="quince/decimoquinta" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> del alfabeto.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="El despacho de José está en el octavo piso." hidden><p class="frase"><span class="linea">El despacho de José está en el <em class="hint-paren">(8.º)</em> <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="octavo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> piso.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="Tuerza por la segunda calle a la izquierda." hidden><p class="frase"><span class="linea">Tuerza por la <em class="hint-paren">(2.ª)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="segunda" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> calle a la izquierda.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="Voy de vacaciones la tercera semana de agosto." hidden><p class="frase"><span class="linea">Voy de vacaciones la <em class="hint-paren">(3.ª)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="tercera" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> semana de agosto.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="11" data-es="El siglo dieciocho fue el Siglo de las Luces." hidden><p class="frase"><span class="linea">El siglo <em class="hint-paren">(18)</em> <input type="text" class="hueco" style="width: 12ch" data-w="0" data-sol="dieciocho/decimoctavo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> fue el Siglo de las Luces.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="12" data-es="Tina y Carla acaban cuartas en el campeonato de tenis." hidden><p class="frase"><span class="linea">Tina y Carla acaban <em class="hint-paren">(4.ªs)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="cuartas" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en el campeonato de tenis.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -443,8 +288,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -510,21 +391,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

@@ -263,7 +263,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -277,6 +279,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -284,6 +287,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -367,8 +373,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -434,21 +476,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);
@@ -684,6 +737,21 @@ def render_enunciado(text):
     return "".join(out)
 
 
+def frase_resuelta(item):
+    """La frase del item con sus soluciones (la primera si hay varias), sin el
+    estimulo entre parentesis: es lo que se guarda en los resultados."""
+    texto, sols = item["texto_enunciado"], item["solucion_correcta"]
+    out, pos, w = [], 0, 0
+    for start, end, kind, _ in tokenize_events(texto):
+        out.append(texto[pos:start])
+        pos = end
+        if kind != "estimulo":
+            out.append(sols[w].split("/")[0].strip())
+            w += 1
+    out.append(texto[pos:])
+    return re.sub(r"\s+([.,?!])", r"\1", re.sub(r"\s+", " ", "".join(out))).strip()
+
+
 def render_paso(item, n):
     """Una frase de un ejercicio "una_a_una": la frase con sus huecos, la
     traduccion opcional y, debajo, los controles de cada hueco (botones para
@@ -703,15 +771,17 @@ def render_paso(item, n):
             continue
         sol = sols[w]
         if kind == "choice":
-            frase.append(f'<span class="hueco" data-w="{w}" data-sol="{esc(sol)}"></span>')
+            frase.append(f'<span class="hueco" data-w="{w}" data-sol="{esc(sol)}">&nbsp;</span>')
             botones = "".join(
                 f'<button class="opcion" onclick="elegir(this)">{esc(o.strip())}</button>'
                 for o in payload.split("/"))
             controles.append(f'<div class="control opciones" data-w="{w}" hidden>{botones}</div>')
         else:
             # hueco libre: se escribe dentro de la frase; Intro o el boton comprueban
+            ancho = input_width(sol)
+            estilo = 'class="hueco hueco-ancho"' if ancho > ANCHO_INLINE_MAX else f'class="hueco" style="width: {ancho - 1}ch"'
             frase.append(
-                f'<input type="text" class="hueco" data-w="{w}" data-sol="{esc(sol)}" style="width: {input_width(sol) - 1}ch" '
+                f'<input type="text" {estilo} data-w="{w}" data-sol="{esc(sol)}" '
                 f'oninput="this.classList.remove(\'bad\')" onkeydown="if(event.key===\'Enter\'){{event.preventDefault();escribir(this)}}" '
                 f'aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">')
             controles.append(
@@ -725,13 +795,13 @@ def render_paso(item, n):
     # tras fallar dos veces: la solucion se queda a la vista hasta que el alumno sigue
     seguir = ('<div class="control seguir" hidden><button aria-label="Continue" '
               'onclick="seguirTrasSolucion(this)">&rarr;</button></div>')
-    return (f'<div class="paso" hidden><p class="frase">{frase_html}</p>{trad}'
+    return (f'<div class="paso" data-i="{n}" data-es="{esc(frase_resuelta(item))}" hidden><p class="frase">{frase_html}</p>{trad}'
             f'{"".join(controles)}{seguir}</div>')
 
 
-def render_pasos(ej, header):
-    pasos = "".join(render_paso(it, i) for i, it in enumerate(ej["items"], start=1))
-    return (f'<section class="ejercicio pasos">{header}'
+def render_pasos(items, enunciado, header):
+    pasos = "".join(render_paso(it, i) for i, it in enumerate(items, start=1))
+    return (f'<section class="ejercicio pasos" data-nv="{esc(enunciado)}">{header}'
             f'<div class="progreso" aria-hidden="true"><span></span></div>{pasos}'
             f'<div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div>'
             f'</section>')
@@ -797,10 +867,11 @@ def render_ejercicio_paginas(ej, granularidad="ejercicio"):
 
     header = f'<p class="enunciado">{render_enunciado(ej["enunciado"])}</p>{grafico}{wordbox}'
 
-    if ej.get("una_a_una"):
-        # migracion a movil (Javi, 30 nov 2026): una frase por pantalla, sin
-        # ejemplo resuelto; se avanza sola al acertar
-        return [render_pasos(ej, header)]
+    # migracion a movil (Javi, 30 nov 2026): una frase por pantalla, por defecto
+    # en todo ejercicio salvo los que no encajan (items numerados contra un
+    # grafico, recuadro distinto por item). "una_a_una": false lo desactiva.
+    if ej.get("una_a_una", not (numerar or banco_por_item)) and granularidad != "item":
+        return [render_pasos(items_data, ej["enunciado"], header + ejemplo_wordbox + ejemplo)]
 
     if granularidad == "item":
         paginas = []
@@ -986,7 +1057,7 @@ def build_html(data, granularidad="ejercicio"):
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
-<body>
+<body data-tema="{esc(data["tema"])}">
 {teoria_html}{conj_html}
 <h1>{esc(titulo)}</h1>
 {pages_html}

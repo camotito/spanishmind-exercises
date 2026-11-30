@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,7 +202,7 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="preterito-indefinido-regulares">
 
 <button class="ghost btn-teoria" onclick="document.getElementById('teoria').showModal()" aria-label="Theory">&#128214;<span class="btn-label"> Theory</span></button>
 <dialog id="teoria" class="teoria">
@@ -238,123 +244,7 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 <button class="teoria-cerrar no-print" onclick="document.getElementById('conj').close()">&larr; Back to the exercises</button>
 </dialog>
 <h1>Trabajé, comí, viví</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the sentences with the pretérito perfecto simple of the verbs in parentheses.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Pablo y Mar <em class="hint-paren">(casarse)</em> <input type="text" class="blank" data-sol="se casaron" data-hint="" style="width: 12ch" autocomplete="off"> hace tres meses.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El domingo por la mañana <em class="hint-paren">(yo, no salir)</em> <input type="text" class="blank" data-sol="no salí" data-hint="" style="width: 9ch" autocomplete="off">. <em class="hint-paren">(Levantarse)</em> <input type="text" class="blank" data-sol="Me levanté" data-hint="" style="width: 12ch" autocomplete="off"> tarde, <em class="hint-paren">(lavarse)</em> <input type="text" class="blank" data-sol="me lavé" data-hint="" style="width: 9ch" autocomplete="off"> el pelo, <em class="hint-paren">(desayunar)</em> <input type="text" class="blank" data-sol="desayuné" data-hint="" style="width: 10ch" autocomplete="off"> y <em class="hint-paren">(escribir)</em> <input type="text" class="blank" data-sol="escribí" data-hint="" style="width: 9ch" autocomplete="off"> algunas cartas.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El año pasado <em class="hint-paren">(nosotros, ver)</em> <input type="text" class="blank" data-sol="vimos" data-hint="" style="width: 7ch" autocomplete="off"> a Mercedes Sosa en directo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Yolanda y Arturo <em class="hint-paren">(vivir)</em> <input type="text" class="blank" data-sol="vivieron" data-hint="" style="width: 10ch" autocomplete="off"> en Argentina hasta 1998.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Qué os <em class="hint-paren">(pasar)</em> <input type="text" class="blank" data-sol="pasó" data-hint="" style="width: 6ch" autocomplete="off"> ayer? —<em class="hint-paren">(No sonar)</em> <input type="text" class="blank" data-sol="No sonó" data-hint="" style="width: 9ch" autocomplete="off"> el despertador y <em class="hint-paren">(llegar)</em> <input type="text" class="blank" data-sol="llegamos" data-hint="" style="width: 10ch" autocomplete="off"> tarde.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿Cuándo <em class="hint-paren">(conocerse)</em> <input type="text" class="blank" data-sol="os conocisteis" data-hint="" style="width: 16ch" autocomplete="off"> Gala y tú? —<em class="hint-paren">(Conocerse)</em> <input type="text" class="blank" data-sol="Nos conocimos" data-hint="" style="width: 15ch" autocomplete="off"> en 1999, durante un viaje a Santo Domingo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>—¿A qué hora <em class="hint-paren">(acabar)</em> <input type="text" class="blank" data-sol="acabó" data-hint="" style="width: 7ch" autocomplete="off"> la fiesta anoche? —No lo sé. Yo <em class="hint-paren">(acostarse)</em> <input type="text" class="blank" data-sol="me acosté" data-hint="" style="width: 11ch" autocomplete="off"> a las doce.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Con quién <em class="hint-paren">(tú, salir)</em> <input type="text" class="blank" data-sol="saliste" data-hint="" style="width: 9ch" autocomplete="off"> el domingo?</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the questions.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ayer conocí a Donato. ¿A quién <input type="text" class="blank" data-sol="conociste" data-hint="" style="width: 11ch" autocomplete="off"> ayer?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El domingo dimos un paseo por el Malecón. ¿Por dónde <input type="text" class="blank" data-sol="disteis" data-hint="" style="width: 9ch" autocomplete="off"> un paseo el domingo?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>De joven, viví seis meses en Chile. ¿Dónde <input type="text" class="blank" data-sol="viviste" data-hint="" style="width: 9ch" autocomplete="off"> de joven?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El año pasado trabajé en una academia. ¿Dónde <input type="text" class="blank" data-sol="trabajaste" data-hint="" style="width: 12ch" autocomplete="off"> el año pasado?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Anoche hablé con Alicia. ¿Con quién <input type="text" class="blank" data-sol="hablaste" data-hint="" style="width: 10ch" autocomplete="off"> anoche?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La semana pasada comimos en un mesón. ¿Dónde <input type="text" class="blank" data-sol="comisteis" data-hint="" style="width: 11ch" autocomplete="off"> la semana pasada?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>El sábado pasamos el día con Araceli. ¿Con quién <input type="text" class="blank" data-sol="pasasteis" data-hint="" style="width: 11ch" autocomplete="off"> el día el sábado?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Di una fiesta hace una semana. ¿Cuándo <input type="text" class="blank" data-sol="diste" data-hint="" style="width: 7ch" autocomplete="off"> una fiesta?</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="2" hidden><section class="ejercicio">
-        <p class="enunciado">Complete the story with the pretérito perfecto simple of the verbs in parentheses.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Una noche me <em class="hint-paren">(despertar)</em> <input type="text" class="blank" data-sol="despertó" data-hint="" style="width: 10ch" autocomplete="off"> un ruido. <em class="hint-paren">(Levantarse)</em> <input type="text" class="blank" data-sol="Me levanté" data-hint="" style="width: 12ch" autocomplete="off">, <em class="hint-paren">(encender)</em> <input type="text" class="blank" data-sol="encendí" data-hint="" style="width: 9ch" autocomplete="off"> la luz y <em class="hint-paren">(acercarse)</em> <input type="text" class="blank" data-sol="me acerqué" data-hint="" style="width: 12ch" autocomplete="off"> a la ventana. En la calle <em class="hint-paren">(ver)</em> <input type="text" class="blank" data-sol="vi" data-hint="" style="width: 4ch" autocomplete="off"> una figura vestida de blanco. Cuando la figura me <em class="hint-paren">(ver)</em> <input type="text" class="blank" data-sol="vio" data-hint="" style="width: 5ch" autocomplete="off">, me <em class="hint-paren">(llamar)</em> <input type="text" class="blank" data-sol="llamó" data-hint="" style="width: 7ch" autocomplete="off"> con la mano. <em class="hint-paren">(Dar)</em> <input type="text" class="blank" data-sol="Di" data-hint="" style="width: 4ch" autocomplete="off"> un grito y la figura <em class="hint-paren">(alejarse)</em> <input type="text" class="blank" data-sol="se alejó" data-hint="" style="width: 10ch" autocomplete="off">. <em class="hint-paren">(Regresar)</em> <input type="text" class="blank" data-sol="Regresé" data-hint="" style="width: 9ch" autocomplete="off"> a la cama, <em class="hint-paren">(apagar)</em> <input type="text" class="blank" data-sol="apagué" data-hint="" style="width: 8ch" autocomplete="off"> la luz y <em class="hint-paren">(acostarse)</em> <input type="text" class="blank" data-sol="me acosté" data-hint="" style="width: 11ch" autocomplete="off">. Nunca más <em class="hint-paren">(volver)</em> <input type="text" class="blank" data-sol="volví" data-hint="" style="width: 7ch" autocomplete="off"> a verla.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="3" hidden><section class="ejercicio">
-        <p class="enunciado">Use the verbs from the box to complete Isabel Allende&#x27;s biography.</p><div class="wordbox"><span class="word-chip">casarse</span><span class="word-chip">escribir</span><span class="word-chip">nacer</span><span class="word-chip">nacer</span><span class="word-chip">refugiarse</span><span class="word-chip">regresar</span><span class="word-chip">trasladarse</span><span class="word-chip">vivir</span></div>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Isabel Allende es chilena, pero <input type="text" class="blank" data-sol="nació" data-hint="" style="width: 7ch" autocomplete="off"> en Lima, Perú, el 2 de agosto de 1942. En 1945 su madre <input type="text" class="blank" data-sol="regresó" data-hint="" style="width: 9ch" autocomplete="off"> a Chile con Isabel y sus hermanos. En 1962 <input type="text" class="blank" data-sol="se casó" data-hint="" style="width: 9ch" autocomplete="off"> por primera vez y al año siguiente <input type="text" class="blank" data-sol="nació" data-hint="" style="width: 7ch" autocomplete="off"> su hija Paula. En 1975, dos años después del golpe militar en Chile, <input type="text" class="blank" data-sol="se refugió" data-hint="" style="width: 12ch" autocomplete="off"> en Caracas, Venezuela. Aquí <input type="text" class="blank" data-sol="vivió" data-hint="" style="width: 7ch" autocomplete="off"> trece años y <input type="text" class="blank" data-sol="escribió" data-hint="" style="width: 10ch" autocomplete="off"> su gran éxito, La casa de los espíritus. En 1987 <input type="text" class="blank" data-sol="se trasladó" data-hint="" style="width: 13ch" autocomplete="off"> a los Estados Unidos, donde reside actualmente.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Complete the sentences with the pretérito perfecto simple of the verbs in parentheses."><p class="enunciado">Complete the sentences with the pretérito perfecto simple of the verbs in parentheses.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Pablo y Mar se casaron hace tres meses." hidden><p class="frase"><span class="linea">Pablo y Mar <em class="hint-paren">(casarse)</em> <input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="se casaron" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> hace tres meses.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="El domingo por la mañana no salí. Me levanté tarde, me lavé el pelo, desayuné y escribí algunas cartas." hidden><p class="frase"><span class="linea">El domingo por la mañana <em class="hint-paren">(yo, no salir)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="no salí" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">. <em class="hint-paren">(Levantarse)</em> <input type="text" class="hueco" style="width: 11ch" data-w="1" data-sol="Me levanté" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> tarde, <em class="hint-paren">(lavarse)</em> <input type="text" class="hueco" style="width: 8ch" data-w="2" data-sol="me lavé" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> el pelo, <em class="hint-paren">(desayunar)</em> <input type="text" class="hueco" style="width: 9ch" data-w="3" data-sol="desayuné" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> y <em class="hint-paren">(escribir)</em> <input type="text" class="hueco" style="width: 8ch" data-w="4" data-sol="escribí" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> algunas cartas.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="3" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="4" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="El año pasado vimos a Mercedes Sosa en directo." hidden><p class="frase"><span class="linea">El año pasado <em class="hint-paren">(nosotros, ver)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="vimos" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a Mercedes Sosa en directo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Yolanda y Arturo vivieron en Argentina hasta 1998." hidden><p class="frase"><span class="linea">Yolanda y Arturo <em class="hint-paren">(vivir)</em> <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="vivieron" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en Argentina hasta 1998.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="—¿Qué os pasó ayer? — No sonó el despertador y llegamos tarde." hidden><p class="frase"><span class="linea">—¿Qué os <em class="hint-paren">(pasar)</em> <input type="text" class="hueco" style="width: 5ch" data-w="0" data-sol="pasó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ayer? —<em class="hint-paren">(No sonar)</em> <input type="text" class="hueco" style="width: 8ch" data-w="1" data-sol="No sonó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> el despertador y <em class="hint-paren">(llegar)</em> <input type="text" class="hueco" style="width: 9ch" data-w="2" data-sol="llegamos" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> tarde.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="—¿Cuándo os conocisteis Gala y tú? — Nos conocimos en 1999, durante un viaje a Santo Domingo." hidden><p class="frase"><span class="linea">—¿Cuándo <em class="hint-paren">(conocerse)</em> <input type="text" class="hueco" style="width: 15ch" data-w="0" data-sol="os conocisteis" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> Gala y tú? —<em class="hint-paren">(Conocerse)</em> <input type="text" class="hueco" style="width: 14ch" data-w="1" data-sol="Nos conocimos" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en 1999, durante un viaje a Santo Domingo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="—¿A qué hora acabó la fiesta anoche? —No lo sé. Yo me acosté a las doce." hidden><p class="frase"><span class="linea">—¿A qué hora <em class="hint-paren">(acabar)</em> <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="acabó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> la fiesta anoche? —No lo sé. Yo <em class="hint-paren">(acostarse)</em> <input type="text" class="hueco" style="width: 10ch" data-w="1" data-sol="me acosté" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a las doce.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="¿Con quién saliste el domingo?" hidden><p class="frase"><span class="linea">¿Con quién <em class="hint-paren">(tú, salir)</em> <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="saliste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> el domingo?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Complete the questions."><p class="enunciado">Complete the questions.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Ayer conocí a Donato. ¿A quién conociste ayer?" hidden><p class="frase"><span class="linea">Ayer conocí a Donato. ¿A quién <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="conociste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> ayer?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="El domingo dimos un paseo por el Malecón. ¿Por dónde disteis un paseo el domingo?" hidden><p class="frase"><span class="linea">El domingo dimos un paseo por el Malecón. ¿Por dónde <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="disteis" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> un paseo el domingo?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="De joven, viví seis meses en Chile. ¿Dónde viviste de joven?" hidden><p class="frase"><span class="linea">De joven, viví seis meses en Chile. ¿Dónde <input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="viviste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> de joven?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="El año pasado trabajé en una academia. ¿Dónde trabajaste el año pasado?" hidden><p class="frase"><span class="linea">El año pasado trabajé en una academia. ¿Dónde <input type="text" class="hueco" style="width: 11ch" data-w="0" data-sol="trabajaste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> el año pasado?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Anoche hablé con Alicia. ¿Con quién hablaste anoche?" hidden><p class="frase"><span class="linea">Anoche hablé con Alicia. ¿Con quién <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="hablaste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> anoche?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="La semana pasada comimos en un mesón. ¿Dónde comisteis la semana pasada?" hidden><p class="frase"><span class="linea">La semana pasada comimos en un mesón. ¿Dónde <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="comisteis" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> la semana pasada?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="El sábado pasamos el día con Araceli. ¿Con quién pasasteis el día el sábado?" hidden><p class="frase"><span class="linea">El sábado pasamos el día con Araceli. ¿Con quién <input type="text" class="hueco" style="width: 10ch" data-w="0" data-sol="pasasteis" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> el día el sábado?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Di una fiesta hace una semana. ¿Cuándo diste una fiesta?" hidden><p class="frase"><span class="linea">Di una fiesta hace una semana. ¿Cuándo <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="diste" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> una fiesta?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="2" hidden><section class="ejercicio pasos" data-nv="Complete the story with the pretérito perfecto simple of the verbs in parentheses."><p class="enunciado">Complete the story with the pretérito perfecto simple of the verbs in parentheses.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Una noche me despertó un ruido. Me levanté, encendí la luz y me acerqué a la ventana. En la calle vi una figura vestida de blanco. Cuando la figura me vio, me llamó con la mano. Di un grito y la figura se alejó. Regresé a la cama, apagué la luz y me acosté. Nunca más volví a verla." hidden><p class="frase"><span class="linea">Una noche me <em class="hint-paren">(despertar)</em> <input type="text" class="hueco" style="width: 9ch" data-w="0" data-sol="despertó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> un ruido. <em class="hint-paren">(Levantarse)</em> <input type="text" class="hueco" style="width: 11ch" data-w="1" data-sol="Me levanté" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">, <em class="hint-paren">(encender)</em> <input type="text" class="hueco" style="width: 8ch" data-w="2" data-sol="encendí" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> la luz y <em class="hint-paren">(acercarse)</em> <input type="text" class="hueco" style="width: 11ch" data-w="3" data-sol="me acerqué" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a la ventana. En la calle <em class="hint-paren">(ver)</em> <input type="text" class="hueco" style="width: 3ch" data-w="4" data-sol="vi" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> una figura vestida de blanco. Cuando la figura me <em class="hint-paren">(ver)</em> <input type="text" class="hueco" style="width: 4ch" data-w="5" data-sol="vio" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">, me <em class="hint-paren">(llamar)</em> <input type="text" class="hueco" style="width: 6ch" data-w="6" data-sol="llamó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> con la mano. <em class="hint-paren">(Dar)</em> <input type="text" class="hueco" style="width: 3ch" data-w="7" data-sol="Di" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> un grito y la figura <em class="hint-paren">(alejarse)</em> <input type="text" class="hueco" style="width: 9ch" data-w="8" data-sol="se alejó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">. <em class="hint-paren">(Regresar)</em> <input type="text" class="hueco" style="width: 8ch" data-w="9" data-sol="Regresé" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a la cama, <em class="hint-paren">(apagar)</em> <input type="text" class="hueco" style="width: 7ch" data-w="10" data-sol="apagué" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> la luz y <em class="hint-paren">(acostarse)</em> <input type="text" class="hueco" style="width: 10ch" data-w="11" data-sol="me acosté" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">. Nunca más <em class="hint-paren">(volver)</em> <input type="text" class="hueco" style="width: 6ch" data-w="12" data-sol="volví" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a verla.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="3" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="4" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="5" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="6" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="7" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="8" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="9" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="10" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="11" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="12" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="3" hidden><section class="ejercicio pasos" data-nv="Use the verbs from the box to complete Isabel Allende&#x27;s biography."><p class="enunciado">Use the verbs from the box to complete Isabel Allende&#x27;s biography.</p><div class="wordbox"><span class="word-chip">casarse</span><span class="word-chip">escribir</span><span class="word-chip">nacer</span><span class="word-chip">nacer</span><span class="word-chip">refugiarse</span><span class="word-chip">regresar</span><span class="word-chip">trasladarse</span><span class="word-chip">vivir</span></div><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Isabel Allende es chilena, pero nació en Lima, Perú, el 2 de agosto de 1942. En 1945 su madre regresó a Chile con Isabel y sus hermanos. En 1962 se casó por primera vez y al año siguiente nació su hija Paula. En 1975, dos años después del golpe militar en Chile, se refugió en Caracas, Venezuela. Aquí vivió trece años y escribió su gran éxito, La casa de los espíritus. En 1987 se trasladó a los Estados Unidos, donde reside actualmente." hidden><p class="frase"><span class="linea">Isabel Allende es chilena, pero <input type="text" class="hueco" style="width: 6ch" data-w="0" data-sol="nació" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en Lima, Perú, el 2 de agosto de 1942. En 1945 su madre <input type="text" class="hueco" style="width: 8ch" data-w="1" data-sol="regresó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a Chile con Isabel y sus hermanos. En 1962 <input type="text" class="hueco" style="width: 8ch" data-w="2" data-sol="se casó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> por primera vez y al año siguiente <input type="text" class="hueco" style="width: 6ch" data-w="3" data-sol="nació" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> su hija Paula. En 1975, dos años después del golpe militar en Chile, <input type="text" class="hueco" style="width: 11ch" data-w="4" data-sol="se refugió" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> en Caracas, Venezuela. Aquí <input type="text" class="hueco" style="width: 6ch" data-w="5" data-sol="vivió" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> trece años y <input type="text" class="hueco" style="width: 9ch" data-w="6" data-sol="escribió" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> su gran éxito, La casa de los espíritus. En 1987 <input type="text" class="hueco" style="width: 12ch" data-w="7" data-sol="se trasladó" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> a los Estados Unidos, donde reside actualmente.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="1" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="2" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="3" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="4" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="5" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="6" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control comprobar" data-w="7" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -437,8 +327,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -504,21 +430,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);

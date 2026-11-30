@@ -167,7 +167,9 @@ button:disabled { opacity: .4; cursor: default; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
-.hueco { display: inline-block; min-width: 2.6em; min-height: 1.3em; line-height: 1.3; vertical-align: baseline; margin: 0 .05em;
+/* el hueco lleva siempre un espacio (&nbsp;) para que su linea quede igual, vacio o lleno:
+   justo por debajo del pie de las letras */
+.hueco { display: inline-block; min-width: 2.6em; line-height: 1.05; vertical-align: baseline; margin: 0 .05em;
     border-bottom: 3px solid var(--line); text-align: center; transition: border-color .2s, color .2s; }
 .hueco.activo { border-bottom-color: var(--accent); }
 .hueco.ok { border-bottom-color: var(--ok); color: var(--ok); font-weight: 700; }
@@ -181,6 +183,7 @@ button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
     border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
 input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco-ancho { display: block; width: 100%; margin: 6px 0; text-align: left; }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
@@ -188,6 +191,9 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .tachado { color: var(--bad); opacity: .7; }
 .solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
 .tachado { white-space: nowrap; }
+.banda-prueba { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; text-align: center;
+    padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
+    font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -196,7 +202,7 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tema="que-el-que-quien">
 
 <button class="ghost btn-teoria" onclick="document.getElementById('teoria').showModal()" aria-label="Theory">&#128214;<span class="btn-label"> Theory</span></button>
 <dialog id="teoria" class="teoria">
@@ -261,179 +267,7 @@ It means the same as <strong>el que</strong> and <strong>la que</strong>.</p>
 <button class="teoria-cerrar no-print" onclick="document.getElementById('teoria').close()">&larr; Back to the exercises</button>
 </dialog>
 <h1>Que, el que, quien</h1>
-<div class="page" data-page="0" hidden><section class="ejercicio">
-        <p class="enunciado">Choose the correct form.</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ese es el señor con <select class="blank" data-sol="quien"><option value="">—</option><option>que</option><option>quien</option></select> tienes que hablar.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Necesito el libro <select class="blank" data-sol="que"><option value="">—</option><option>que</option><option>el que</option></select> te presté.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Tengo un amigo <select class="blank" data-sol="que"><option value="">—</option><option>que</option><option>quien</option></select> vive en Panamá.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Este es el restaurante <select class="blank" data-sol="que"><option value="">—</option><option>que</option><option>el que</option></select> me han recomendado.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Este es el agujero por <select class="blank" data-sol="el que"><option value="">—</option><option>que</option><option>el que</option></select> entran los ratones.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Sebastián es el chico <select class="blank" data-sol="que"><option value="">—</option><option>que</option><option>quien</option></select> está hablando con Lola.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Conoces a la señora <select class="blank" data-sol="que"><option value="">—</option><option>que</option><option>la que</option></select> nos ha saludado?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ese es el equipo contra <select class="blank" data-sol="el que"><option value="">—</option><option>que</option><option>el que</option></select> jugamos el domingo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Usa los pañuelos <select class="blank" data-sol="que"><option value="">—</option><option>que</option><option>los que</option></select> están en el baño.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La academia a <select class="blank" data-sol="la que"><option value="">—</option><option>que</option><option>la que</option></select> voy está en el centro.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="1" hidden><section class="ejercicio">
-        <p class="enunciado">Join the two sentences into one with "que", "quien", "quienes", "el que", "la que", "los que" or "las que".</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Tengo un ventilador. Funciona con pilas. Tengo <input type="text" class="blank blank-wide" data-sol="un ventilador que funciona con pilas" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>La vicuña es un mamífero. Vive en los Andes. La vicuña <input type="text" class="blank blank-wide" data-sol="es un mamífero que vive en los Andes" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ayer comimos ostras. ¿Te gustaron? ¿Te gustaron <input type="text" class="blank" data-sol="las ostras que comimos ayer" data-hint="" style="width: 29ch" autocomplete="off">?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Estoy leyendo un libro. Me gusta mucho. Me gusta mucho <input type="text" class="blank" data-sol="el libro que estoy leyendo" data-hint="" style="width: 28ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Paco sale con una chica. La chica es piloto. La chica <input type="text" class="blank" data-sol="que sale con Paco es piloto / con la que sale Paco es piloto" data-hint="hint-39" style="width: 32ch" autocomplete="off">.</span></div>
-            <span class="alt-hint" id="hint-39" hidden></span>
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>He comprado unos cuadros. Te había hablado de ellos. He comprado <input type="text" class="blank blank-wide" data-sol="los cuadros de los que te había hablado" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Ayer conocí a unas chicas. Ana vivía con ellas. Ayer <input type="text" class="blank blank-wide" data-sol="a unas chicas con las que vivía Ana" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="2" hidden><section class="ejercicio">
-        <p class="enunciado">Answer with the words in brackets and the right form of "que", "el que", "quien"...</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Quién es Roberto? <em class="hint-paren">(Un chico. Lo conocí en el parque.)</em> <input type="text" class="blank blank-wide" data-sol="Un chico que conocí en el parque" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Qué es un “abstemio”? <em class="hint-paren">(Una persona. No bebe alcohol.)</em> <input type="text" class="blank blank-wide" data-sol="Una persona que no bebe alcohol" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Qué le has regalado a Cristóbal? <em class="hint-paren">(Un cuadro. Lo he pintado yo.)</em> <input type="text" class="blank" data-sol="Un cuadro que he pintado yo" data-hint="" style="width: 29ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Quién hace tanto ruido? <em class="hint-paren">(Unos obreros. Están arreglando la calle.)</em> <input type="text" class="blank blank-wide" data-sol="Unos obreros que están arreglando la calle" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Quién es Óscar? <em class="hint-paren">(Un chico. Trabajo con él.)</em> <input type="text" class="blank" data-sol="Un chico con el que trabajo" data-hint="" style="width: 29ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Qué es un “ateo”? <em class="hint-paren">(Una persona. No cree en Dios.)</em> <input type="text" class="blank blank-wide" data-sol="Una persona que no cree en Dios" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Qué es un “canguro”? <em class="hint-paren">(Una persona. Cuida niños.)</em> <input type="text" class="blank" data-sol="Una persona que cuida niños" data-hint="" style="width: 29ch" autocomplete="off">.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Qué te ha enseñado? <em class="hint-paren">(Una pluma. Quevedo escribía con ella.)</em> <input type="text" class="blank blank-wide" data-sol="Una pluma con la que escribía Quevedo" data-hint="" autocomplete="off">.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div><div class="page" data-page="3" hidden><section class="ejercicio">
-        <p class="enunciado">Fill in the gaps with "que", "el que", "la que", "los que", "las que" or "lo que".</p>
-        
-        
-        
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Quién es esa chica? </span></div><div class="item-row"><span>–<input type="text" class="blank" data-sol="La que" data-hint="" style="width: 8ch" autocomplete="off"> trabaja con Eduardo.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span><input type="text" class="blank" data-sol="Lo que" data-hint="" style="width: 8ch" autocomplete="off"> tú quieres es imposible.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Qué libro estás leyendo? </span></div><div class="item-row"><span>–<input type="text" class="blank" data-sol="El que" data-hint="" style="width: 8ch" autocomplete="off"> me prestó Antonio.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>Mi casa es <input type="text" class="blank" data-sol="la que" data-hint="" style="width: 8ch" autocomplete="off"> está en aquella esquina.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>¿Recuerdas <input type="text" class="blank" data-sol="lo que" data-hint="" style="width: 8ch" autocomplete="off"> dijiste ayer?</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Quiénes son esas chicas? </span></div><div class="item-row"><span>–<input type="text" class="blank" data-sol="Las que" data-hint="" style="width: 9ch" autocomplete="off"> estuvieron en mi fiesta.</span></div>
-            
-        </div>
-        <div class="item" data-solved="0">
-            <div class="item-row"><span>–¿Quiénes son Guille y Silverio? </span></div><div class="item-row"><span>–<input type="text" class="blank" data-sol="Los que" data-hint="" style="width: 9ch" autocomplete="off"> viven en el sexto.</span></div>
-            
-        </div>
-        
-        <div class="group-controls">
-            <button onclick="checkGroup(this)">Check answers</button>
-            <button class="ghost" onclick="revealGroup(this)">Show solutions</button>
-            <span class="group-feedback"></span>
-        </div>
-    </section></div>
+<div class="page" data-page="0" hidden><section class="ejercicio pasos" data-nv="Choose the correct form."><p class="enunciado">Choose the correct form.</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Ese es el señor con quien tienes que hablar." hidden><p class="frase"><span class="linea">Ese es el señor con <span class="hueco" data-w="0" data-sol="quien">&nbsp;</span> tienes que hablar.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">quien</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Necesito el libro que te presté." hidden><p class="frase"><span class="linea">Necesito el libro <span class="hueco" data-w="0" data-sol="que">&nbsp;</span> te presté.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">el que</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Tengo un amigo que vive en Panamá." hidden><p class="frase"><span class="linea">Tengo un amigo <span class="hueco" data-w="0" data-sol="que">&nbsp;</span> vive en Panamá.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">quien</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Este es el restaurante que me han recomendado." hidden><p class="frase"><span class="linea">Este es el restaurante <span class="hueco" data-w="0" data-sol="que">&nbsp;</span> me han recomendado.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">el que</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Este es el agujero por el que entran los ratones." hidden><p class="frase"><span class="linea">Este es el agujero por <span class="hueco" data-w="0" data-sol="el que">&nbsp;</span> entran los ratones.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">el que</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="Sebastián es el chico que está hablando con Lola." hidden><p class="frase"><span class="linea">Sebastián es el chico <span class="hueco" data-w="0" data-sol="que">&nbsp;</span> está hablando con Lola.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">quien</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="¿Conoces a la señora que nos ha saludado?" hidden><p class="frase"><span class="linea">¿Conoces a la señora <span class="hueco" data-w="0" data-sol="que">&nbsp;</span> nos ha saludado?</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">la que</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="Ese es el equipo contra el que jugamos el domingo." hidden><p class="frase"><span class="linea">Ese es el equipo contra <span class="hueco" data-w="0" data-sol="el que">&nbsp;</span> jugamos el domingo.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">el que</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="9" data-es="Usa los pañuelos que están en el baño." hidden><p class="frase"><span class="linea">Usa los pañuelos <span class="hueco" data-w="0" data-sol="que">&nbsp;</span> están en el baño.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">los que</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="10" data-es="La academia a la que voy está en el centro." hidden><p class="frase"><span class="linea">La academia a <span class="hueco" data-w="0" data-sol="la que">&nbsp;</span> voy está en el centro.</span></p><div class="control opciones" data-w="0" hidden><button class="opcion" onclick="elegir(this)">que</button><button class="opcion" onclick="elegir(this)">la que</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="1" hidden><section class="ejercicio pasos" data-nv="Join the two sentences into one with *que*, *quien*, *quienes*, *el que*, *la que*, *los que* or *las que*."><p class="enunciado">Join the two sentences into one with "que", "quien", "quienes", "el que", "la que", "los que" or "las que".</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="Tengo un ventilador. Funciona con pilas. Tengo un ventilador que funciona con pilas." hidden><p class="frase"><span class="linea">Tengo un ventilador. Funciona con pilas. Tengo <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="un ventilador que funciona con pilas" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="La vicuña es un mamífero. Vive en los Andes. La vicuña es un mamífero que vive en los Andes." hidden><p class="frase"><span class="linea">La vicuña es un mamífero. Vive en los Andes. La vicuña <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="es un mamífero que vive en los Andes" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="Ayer comimos ostras. ¿Te gustaron? ¿Te gustaron las ostras que comimos ayer?" hidden><p class="frase"><span class="linea">Ayer comimos ostras. ¿Te gustaron? ¿Te gustaron <input type="text" class="hueco" style="width: 28ch" data-w="0" data-sol="las ostras que comimos ayer" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Estoy leyendo un libro. Me gusta mucho. Me gusta mucho el libro que estoy leyendo." hidden><p class="frase"><span class="linea">Estoy leyendo un libro. Me gusta mucho. Me gusta mucho <input type="text" class="hueco" style="width: 27ch" data-w="0" data-sol="el libro que estoy leyendo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="Paco sale con una chica. La chica es piloto. La chica que sale con Paco es piloto." hidden><p class="frase"><span class="linea">Paco sale con una chica. La chica es piloto. La chica <input type="text" class="hueco" style="width: 31ch" data-w="0" data-sol="que sale con Paco es piloto / con la que sale Paco es piloto" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="He comprado unos cuadros. Te había hablado de ellos. He comprado los cuadros de los que te había hablado." hidden><p class="frase"><span class="linea">He comprado unos cuadros. Te había hablado de ellos. He comprado <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="los cuadros de los que te había hablado" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="Ayer conocí a unas chicas. Ana vivía con ellas. Ayer a unas chicas con las que vivía Ana." hidden><p class="frase"><span class="linea">Ayer conocí a unas chicas. Ana vivía con ellas. Ayer <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="a unas chicas con las que vivía Ana" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="2" hidden><section class="ejercicio pasos" data-nv="Answer with the words in brackets and the right form of *que*, *el que*, *quien*..."><p class="enunciado">Answer with the words in brackets and the right form of "que", "el que", "quien"...</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="¿Quién es Roberto? Un chico que conocí en el parque." hidden><p class="frase"><span class="linea">¿Quién es Roberto? <em class="hint-paren">(Un chico. Lo conocí en el parque.)</em> <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Un chico que conocí en el parque" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="¿Qué es un “abstemio”? Una persona que no bebe alcohol." hidden><p class="frase"><span class="linea">¿Qué es un “abstemio”? <em class="hint-paren">(Una persona. No bebe alcohol.)</em> <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Una persona que no bebe alcohol" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="¿Qué le has regalado a Cristóbal? Un cuadro que he pintado yo." hidden><p class="frase"><span class="linea">¿Qué le has regalado a Cristóbal? <em class="hint-paren">(Un cuadro. Lo he pintado yo.)</em> <input type="text" class="hueco" style="width: 28ch" data-w="0" data-sol="Un cuadro que he pintado yo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="¿Quién hace tanto ruido? Unos obreros que están arreglando la calle." hidden><p class="frase"><span class="linea">¿Quién hace tanto ruido? <em class="hint-paren">(Unos obreros. Están arreglando la calle.)</em> <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Unos obreros que están arreglando la calle" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="¿Quién es Óscar? Un chico con el que trabajo." hidden><p class="frase"><span class="linea">¿Quién es Óscar? <em class="hint-paren">(Un chico. Trabajo con él.)</em> <input type="text" class="hueco" style="width: 28ch" data-w="0" data-sol="Un chico con el que trabajo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="¿Qué es un “ateo”? Una persona que no cree en Dios." hidden><p class="frase"><span class="linea">¿Qué es un “ateo”? <em class="hint-paren">(Una persona. No cree en Dios.)</em> <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Una persona que no cree en Dios" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="¿Qué es un “canguro”? Una persona que cuida niños." hidden><p class="frase"><span class="linea">¿Qué es un “canguro”? <em class="hint-paren">(Una persona. Cuida niños.)</em> <input type="text" class="hueco" style="width: 28ch" data-w="0" data-sol="Una persona que cuida niños" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="8" data-es="¿Qué te ha enseñado? Una pluma con la que escribía Quevedo." hidden><p class="frase"><span class="linea">¿Qué te ha enseñado? <em class="hint-paren">(Una pluma. Quevedo escribía con ella.)</em> <input type="text" class="hueco hueco-ancho" data-w="0" data-sol="Una pluma con la que escribía Quevedo" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div><div class="page" data-page="3" hidden><section class="ejercicio pasos" data-nv="Fill in the gaps with *que*, *el que*, *la que*, *los que*, *las que* or *lo que*."><p class="enunciado">Fill in the gaps with "que", "el que", "la que", "los que", "las que" or "lo que".</p><div class="progreso" aria-hidden="true"><span></span></div><div class="paso" data-i="1" data-es="–¿Quién es esa chica? –La que trabaja con Eduardo." hidden><p class="frase"><span class="linea">–¿Quién es esa chica? </span><span class="linea">–<input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="La que" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> trabaja con Eduardo.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="2" data-es="Lo que tú quieres es imposible." hidden><p class="frase"><span class="linea"><input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="Lo que" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> tú quieres es imposible.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="3" data-es="–¿Qué libro estás leyendo? –El que me prestó Antonio." hidden><p class="frase"><span class="linea">–¿Qué libro estás leyendo? </span><span class="linea">–<input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="El que" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> me prestó Antonio.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="4" data-es="Mi casa es la que está en aquella esquina." hidden><p class="frase"><span class="linea">Mi casa es <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="la que" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> está en aquella esquina.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="5" data-es="¿Recuerdas lo que dijiste ayer?" hidden><p class="frase"><span class="linea">¿Recuerdas <input type="text" class="hueco" style="width: 7ch" data-w="0" data-sol="lo que" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> dijiste ayer?</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="6" data-es="–¿Quiénes son esas chicas? –Las que estuvieron en mi fiesta." hidden><p class="frase"><span class="linea">–¿Quiénes son esas chicas? </span><span class="linea">–<input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="Las que" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> estuvieron en mi fiesta.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso" data-i="7" data-es="–¿Quiénes son Guille y Silverio? –Los que viven en el sexto." hidden><p class="frase"><span class="linea">–¿Quiénes son Guille y Silverio? </span><span class="linea">–<input type="text" class="hueco" style="width: 8ch" data-w="0" data-sol="Los que" oninput="this.classList.remove('bad')" onkeydown="if(event.key==='Enter'){event.preventDefault();escribir(this)}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"> viven en el sexto.</span></p><div class="control comprobar" data-w="0" hidden><button aria-label="Check" onclick="escribir(this)">&#10003;</button></div><div class="control seguir" hidden><button aria-label="Continue" onclick="seguirTrasSolucion(this)">&rarr;</button></div></div><div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div></section></div>
 
     <div class="page-nav">
         <button class="ghost" id="btn-prev" onclick="showPage(currentPage - 1)">&larr; Previous</button>
@@ -516,8 +350,44 @@ function showPage(i){
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
 function pasosDe(sec){ return [...sec.querySelectorAll('.paso')]; }
+// Resultados: con ?alumno=NOMBRE en el enlace (se recuerda en este navegador), cada ejercicio
+// "una_a_una" terminado va a Firestore (coleccion resultados de spanishmind-practica), como el
+// dictado y los juegos. No se envia nada sin alumno ni en modo prueba (?prueba, localhost o un
+// navegador de Javi marcado con /prueba-javi/).
+const PARAMS = new URLSearchParams(location.search);
+let ALUMNO = (PARAMS.get('alumno') || '').trim().toLowerCase();
+try { if (ALUMNO) localStorage.setItem('exes:alumno', ALUMNO); else ALUMNO = localStorage.getItem('exes:alumno') || ''; } catch (e) {}
+const PRUEBA = (() => {
+  let marca = false;
+  try { marca = localStorage.getItem('spanishmind-dispositivo-javi') === '1'; } catch (e) {}
+  return marca || PARAMS.has('prueba') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+})();
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/spanishmind-practica/databases/(default)/documents/resultados';
+function apuntarFallo(paso, valor){
+  const sec = paso.closest('.pasos');
+  sec._fallos = sec._fallos || {};
+  const f = sec._fallos[paso.dataset.i] = sec._fallos[paso.dataset.i] || { primera: false, mal: [] };
+  if (!paso.dataset.vuelta) f.primera = true;
+  if ((valor || '').trim()) f.mal.push(valor.trim());
+}
+function enviarResultados(sec){
+  if (!ALUMNO || PRUEBA || sec.dataset.enviado) return;
+  sec.dataset.enviado = '1';
+  const fallos = sec._fallos || {};
+  const n = +sec.closest('.page').dataset.page + 1;
+  const ev = [...sec.querySelectorAll('.paso[data-i]:not([data-vuelta])')].map(p => {
+    const f = fallos[p.dataset.i];
+    return { n: n, nv: sec.dataset.nv, es: p.dataset.es, ok: !(f && f.primera), mal: f ? f.mal : [] };
+  });
+  const campos = { alumno: { stringValue: ALUMNO.slice(0, 39) }, tema: { stringValue: ('exes:' + document.body.dataset.tema).slice(0, 79) },
+    sesion: { stringValue: Math.random().toString(36).slice(2, 10) }, fecha: { timestampValue: new Date().toISOString() },
+    eventos: { stringValue: JSON.stringify(ev).slice(0, 19000) } };
+  fetch(FIRESTORE, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: campos }) }).catch(() => {});
+}
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
+  if (i === n) enviarResultados(sec);
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -583,21 +453,32 @@ function elegir(btn){
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
     btn.closest('.paso').dataset.fallado = '1';
+    apuntarFallo(btn.closest('.paso'), btn.textContent);
   }
 }
 function escribir(el){
   const paso = el.closest('.paso');
   const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
   if (h.disabled) return;
+  // "ø" = el hueco se deja vacio
+  if (h.dataset.sol === '\u00f8') {
+    if (h.value.trim() === '' || norm(h.value) === norm('\u00f8')) { resuelto(paso, h, '', 'ok'); return; }
+  } else if (!h.value.trim()) { sacudir(h); h.focus(); return; }   // vacio: no cuenta como intento
   const alts = h.dataset.sol.split('/');
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
   paso.dataset.fallado = '1';
+  apuntarFallo(paso, h.value);
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
+  if (ALUMNO && PRUEBA) {
+    const b = document.createElement('div');
+    b.textContent = 'PRUEBA'; b.setAttribute('role', 'status'); b.className = 'banda-prueba';
+    document.body.prepend(b);
+  }
   document.querySelectorAll('.pasos').forEach(sec => {
     pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
     mostrarPaso(sec, 0);
