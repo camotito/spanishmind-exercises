@@ -87,6 +87,14 @@
   puntos:
     verbos-go: verbs-with-a-g
   teoria: [ref-verbos-go]
+- slug: reflexivos
+  titulo: "me levanto, te duchas"
+  resumen: "Verbs that come with <b>me</b> (<i>myself</i>): <b>me levanto</b>, <b>te duchas</b>, <b>se siente</b>."
+  puntos:
+    reflexividad-sentirse: me-myself
+    reflexivo-se: me-te-se
+    reflexivos-con-modales: with-quiero-puedo-voy-a
+  teoria: [ref-reflexivos]
 - slug: preterito-perfecto-simple-regulares
   titulo: "Pretérito perfecto simple"
   sub: "Regular verbs"

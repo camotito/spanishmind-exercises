@@ -189,6 +189,27 @@
   "ancla": "verbs-with-a-g"
  },
  {
+  "slug": "reflexivos",
+  "titulo": "me levanto, te duchas",
+  "sub": "",
+  "punto": "reflexividad-sentirse",
+  "ancla": "me-myself"
+ },
+ {
+  "slug": "reflexivos",
+  "titulo": "me levanto, te duchas",
+  "sub": "",
+  "punto": "reflexivo-se",
+  "ancla": "me-te-se"
+ },
+ {
+  "slug": "reflexivos",
+  "titulo": "me levanto, te duchas",
+  "sub": "",
+  "punto": "reflexivos-con-modales",
+  "ancla": "with-quiero-puedo-voy-a"
+ },
+ {
   "slug": "preterito-perfecto-simple-regulares",
   "titulo": "Pretérito perfecto simple",
   "sub": "Regular verbs",
