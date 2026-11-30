@@ -95,6 +95,11 @@
     reflexivo-se: me-te-se
     reflexivos-con-modales: with-quiero-puedo-voy-a
   teoria: [ref-reflexivos]
+- slug: reflexivos-handbok
+  titulo: "me siento, me levanto"
+  sub: "Alternative from the Handbok"
+  resumen: "Verbs that come with <b>me</b> (<i>myself</i>): <b>me siento bien</b>, <b>me levanto</b>."
+  teoria: [ref-reflexivos-handbok]
 - slug: preterito-perfecto-simple-regulares
   titulo: "Pretérito perfecto simple"
   sub: "Regular verbs"
