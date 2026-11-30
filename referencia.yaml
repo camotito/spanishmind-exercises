@@ -87,16 +87,8 @@
   puntos:
     verbos-go: verbs-with-a-g
   teoria: [ref-verbos-go]
-- slug: lo-miro
-  titulo: "lo miro, la veo"
-  resumen: "Say <i>it</i>, <i>him</i> or <i>her</i> with one short word before the verb: <b>lo miro</b>."
-  puntos:
-    sujeto-vs-objeto-det: who-receives-the-action
-    pcd-lo-la: it-him-her
-    pcd-los-las: it-him-her
-  teoria: [ref-lo-miro]
 - slug: me-miro
-  titulo: "me miro"
+  titulo: "Reflexive verbs: me miro"
   resumen: "<b>me miro</b> = <i>I look at myself</i>"
   puntos:
     reflexivo-se: myself-yourself-himself

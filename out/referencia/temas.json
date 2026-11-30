@@ -189,43 +189,22 @@
   "ancla": "verbs-with-a-g"
  },
  {
-  "slug": "lo-miro",
-  "titulo": "lo miro, la veo",
-  "sub": "",
-  "punto": "sujeto-vs-objeto-det",
-  "ancla": "who-receives-the-action"
- },
- {
-  "slug": "lo-miro",
-  "titulo": "lo miro, la veo",
-  "sub": "",
-  "punto": "pcd-lo-la",
-  "ancla": "it-him-her"
- },
- {
-  "slug": "lo-miro",
-  "titulo": "lo miro, la veo",
-  "sub": "",
-  "punto": "pcd-los-las",
-  "ancla": "it-him-her"
- },
- {
   "slug": "me-miro",
-  "titulo": "me miro",
+  "titulo": "Reflexive verbs: me miro",
   "sub": "",
   "punto": "reflexivo-se",
   "ancla": "myself-yourself-himself"
  },
  {
   "slug": "me-miro",
-  "titulo": "me miro",
+  "titulo": "Reflexive verbs: me miro",
   "sub": "",
   "punto": "reflexividad-sentirse",
   "ancla": "when-english-doesnt-say-myself"
  },
  {
   "slug": "me-miro",
-  "titulo": "me miro",
+  "titulo": "Reflexive verbs: me miro",
   "sub": "",
   "punto": "reflexivos-con-modales",
   "ancla": "with-quiero-puedo-voy-a"
