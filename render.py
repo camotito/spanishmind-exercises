@@ -273,7 +273,9 @@ button.opcion { min-width: 120px; min-height: 56px; padding: 10px 22px; font-siz
 button.opcion.ok { border-color: var(--ok); background: #eef5ea; color: var(--ok); opacity: 1; }
 button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
 .pasos .escribir { display: flex; gap: 10px; justify-content: center; align-items: center; }
-.pasos .escribir input.blank { font-size: 1.25rem; width: 12ch; text-align: center; }
+.pasos .escribir input.blank { font-size: 1.25rem; width: 15ch; max-width: 70vw; text-align: center; }
+.pasos .escribir input.blank:focus { outline: none; border-bottom-color: var(--accent); }
+.pasos .escribir input.blank.bad { border-bottom-color: var(--bad); }
 .pasos .escribir button { min-width: 56px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -419,7 +421,8 @@ function escribir(form){
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.pasos').forEach(sec => mostrarPaso(sec, 0));
 });
-document.addEventListener('DOMContentLoaded', () => showPage(0));
+// #N en el enlace abre el ejercicio N (p. ej. tema.html#2 desde los deberes)
+document.addEventListener('DOMContentLoaded', () => showPage((parseInt(location.hash.slice(1), 10) || 1) - 1));
 """
 
 
@@ -675,7 +678,7 @@ def render_paso(item, n):
         else:
             controles.append(
                 f'<form class="control escribir" data-w="{w}" onsubmit="escribir(this);return false" hidden>'
-                f'<input type="text" class="blank" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">'
+                f'<input type="text" class="blank" oninput="this.classList.remove(\'bad\')" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">'
                 f'<button type="submit" aria-label="Check">&#10003;</button></form>')
         w += 1
     frase.append(esc_body(texto[pos:]))
