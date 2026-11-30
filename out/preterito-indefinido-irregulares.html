@@ -455,8 +455,17 @@ function siguienteHueco(paso, foco){
   if (h.tagName === 'INPUT' && foco !== false && !paso.closest('.page[hidden]')) h.focus();
   return true;
 }
+// frase fallada: vuelve al final del ejercicio, limpia (como mucho dos veces)
+const originales = new WeakMap();
 function siguientePaso(paso){
   const sec = paso.closest('.pasos');
+  const vuelta = +(paso.dataset.vuelta || 0);
+  if (paso.dataset.fallado && vuelta < 2) {
+    const copia = originales.get(paso).cloneNode(true);
+    copia.dataset.vuelta = vuelta + 1;
+    originales.set(copia, originales.get(paso));
+    sec.querySelector('.paso.fin').before(copia);
+  }
   mostrarPaso(sec, pasosDe(sec).indexOf(paso) + 1);
 }
 function seguirTrasSolucion(btn){
@@ -496,6 +505,7 @@ function elegir(btn){
     resuelto(btn.closest('.paso'), h, btn.textContent, 'ok');
   } else {
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
+    btn.closest('.paso').dataset.fallado = '1';
   }
 }
 function escribir(el){
@@ -506,11 +516,15 @@ function escribir(el){
   const bien = alts.find(a => norm(a) === norm(h.value));
   if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
   h.classList.add('bad'); sacudir(h); h.focus();
+  paso.dataset.fallado = '1';
   h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
   if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.pasos').forEach(sec => mostrarPaso(sec, 0));
+  document.querySelectorAll('.pasos').forEach(sec => {
+    pasosDe(sec).forEach(p => originales.set(p, p.cloneNode(true)));
+    mostrarPaso(sec, 0);
+  });
 });
 // #N en el enlace abre el ejercicio N (p. ej. tema.html#2 desde los deberes)
 document.addEventListener('DOMContentLoaded', () => showPage((parseInt(location.hash.slice(1), 10) || 1) - 1));
