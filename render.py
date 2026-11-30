@@ -272,11 +272,13 @@ button.opcion { min-width: 120px; min-height: 56px; padding: 10px 22px; font-siz
     border-radius: 14px; transition: border-color .2s, background .2s, opacity .2s; }
 button.opcion.ok { border-color: var(--ok); background: #eef5ea; color: var(--ok); opacity: 1; }
 button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
-.pasos .escribir { display: flex; gap: 10px; justify-content: center; align-items: center; }
-.pasos .escribir input.blank { font-size: 1.25rem; width: 15ch; max-width: 70vw; text-align: center; }
-.pasos .escribir input.blank:focus { outline: none; border-bottom-color: var(--accent); }
-.pasos .escribir input.blank.bad { border-bottom-color: var(--bad); }
-.pasos .escribir button { min-width: 56px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
+input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
+    border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
+input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
+input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.pasos .comprobar { display: flex; justify-content: center; }
+.pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
 .sacude { animation: sacude .35s; }
@@ -354,7 +356,7 @@ function showPage(i){
   if (next) next.disabled = currentPage === pages.length - 1;
   window.scrollTo(0, 0);
   const paso = pages[currentPage].querySelector('.pasos .paso:not([hidden])');
-  const inp = paso && paso.querySelector('.control:not([hidden]) input');
+  const inp = paso && paso.querySelector('input.hueco.activo');
   if (inp) inp.focus();
 }
 // ejercicios "una_a_una": una frase por pantalla; al acertar, pasa sola
@@ -372,12 +374,11 @@ function siguienteHueco(paso, foco){
   h.classList.add('activo');
   const c = paso.querySelector('.control[data-w="' + h.dataset.w + '"]');
   c.hidden = false;
-  const inp = c.querySelector('input');
-  if (inp && foco !== false && !paso.closest('.page[hidden]')) inp.focus();
+  if (h.tagName === 'INPUT' && foco !== false && !paso.closest('.page[hidden]')) h.focus();
   return true;
 }
 function resuelto(paso, h, valor, clase){
-  h.textContent = valor;
+  if (h.tagName === 'INPUT') { h.value = valor; h.disabled = true; } else h.textContent = valor;
   h.classList.remove('activo');
   h.classList.add(clase);
   const quedan = paso.querySelector('.hueco:not(.ok):not(.revelado)');
@@ -402,21 +403,16 @@ function elegir(btn){
     btn.classList.add('mal'); btn.disabled = true; sacudir(h);
   }
 }
-function escribir(form){
-  const inp = form.querySelector('input'), h = huecoDe(form);
+function escribir(el){
+  const paso = el.closest('.paso');
+  const h = el.tagName === 'INPUT' ? el : huecoDe(el.closest('.control'));
+  if (h.disabled) return;
   const alts = h.dataset.sol.split('/');
-  const bien = alts.find(a => norm(a) === norm(inp.value));
-  if (bien !== undefined) {
-    inp.classList.add('ok'); inp.disabled = true;
-    resuelto(form.closest('.paso'), h, bien.trim(), 'ok');
-    return;
-  }
-  inp.classList.add('bad'); sacudir(inp);
-  form.dataset.fallos = (+form.dataset.fallos || 0) + 1;
-  if (+form.dataset.fallos >= 2) {
-    inp.disabled = true;
-    resuelto(form.closest('.paso'), h, alts[0].trim(), 'revelado');
-  }
+  const bien = alts.find(a => norm(a) === norm(h.value));
+  if (bien !== undefined) { resuelto(paso, h, bien.trim(), 'ok'); return; }
+  h.classList.add('bad'); sacudir(h); h.focus();
+  h.dataset.fallos = (+h.dataset.fallos || 0) + 1;
+  if (+h.dataset.fallos >= 2) resuelto(paso, h, alts[0].trim(), 'revelado');
 }
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.pasos').forEach(sec => mostrarPaso(sec, 0));
@@ -669,17 +665,21 @@ def render_paso(item, n):
             frase.append(f'<em class="hint-paren">{esc_body(payload)}</em>')
             continue
         sol = sols[w]
-        frase.append(f'<span class="hueco" data-w="{w}" data-sol="{esc(sol)}"></span>')
         if kind == "choice":
+            frase.append(f'<span class="hueco" data-w="{w}" data-sol="{esc(sol)}"></span>')
             botones = "".join(
                 f'<button class="opcion" onclick="elegir(this)">{esc(o.strip())}</button>'
                 for o in payload.split("/"))
             controles.append(f'<div class="control opciones" data-w="{w}" hidden>{botones}</div>')
         else:
+            # hueco libre: se escribe dentro de la frase; Intro o el boton comprueban
+            frase.append(
+                f'<input type="text" class="hueco" data-w="{w}" data-sol="{esc(sol)}" style="width: {input_width(sol) - 1}ch" '
+                f'oninput="this.classList.remove(\'bad\')" onkeydown="if(event.key===\'Enter\'){{event.preventDefault();escribir(this)}}" '
+                f'aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">')
             controles.append(
-                f'<form class="control escribir" data-w="{w}" onsubmit="escribir(this);return false" hidden>'
-                f'<input type="text" class="blank" oninput="this.classList.remove(\'bad\')" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false">'
-                f'<button type="submit" aria-label="Check">&#10003;</button></form>')
+                f'<div class="control comprobar" data-w="{w}" hidden>'
+                f'<button aria-label="Check" onclick="escribir(this)">&#10003;</button></div>')
         w += 1
     frase.append(esc_body(texto[pos:]))
     lineas = [l for l in DIALOGO_RE.split("".join(frase)) if l.strip()]

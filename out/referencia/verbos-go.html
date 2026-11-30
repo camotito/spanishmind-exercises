@@ -176,11 +176,13 @@ button.opcion { min-width: 120px; min-height: 56px; padding: 10px 22px; font-siz
     border-radius: 14px; transition: border-color .2s, background .2s, opacity .2s; }
 button.opcion.ok { border-color: var(--ok); background: #eef5ea; color: var(--ok); opacity: 1; }
 button.opcion.mal { border-color: var(--bad); color: var(--bad); opacity: .45; }
-.pasos .escribir { display: flex; gap: 10px; justify-content: center; align-items: center; }
-.pasos .escribir input.blank { font-size: 1.25rem; width: 15ch; max-width: 70vw; text-align: center; }
-.pasos .escribir input.blank:focus { outline: none; border-bottom-color: var(--accent); }
-.pasos .escribir input.blank.bad { border-bottom-color: var(--bad); }
-.pasos .escribir button { min-width: 56px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
+input.hueco { font: inherit; color: var(--secondary); background: transparent; border: none; border-radius: 0;
+    border-bottom: 3px solid var(--line); padding: 0; max-width: 100%; outline: none; }
+input.hueco.activo { border-bottom-color: var(--accent); }
+input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
+input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.pasos .comprobar { display: flex; justify-content: center; }
+.pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
 .sacude { animation: sacude .35s; }

@@ -79,56 +79,56 @@
    "una_a_una": true,
    "items": [
     {
-     "texto_enunciado": "Los lunes _____ tarde.",
+     "texto_enunciado": "Los lunes _____ (levantarse) tarde.",
      "solucion_correcta": [
       "me levanto"
      ],
      "traduccion": "On Mondays I get up late."
     },
     {
-     "texto_enunciado": "Mi amiga _____ antes de cenar.",
+     "texto_enunciado": "Mi amiga _____ (ducharse) antes de cenar.",
      "solucion_correcta": [
       "se ducha"
      ],
      "traduccion": "My friend showers before having dinner."
     },
     {
-     "texto_enunciado": "No tengo ganas de _____ hoy.",
+     "texto_enunciado": "No tengo ganas de _____ (ducharse) hoy.",
      "solucion_correcta": [
       "ducharme"
      ],
      "traduccion": "I don't feel like showering today."
     },
     {
-     "texto_enunciado": "Voy a _____ temprano mañana.",
+     "texto_enunciado": "Voy a _____ (levantarse) temprano mañana.",
      "solucion_correcta": [
       "levantarme"
      ],
      "traduccion": "I'm going to get up early tomorrow."
     },
     {
-     "texto_enunciado": "Creo que mis amigos _____ temprano.",
+     "texto_enunciado": "Creo que mis amigos _____ (despertarse) temprano.",
      "solucion_correcta": [
       "se despiertan"
      ],
      "traduccion": "I think my friends wake up early."
     },
     {
-     "texto_enunciado": "¿_____ a las ocho?",
+     "texto_enunciado": "¿_____ (despertarse) a las ocho?",
      "solucion_correcta": [
       "Te despiertas/Se despierta/Se despiertan/Os despertáis"
      ],
      "traduccion": "Do you wake up at eight?"
     },
     {
-     "texto_enunciado": "Mi amiga _____ mal hoy.",
+     "texto_enunciado": "Mi amiga _____ (sentirse) mal hoy.",
      "solucion_correcta": [
       "se siente"
      ],
      "traduccion": "My friend feels bad today."
     },
     {
-     "texto_enunciado": "Mi amigo no puede _____ temprano.",
+     "texto_enunciado": "Mi amigo no puede _____ (despertarse) temprano.",
      "solucion_correcta": [
       "despertarse"
      ],
