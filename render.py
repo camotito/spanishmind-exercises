@@ -717,6 +717,19 @@ def render_conjugacion(data):
     return f"<h2>{esc(data['titulo'])}</h2>" + "<hr>".join(partes)
 
 
+def referencia_de(tema):
+    """Slug de la pagina de referencia.yaml que enlaza este tema en `practica`."""
+    import yaml
+    ruta = os.path.join(HERE, "referencia.yaml")
+    if not os.path.exists(ruta):
+        return None
+    with open(ruta, encoding="utf-8") as f:
+        for t in yaml.safe_load(f) or []:
+            if tema in (t.get("practica") or []):
+                return t["slug"]
+    return None
+
+
 def build_html(data, granularidad="ejercicio"):
     # "teoria_de": <tema> reutiliza la hoja de teoria de otro tema (mismos casos de uso)
     teoria = cargar_teoria(data.get("teoria_de", data["tema"]))
@@ -727,6 +740,14 @@ def build_html(data, granularidad="ejercicio"):
 {teoria}
 <button class="teoria-cerrar no-print" onclick="document.getElementById('teoria').close()">&larr; Back to the exercises</button>
 </dialog>""" if teoria else ""
+    if not teoria:
+        # sin hoja de teoria propia: el boton lleva a la pagina de la referencia
+        # gramatical que lista este tema en su `practica` (referencia.yaml)
+        slug = referencia_de(data["tema"])
+        if slug:
+            teoria = True
+            teoria_html = f"""
+<button class="ghost btn-teoria" onclick="location.href='referencia/{slug}.html'" aria-label="Theory">&#128214;<span class="btn-label"> Theory</span></button>"""
     conj = cargar_conjugacion(data["tema"])
     conj_html = f"""
 <button class="ghost btn-conj{' con-teoria' if teoria else ''}" onclick="document.getElementById('conj').showModal()" aria-label="Conjugation tables" title="Conjugation tables">&#9638;</button>

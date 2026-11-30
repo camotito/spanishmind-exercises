@@ -1,0 +1,240 @@
+{
+ "tema": "verbos-con-me-te-se",
+ "titulo": "Me levanto",
+ "descripcion_gramatical": "Verbos con me, te, se",
+ "ejercicios": [
+  {
+   "tipologia": "T2",
+   "enunciado": "Look at the pictures and complete the sentences with the verbs from the box.",
+   "items": [
+    {
+     "texto_enunciado": "Arturo _____ a las ocho.",
+     "solucion_correcta": [
+      "se despierta"
+     ]
+    },
+    {
+     "texto_enunciado": "Merche y Ernesto _____ a las ocho y media.",
+     "solucion_correcta": [
+      "se levantan"
+     ]
+    },
+    {
+     "texto_enunciado": "Jaime _____ todas las mañanas.",
+     "solucion_correcta": [
+      "se ducha"
+     ]
+    },
+    {
+     "texto_enunciado": "Jaime _____ después de ducharse.",
+     "solucion_correcta": [
+      "se viste"
+     ]
+    },
+    {
+     "texto_enunciado": "Merche y Ernesto _____ a las once y media.",
+     "solucion_correcta": [
+      "se acuestan"
+     ]
+    }
+   ],
+   "banco_palabras": [
+    "acostarse",
+    "despertarse",
+    "ducharse",
+    "levantarse",
+    "vestirse"
+   ],
+   "contexto_grafico": {
+    "tipo": "functional_images",
+    "datos": [
+     {
+      "numero": "1",
+      "personajes": "Arturo",
+      "accion": "Se despierta y bosteza en la cama.",
+      "hora": "08:00"
+     },
+     {
+      "numero": "2",
+      "personajes": "Merche y Ernesto",
+      "accion": "Se levantan de la cama.",
+      "hora": "08:30"
+     },
+     {
+      "numero": "3",
+      "personajes": "Jaime",
+      "accion": "Se ducha.",
+      "hora": null
+     },
+     {
+      "numero": "4",
+      "personajes": "Jaime",
+      "accion": "Se viste y se pone la corbata.",
+      "hora": null
+     },
+     {
+      "numero": "5",
+      "personajes": "Merche y Ernesto",
+      "accion": "Están acostados en la cama.",
+      "hora": "23:30"
+     }
+    ]
+   },
+   "grafico_necesario": false
+  },
+  {
+   "tipologia": "T8",
+   "enunciado": "Complete the sentences with the verbs from the box. Some sentences are negative.",
+   "items": [
+    {
+     "texto_enunciado": "Javi _____ con un jabón especial.",
+     "solucion_correcta": [
+      "se lava"
+     ]
+    },
+    {
+     "texto_enunciado": "(yo) _____ traje para ir a trabajar.",
+     "solucion_correcta": [
+      "Me pongo"
+     ]
+    },
+    {
+     "texto_enunciado": "Los gatos _____ a los árboles.",
+     "solucion_correcta": [
+      "se suben"
+     ]
+    },
+    {
+     "texto_enunciado": "José _____ todavía. No tiene barba.",
+     "solucion_correcta": [
+      "no se afeita"
+     ]
+    },
+    {
+     "texto_enunciado": "Susana _____ los ojos algunas veces.",
+     "solucion_correcta": [
+      "se pinta"
+     ]
+    },
+    {
+     "texto_enunciado": "Ángel y yo _____ mucho en las fiestas.",
+     "solucion_correcta": [
+      "nos divertimos"
+     ]
+    },
+    {
+     "texto_enunciado": "Pepe es muy sucio. _____ mucho la ropa.",
+     "solucion_correcta": [
+      "Se mancha"
+     ]
+    },
+    {
+     "texto_enunciado": "Alberto es muy tímido. _____ a hablar con Sarita.",
+     "solucion_correcta": [
+      "No se atreve"
+     ]
+    },
+    {
+     "texto_enunciado": "A Iván no le gusta el cine; _____ mucho cuando va.",
+     "solucion_correcta": [
+      "se aburre"
+     ]
+    },
+    {
+     "texto_enunciado": "Mi hermana y yo _____ el pelo todos los días.",
+     "solucion_correcta": [
+      "nos lavamos"
+     ]
+    },
+    {
+     "texto_enunciado": "Los canguros _____ con las patas cuando los atacan.",
+     "solucion_correcta": [
+      "se defienden"
+     ]
+    },
+    {
+     "texto_enunciado": "Mi abuela _____ cuando sube escaleras.",
+     "solucion_correcta": [
+      "se cansa"
+     ]
+    }
+   ],
+   "banco_palabras": [
+    "aburrirse",
+    "afeitarse",
+    "atreverse",
+    "cansarse",
+    "defenderse",
+    "divertirse",
+    "lavarse",
+    "lavarse",
+    "mancharse",
+    "pintarse",
+    "ponerse",
+    "subirse"
+   ]
+  },
+  {
+   "tipologia": "T4",
+   "enunciado": "Complete the questions and the answers with the verbs in brackets.",
+   "items": [
+    {
+     "texto_enunciado": "—¿A qué hora (tú, levantarse) _____? —_____ a las siete.",
+     "solucion_correcta": [
+      "te levantas",
+      "Me levanto"
+     ]
+    },
+    {
+     "texto_enunciado": "—¿(tú, ponerse) _____ pijama para dormir? —No, _____ camisón.",
+     "solucion_correcta": [
+      "Te pones",
+      "me pongo"
+     ]
+    },
+    {
+     "texto_enunciado": "—¿(vosotros, bañarse) _____ en el mar en verano? —No, pero _____ en la piscina.",
+     "solucion_correcta": [
+      "Os bañáis",
+      "nos bañamos"
+     ]
+    },
+    {
+     "texto_enunciado": "—¿Qué (vosotros, ponerse) _____ los domingos? —_____ ropa normal: vaqueros y una camisa.",
+     "solucion_correcta": [
+      "os ponéis",
+      "Nos ponemos"
+     ]
+    },
+    {
+     "texto_enunciado": "—¿Con qué (tú, afeitarse) _____? —_____ con maquinilla eléctrica.",
+     "solucion_correcta": [
+      "te afeitas",
+      "Me afeito"
+     ]
+    },
+    {
+     "texto_enunciado": "—¿(tú, vestirse) _____ antes o después de desayunar? —_____ después de desayunar.",
+     "solucion_correcta": [
+      "Te vistes",
+      "Me visto"
+     ]
+    },
+    {
+     "texto_enunciado": "—¿A qué hora (levantarse) _____ tus padres los domingos? —_____ temprano, sobre las nueve.",
+     "solucion_correcta": [
+      "se levantan",
+      "Se levantan"
+     ]
+    },
+    {
+     "texto_enunciado": "—¿Y a qué hora (acostarse) _____ ellos? —_____ también temprano, sobre las diez.",
+     "solucion_correcta": [
+      "se acuestan",
+      "Se acuestan"
+     ]
+    }
+   ]
+  }
+ ]
+}

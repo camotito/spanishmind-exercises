@@ -146,6 +146,17 @@
   tiempos_permitidos: ["presente de indicativo"]
   grafico: directory
 
+- tema: pronombres-complemento-directo
+  etapa: object-pronouns
+  titulo: "Te amo"
+  descripcion_gramatical: "Pronombres personales de complemento directo"
+  unidad_libro: 35
+  forma_verbal: null
+  depende_de: [sustantivos-genero-profesiones]
+  ejercicios_permitidos: [T3]
+  tiempos_permitidos: ["presente de indicativo"]
+  grafico: none
+
 - tema: pronombres-lo-la-le
   etapa: object-pronouns
   titulo: "Le, la, lo"
@@ -167,6 +178,28 @@
   ejercicios_permitidos: [T3, T10]
   tiempos_permitidos: ["verbos reflexivos"]
   grafico: none
+
+- tema: verbos-con-me-te-se
+  etapa: reflexive
+  titulo: "Me levanto"
+  descripcion_gramatical: "Verbos con me, te, se"
+  unidad_libro: 53
+  forma_verbal: "verbos reflexivos"
+  depende_de: [pronombres-reflexivos-y-con-valor-reciproco]
+  ejercicios_permitidos: [T2, T8, T4]
+  tiempos_permitidos: ["verbos reflexivos"]
+  grafico: functional_images
+
+- tema: verbos-con-y-sin-se
+  etapa: reflexive
+  titulo: "Me lavo / lavo"
+  descripcion_gramatical: "Contraste entre verbos con y sin me, te, se"
+  unidad_libro: 54
+  forma_verbal: "verbos reflexivos"
+  depende_de: [verbos-con-me-te-se]
+  ejercicios_permitidos: [T2, T8, T5]
+  tiempos_permitidos: ["verbos reflexivos"]
+  grafico: functional_images
 
 - tema: imperativo-afirmativo-verbos-regulares
   etapa: commands
