@@ -47,6 +47,7 @@ h1 small { display: block; font-family: var(--font-body); font-size: 1.05rem; fo
 .practica a, .temas a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
     background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; min-height: 44px; }
 .practica svg { width: 18px; height: 18px; flex: none; }
+main img, body img { display: block; max-width: 100%; height: auto; margin: 16px auto; border-radius: 14px; }
 .temas { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .temas a { background: var(--card); color: var(--secondary); border: 1px solid var(--line); border-radius: 14px; display: block; }
 .temas a small { display: block; font-weight: 400; color: #777; }

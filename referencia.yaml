@@ -87,19 +87,22 @@
   puntos:
     verbos-go: verbs-with-a-g
   teoria: [ref-verbos-go]
-- slug: reflexivos
-  titulo: "me levanto, te duchas"
-  resumen: "Verbs that come with <b>me</b> (<i>myself</i>): <b>me levanto</b>, <b>te duchas</b>, <b>se siente</b>."
+- slug: lo-miro
+  titulo: "lo miro, la veo"
+  resumen: "Say <i>it</i>, <i>him</i> or <i>her</i> with one short word before the verb: <b>lo miro</b>."
   puntos:
-    reflexividad-sentirse: me-myself
-    reflexivo-se: me-te-se
+    sujeto-vs-objeto-det: who-receives-the-action
+    pcd-lo-la: it-him-her
+    pcd-los-las: it-him-her
+  teoria: [ref-lo-miro]
+- slug: me-miro
+  titulo: "me miro, me levanto"
+  resumen: "<b>me</b> = <i>myself</i>: <b>me miro</b> = <i>I look at myself</i>."
+  puntos:
+    reflexivo-se: myself-yourself-himself
+    reflexividad-sentirse: when-english-doesnt-say-myself
     reflexivos-con-modales: with-quiero-puedo-voy-a
-  teoria: [ref-reflexivos]
-- slug: reflexivos-handbok
-  titulo: "me siento, me levanto"
-  sub: "Alternative from the Handbok"
-  resumen: "Verbs that come with <b>me</b> (<i>myself</i>): <b>me siento bien</b>, <b>me levanto</b>."
-  teoria: [ref-reflexivos-handbok]
+  teoria: [ref-me-miro]
 - slug: preterito-perfecto-simple-regulares
   titulo: "Pretérito perfecto simple"
   sub: "Regular verbs"

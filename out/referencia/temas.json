@@ -189,31 +189,46 @@
   "ancla": "verbs-with-a-g"
  },
  {
-  "slug": "reflexivos",
-  "titulo": "me levanto, te duchas",
+  "slug": "lo-miro",
+  "titulo": "lo miro, la veo",
   "sub": "",
-  "punto": "reflexividad-sentirse",
-  "ancla": "me-myself"
+  "punto": "sujeto-vs-objeto-det",
+  "ancla": "who-receives-the-action"
  },
  {
-  "slug": "reflexivos",
-  "titulo": "me levanto, te duchas",
+  "slug": "lo-miro",
+  "titulo": "lo miro, la veo",
+  "sub": "",
+  "punto": "pcd-lo-la",
+  "ancla": "it-him-her"
+ },
+ {
+  "slug": "lo-miro",
+  "titulo": "lo miro, la veo",
+  "sub": "",
+  "punto": "pcd-los-las",
+  "ancla": "it-him-her"
+ },
+ {
+  "slug": "me-miro",
+  "titulo": "me miro, me levanto",
   "sub": "",
   "punto": "reflexivo-se",
-  "ancla": "me-te-se"
+  "ancla": "myself-yourself-himself"
  },
  {
-  "slug": "reflexivos",
-  "titulo": "me levanto, te duchas",
+  "slug": "me-miro",
+  "titulo": "me miro, me levanto",
+  "sub": "",
+  "punto": "reflexividad-sentirse",
+  "ancla": "when-english-doesnt-say-myself"
+ },
+ {
+  "slug": "me-miro",
+  "titulo": "me miro, me levanto",
   "sub": "",
   "punto": "reflexivos-con-modales",
   "ancla": "with-quiero-puedo-voy-a"
- },
- {
-  "slug": "reflexivos-handbok",
-  "titulo": "me siento, me levanto",
-  "sub": "Alternative from the Handbok",
-  "punto": ""
  },
  {
   "slug": "preterito-perfecto-simple-regulares",
