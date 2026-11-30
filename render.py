@@ -257,7 +257,9 @@ button:disabled { opacity: .4; cursor: default; }
 .pasos .progreso { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 4px 0 8px; }
 .pasos .progreso span { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 99px; transition: width .4s ease; }
 .paso { min-height: 44vh; display: flex; flex-direction: column; justify-content: center; }
-.paso[hidden], .pasos .control[hidden] { display: none; }
+.paso[hidden], .pasos .control[hidden], .hueco[hidden] { display: none; }
+.pasos .seguir button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pasos .seguir button:focus:not(:focus-visible) { outline: none; }
 .frase { font-size: 1.5rem; line-height: 1.6; text-align: center; margin: 0 0 4px; color: var(--secondary); }
 .frase .linea { display: block; }
 .trad { text-align: center; color: #777; font-style: italic; margin: 0 0 28px; }
@@ -277,7 +279,11 @@ input.hueco { font: inherit; color: var(--secondary); background: transparent; b
 input.hueco.activo { border-bottom-color: var(--accent); }
 input.hueco.bad { border-bottom-color: var(--bad); color: var(--bad); }
 input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
-.pasos .comprobar { display: flex; justify-content: center; }
+.pasos .comprobar, .pasos .seguir { display: flex; justify-content: center; }
+.pasos .seguir button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; background: var(--ok); }
+.tachado { color: var(--bad); opacity: .7; }
+.solucion { color: var(--ok); font-weight: 700; border-bottom: 3px solid var(--ok); white-space: nowrap; }
+.tachado { white-space: nowrap; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
@@ -377,17 +383,34 @@ function siguienteHueco(paso, foco){
   if (h.tagName === 'INPUT' && foco !== false && !paso.closest('.page[hidden]')) h.focus();
   return true;
 }
+function siguientePaso(paso){
+  const sec = paso.closest('.pasos');
+  mostrarPaso(sec, pasosDe(sec).indexOf(paso) + 1);
+}
+function seguirTrasSolucion(btn){
+  const paso = btn.closest('.paso');
+  if (!siguienteHueco(paso)) siguientePaso(paso);
+}
 function resuelto(paso, h, valor, clase){
+  if (clase === 'revelado') {
+    // lo que escribio, tachado, y la solucion en verde; sigue cuando el alumno quiera
+    const fallo = document.createElement('s'); fallo.className = 'tachado'; fallo.textContent = h.value.trim();
+    const sol = document.createElement('span'); sol.className = 'solucion'; sol.textContent = valor;
+    h.classList.remove('activo'); h.classList.add('revelado'); h.disabled = true; h.hidden = true;
+    h.after(sol); if (fallo.textContent) h.after(fallo, ' ');
+    paso.querySelectorAll('.control').forEach(c => { c.hidden = true; });
+    const seguir = paso.querySelector('.control.seguir');
+    seguir.hidden = false; seguir.querySelector('button').focus();
+    return;
+  }
   if (h.tagName === 'INPUT') { h.value = valor; h.disabled = true; } else h.textContent = valor;
   h.classList.remove('activo');
   h.classList.add(clase);
   const quedan = paso.querySelector('.hueco:not(.ok):not(.revelado)');
-  const sec = paso.closest('.pasos');
-  const espera = clase === 'revelado' ? 1600 : (quedan ? 350 : 800);
   setTimeout(() => {
     if (quedan) siguienteHueco(paso);
-    else mostrarPaso(sec, pasosDe(sec).indexOf(paso) + 1);
-  }, espera);
+    else siguientePaso(paso);
+  }, quedan ? 350 : 800);
 }
 function sacudir(el){ el.classList.remove('sacude'); void el.offsetWidth; el.classList.add('sacude'); }
 function huecoDe(control){
@@ -685,8 +708,11 @@ def render_paso(item, n):
     lineas = [l for l in DIALOGO_RE.split("".join(frase)) if l.strip()]
     frase_html = "".join(f'<span class="linea">{l}</span>' for l in lineas)
     trad = f'<p class="trad">{esc(item["traduccion"])}</p>' if item.get("traduccion") else ""
+    # tras fallar dos veces: la solucion se queda a la vista hasta que el alumno sigue
+    seguir = ('<div class="control seguir" hidden><button aria-label="Continue" '
+              'onclick="seguirTrasSolucion(this)">&rarr;</button></div>')
     return (f'<div class="paso" hidden><p class="frase">{frase_html}</p>{trad}'
-            f'{"".join(controles)}</div>')
+            f'{"".join(controles)}{seguir}</div>')
 
 
 def render_pasos(ej, header):
