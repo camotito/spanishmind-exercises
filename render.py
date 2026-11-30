@@ -291,6 +291,17 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
     padding: 4px 0; background: #ffe9eb; color: #d70015; border-bottom: 2px solid #d70015;
     font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
+.paso.fin { gap: 28px; align-items: center; }
+button.siguiente-ej { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; background: var(--ok); }
+.pasos > .enunciado { font-weight: 400; font-size: .92rem; color: #8a8a8a; }
+body.en-pasos button.ghost.btn-teoria { animation: none; }
+@media (max-width: 620px) {
+    body.en-pasos { margin-top: 16px; }
+    body.en-pasos h1, body.en-pasos .page-nav, body.en-pasos .volver-indice { display: none; }
+    body.en-pasos .ejercicio.pasos { background: transparent; border: none; padding: 0; margin: 0; }
+    body.en-pasos .pasos > .enunciado { padding-right: 52px; min-height: 44px; }
+    body.en-pasos button.ghost.btn-teoria { width: 40px; height: 40px; font-size: 1.1rem; top: 12px; right: 12px; box-shadow: none; }
+}
 .fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
     border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
 .sacude { animation: sacude .35s; }
@@ -360,6 +371,8 @@ function showPage(i){
   if (!pages.length) return;
   currentPage = Math.max(0, Math.min(i, pages.length - 1));
   pages.forEach((p, idx) => { p.hidden = idx !== currentPage; });
+  // en movil, un ejercicio de una frase por pantalla va sin titulo, sin Previous/Next y sin tarjeta
+  document.body.classList.toggle('en-pasos', !!pages[currentPage].querySelector('.pasos'));
   const indicator = document.getElementById('page-indicator');
   if (indicator) indicator.textContent = (currentPage + 1) + ' / ' + pages.length;
   const prev = document.getElementById('btn-prev');
@@ -424,6 +437,11 @@ function siguienteHueco(paso, foco){
   c.hidden = false;
   if (h.tagName === 'INPUT' && foco !== false && !paso.closest('.page[hidden]')) h.focus();
   return true;
+}
+// al terminar un ejercicio: el siguiente del tema, o la portada si era el ultimo
+function siguienteEjercicio(){
+  const total = document.querySelectorAll('.page').length;
+  if (currentPage < total - 1) showPage(currentPage + 1); else location.href = '/' + location.search;
 }
 // frase fallada: vuelve al final del ejercicio, limpia (como mucho dos veces)
 const originales = new WeakMap();
@@ -803,7 +821,8 @@ def render_pasos(items, enunciado, header):
     pasos = "".join(render_paso(it, i) for i, it in enumerate(items, start=1))
     return (f'<section class="ejercicio pasos" data-nv="{esc(enunciado)}">{header}'
             f'<div class="progreso" aria-hidden="true"><span></span></div>{pasos}'
-            f'<div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span></div>'
+            f'<div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span>'
+            f'<button class="siguiente-ej" onclick="siguienteEjercicio()" aria-label="Next exercise">&rarr;</button></div>'
             f'</section>')
 
 
