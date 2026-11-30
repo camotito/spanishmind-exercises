@@ -16,9 +16,9 @@
      "traduccion": "My friend gets up late."
     },
     {
-     "texto_enunciado": "Yo (me/se) ducho antes de trabajar.",
+     "texto_enunciado": "(Me/Se) ducho antes de trabajar.",
      "solucion_correcta": [
-      "me"
+      "Me"
      ],
      "traduccion": "I shower before working."
     },
@@ -65,9 +65,9 @@
      "traduccion": "My friend's name is Tom."
     },
     {
-     "texto_enunciado": "Yo (lo/se) llamo cada día.",
+     "texto_enunciado": "(Lo/Se) llamo cada día.",
      "solucion_correcta": [
-      "lo"
+      "Lo"
      ],
      "traduccion": "I call him every day."
     }
