@@ -96,6 +96,11 @@
     reflexivos-con-modales: with-quiero-puedo-voy-a
   teoria: [ref-me-miro]
   practica: [verbos-con-me-te-se, verbos-con-y-sin-se]
+- slug: algun-ningun-cualquier
+  titulo: "algún, ningún, cualquier"
+  resumen: "Three ways to say <i>any</i>."
+  punto: algun-ninguno-cualquier
+  teoria: [ref-algun-ningun-cualquier]
 - slug: preterito-perfecto-simple-regulares
   titulo: "Pretérito perfecto simple"
   sub: "Regular verbs"
