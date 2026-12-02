@@ -368,6 +368,139 @@
      ]
     }
    ]
+  },
+  {
+   "tipologia": "T5",
+   "enunciado": "Choose the correct word.",
+   "una_a_una": true,
+   "items": [
+    {
+     "texto_enunciado": "Esta noche quiero quedar(te/me) en casa.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "Tonight I want to stay at home."
+    },
+    {
+     "texto_enunciado": "Mi hermana (se/me) muda a Londres.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My sister is moving to London."
+    },
+    {
+     "texto_enunciado": "¿(Te/Se) quedas en casa el sábado?",
+     "solucion_correcta": [
+      "Te"
+     ],
+     "traduccion": "Are you staying at home on Saturday?"
+    },
+    {
+     "texto_enunciado": "Mis padres quieren mudar(me/se) a España.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My parents want to move to Spain."
+    },
+    {
+     "texto_enunciado": "Mañana necesito despertar(se/me) a las seis.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "Tomorrow I need to wake up at six."
+    },
+    {
+     "texto_enunciado": "¿Quieres quedar(te/se) a cenar?",
+     "solucion_correcta": [
+      "te"
+     ],
+     "traduccion": "Do you want to stay for dinner?"
+    },
+    {
+     "texto_enunciado": "Mi madre (me/se) llama los domingos.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "My mother calls me on Sundays."
+    },
+    {
+     "texto_enunciado": "¿Cómo (se/te) sientes hoy?",
+     "solucion_correcta": [
+      "te"
+     ],
+     "traduccion": "How do you feel today?"
+    },
+    {
+     "texto_enunciado": "Mis amigos van a quedar(me/se) en un hotel.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My friends are going to stay in a hotel."
+    }
+   ]
+  },
+  {
+   "tipologia": "T4",
+   "enunciado": "Write the missing part in Spanish.",
+   "una_a_una": true,
+   "items": [
+    {
+     "texto_enunciado": "Esta Navidad _____ (quedarse) en casa.",
+     "solucion_correcta": [
+      "me quedo"
+     ],
+     "traduccion": "This Christmas I'm staying at home."
+    },
+    {
+     "texto_enunciado": "Mi hermano _____ (mudarse) a Madrid en enero.",
+     "solucion_correcta": [
+      "se muda"
+     ],
+     "traduccion": "My brother is moving to Madrid in January."
+    },
+    {
+     "texto_enunciado": "Tengo ganas de _____ (mudarse) a España.",
+     "solucion_correcta": [
+      "mudarme"
+     ],
+     "traduccion": "I feel like moving to Spain."
+    },
+    {
+     "texto_enunciado": "Mi novio va a _____ (quedarse) en casa esta noche.",
+     "solucion_correcta": [
+      "quedarse"
+     ],
+     "traduccion": "My boyfriend is going to stay at home tonight."
+    },
+    {
+     "texto_enunciado": "¿A qué hora _____ (despertarse) los sábados?",
+     "solucion_correcta": [
+      "te despiertas/se despierta/se despiertan"
+     ],
+     "traduccion": "What time do you wake up on Saturdays?"
+    },
+    {
+     "texto_enunciado": "Mis padres no quieren _____ (mudarse).",
+     "solucion_correcta": [
+      "mudarse"
+     ],
+     "traduccion": "My parents don't want to move."
+    },
+    {
+     "texto_enunciado": "Hoy _____ (sentirse) muy bien.",
+     "solucion_correcta": [
+      "me siento"
+     ],
+     "traduccion": "Today I feel very good."
+    },
+    {
+     "texto_enunciado": "Mi amiga no puede _____ (quedarse) mucho tiempo.",
+     "solucion_correcta": [
+      "quedarse"
+     ],
+     "traduccion": "My friend can't stay long."
+    }
+   ]
   }
  ]
 }
