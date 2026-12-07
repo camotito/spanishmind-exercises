@@ -377,6 +377,17 @@
   tiempos_permitidos: ["verbos reflexivos", "pretérito perfecto simple"]
   grafico: none
 
+- tema: preterito-perfecto-compuesto-o-simple
+  etapa: past
+  titulo: "He trabajado, trabajé"
+  descripcion_gramatical: "Pretérito perfecto compuesto y pretérito perfecto simple"
+  unidad_libro: 62
+  forma_verbal: null
+  depende_de: [preterito-indefinido-irregulares]
+  ejercicios_permitidos: [T4, T5]
+  tiempos_permitidos: ["verbos reflexivos", "pretérito perfecto simple", "pretérito perfecto compuesto"]
+  grafico: none
+
 - tema: cuanto-cuantos
   etapa: nouns-numbers-time
   titulo: "¿Cuánto pan? ¿Cuántos días? [BORRADOR SIN REVISAR]"
