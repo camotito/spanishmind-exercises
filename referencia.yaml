@@ -8,7 +8,7 @@
 # Orden = orden de la lista (el de la progresion).
 # puntos: varios puntos del arbol en una pagina, cada uno con el ancla (id de la
 # cabecera, la pone teoria_md.py) de su apartado: la chuleta enlaza a ese apartado.
-# tablas: true pone arriba el enlace a la pagina con solo las tablas de los tres pasados.
+# tablas: <slug> pone arriba el enlace a la pagina con solo las tablas de ese pasado (PASADOS en build_referencia.py).
 # Fuente de la teoria: apuntes de Javi en contenido-clases/material/explicaciones.
 - slug: quiero-puedo-tengo-que
   titulo: "quiero, puedo, tengo que"
@@ -116,7 +116,7 @@
   conjugacion: [preterito-indefinido-regulares]
   teoria: [preterito-indefinido-regulares]
   practica: [preterito-indefinido-regulares]
-  tablas: true
+  tablas: tablas-perfecto-simple
 - slug: preterito-perfecto-simple-irregulares
   titulo: "Pretérito perfecto simple"
   sub: "Irregular verbs"
@@ -124,7 +124,7 @@
   conjugacion: [preterito-indefinido-irregulares]
   plegar: [preterito-indefinido-irregulares]
   practica: [preterito-indefinido-irregulares]
-  tablas: true
+  tablas: tablas-perfecto-simple
 - slug: imperfecto
   titulo: "Pretérito imperfecto"
   punto: pasado-imperfecto
@@ -132,7 +132,7 @@
   conjugacion: [imperfecto]
   teoria: [imperfecto]
   practica: []
-  tablas: true
+  tablas: tablas-imperfecto
 - slug: que-el-que-quien
   titulo: "Que, el que, quien"
   punto: relativos

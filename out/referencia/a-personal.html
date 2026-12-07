@@ -255,8 +255,10 @@ a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary)
 .acciones button { background: var(--card); color: var(--secondary); border: 1px solid var(--line); }
 .acciones svg { width: 18px; height: 18px; flex: none; }
 @media (max-width: 620px) { .acciones button { display: none; } }
-.tiempo h2 small { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: #777; }
-.tiempo + .tiempo { margin-top: 2.4em; }
+.grupo h2 { margin-top: 1.2em; }
+.grupo.irr { margin-top: 2.6em; padding-top: .8em; border-top: 3px solid var(--primary); }
+.grupo.irr h2 { color: var(--primary); }
+.grupo hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
 @media (max-width: 480px) { body.tablas .ref .tbl { margin: 0 -14px; } body.tablas table.conj { font-size: .8rem; } body.tablas table.conj th, body.tablas table.conj td { padding: 5px 3px; } }
 @media print {
     body.tablas > main { display: block !important; }
@@ -265,9 +267,8 @@ a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary)
     body.tablas table.conj { break-inside: avoid; font-size: 9.5pt; margin: 4px 0 10px; }
     body.tablas table.conj th, body.tablas table.conj td { padding: 2px 8px; }
     body.tablas .no-print { display: none !important; }
-    .tiempo + .tiempo { break-before: page; margin-top: 0; }
-    .tiempo h2 { margin-top: 0; }
-    .tiempo hr { display: none; }
+    .grupo h2 { break-after: avoid; }
+    .grupo hr { margin: .6em 0; }
     .ref .tbl { overflow: visible; }
 }
 </style>

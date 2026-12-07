@@ -255,8 +255,10 @@ a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary)
 .acciones button { background: var(--card); color: var(--secondary); border: 1px solid var(--line); }
 .acciones svg { width: 18px; height: 18px; flex: none; }
 @media (max-width: 620px) { .acciones button { display: none; } }
-.tiempo h2 small { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: #777; }
-.tiempo + .tiempo { margin-top: 2.4em; }
+.grupo h2 { margin-top: 1.2em; }
+.grupo.irr { margin-top: 2.6em; padding-top: .8em; border-top: 3px solid var(--primary); }
+.grupo.irr h2 { color: var(--primary); }
+.grupo hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
 @media (max-width: 480px) { body.tablas .ref .tbl { margin: 0 -14px; } body.tablas table.conj { font-size: .8rem; } body.tablas table.conj th, body.tablas table.conj td { padding: 5px 3px; } }
 @media print {
     body.tablas > main { display: block !important; }
@@ -265,15 +267,14 @@ a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary)
     body.tablas table.conj { break-inside: avoid; font-size: 9.5pt; margin: 4px 0 10px; }
     body.tablas table.conj th, body.tablas table.conj td { padding: 2px 8px; }
     body.tablas .no-print { display: none !important; }
-    .tiempo + .tiempo { break-before: page; margin-top: 0; }
-    .tiempo h2 { margin-top: 0; }
-    .tiempo hr { display: none; }
+    .grupo h2 { break-after: avoid; }
+    .grupo hr { margin: .6em 0; }
     .ref .tbl { overflow: visible; }
 }
 </style>
 </head>
 <body>
-<h1>Pretérito perfecto simple<small>Regular verbs</small></h1><p class="resumen">To say what happened at a specific moment in the finished past.</p><a class="solo-tablas" href="tablas-pasados.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Past tenses<small>Conjugation tables</small></span></a><div class="ref"><div class="tbl"><table class="conj"><thead><tr><th></th><th>-ar<small>trabajar</small></th><th>-er / -ir<small>comer / vivir</small></th></tr></thead><tbody><tr><th scope="row">Yo</th><td><span class="r">trabaj</span>-<b>é</b></td><td><span class="r">com</span>-<b>í</b></td></tr><tr><th scope="row">Tú</th><td><span class="r">trabaj</span>-<b>aste</b></td><td><span class="r">com</span>-<b>iste</b></td></tr><tr><th scope="row">Él / Ella / Usted</th><td><span class="r">trabaj</span>-<b>ó</b></td><td><span class="r">com</span>-<b>ió</b></td></tr><tr><th scope="row">Nosotros / Nosotras</th><td><span class="r">trabaj</span>-<b>amos</b></td><td><span class="r">com</span>-<b>imos</b></td></tr><tr><th scope="row">Vosotros / Vosotras</th><td><span class="r">trabaj</span>-<b>asteis</b></td><td><span class="r">com</span>-<b>isteis</b></td></tr><tr><th scope="row">Ellos / Ellas / Ustedes</th><td><span class="r">trabaj</span>-<b>aron</b></td><td><span class="r">com</span>-<b>ieron</b></td></tr></tbody></table><p></p><h3>Watch out</h3>
+<h1>Pretérito perfecto simple<small>Regular verbs</small></h1><p class="resumen">To say what happened at a specific moment in the finished past.</p><a class="solo-tablas" href="tablas-perfecto-simple.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Conjugation tables<small>Only the tables</small></span></a><div class="ref"><div class="tbl"><table class="conj"><thead><tr><th></th><th>-ar<small>trabajar</small></th><th>-er / -ir<small>comer / vivir</small></th></tr></thead><tbody><tr><th scope="row">Yo</th><td><span class="r">trabaj</span>-<b>é</b></td><td><span class="r">com</span>-<b>í</b></td></tr><tr><th scope="row">Tú</th><td><span class="r">trabaj</span>-<b>aste</b></td><td><span class="r">com</span>-<b>iste</b></td></tr><tr><th scope="row">Él / Ella / Usted</th><td><span class="r">trabaj</span>-<b>ó</b></td><td><span class="r">com</span>-<b>ió</b></td></tr><tr><th scope="row">Nosotros / Nosotras</th><td><span class="r">trabaj</span>-<b>amos</b></td><td><span class="r">com</span>-<b>imos</b></td></tr><tr><th scope="row">Vosotros / Vosotras</th><td><span class="r">trabaj</span>-<b>asteis</b></td><td><span class="r">com</span>-<b>isteis</b></td></tr><tr><th scope="row">Ellos / Ellas / Ustedes</th><td><span class="r">trabaj</span>-<b>aron</b></td><td><span class="r">com</span>-<b>ieron</b></td></tr></tbody></table><p></p><h3>Watch out</h3>
 <ul>
 <li><b>dar</b> takes <i>-er/-ir</i> endings without accent: di, diste, dio, dimos, disteis, dieron.</li>
 <li><b>ver</b> works the same way: vi, viste, vio, vimos, visteis, vieron.</li>

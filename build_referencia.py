@@ -62,8 +62,10 @@ a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary)
 .acciones button { background: var(--card); color: var(--secondary); border: 1px solid var(--line); }
 .acciones svg { width: 18px; height: 18px; flex: none; }
 @media (max-width: 620px) { .acciones button { display: none; } }
-.tiempo h2 small { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: #777; }
-.tiempo + .tiempo { margin-top: 2.4em; }
+.grupo h2 { margin-top: 1.2em; }
+.grupo.irr { margin-top: 2.6em; padding-top: .8em; border-top: 3px solid var(--primary); }
+.grupo.irr h2 { color: var(--primary); }
+.grupo hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
 @media (max-width: 480px) { body.tablas .ref .tbl { margin: 0 -14px; } body.tablas table.conj { font-size: .8rem; } body.tablas table.conj th, body.tablas table.conj td { padding: 5px 3px; } }
 @media print {
     body.tablas > main { display: block !important; }
@@ -72,9 +74,8 @@ a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary)
     body.tablas table.conj { break-inside: avoid; font-size: 9.5pt; margin: 4px 0 10px; }
     body.tablas table.conj th, body.tablas table.conj td { padding: 2px 8px; }
     body.tablas .no-print { display: none !important; }
-    .tiempo + .tiempo { break-before: page; margin-top: 0; }
-    .tiempo h2 { margin-top: 0; }
-    .tiempo hr { display: none; }
+    .grupo h2 { break-after: avoid; }
+    .grupo hr { margin: .6em 0; }
     .ref .tbl { overflow: visible; }
 }
 """
@@ -92,38 +93,51 @@ IMPRIMIR = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
             'stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-8h16v8h-2M6 14h12v7H6z"/></svg>')
 
 # Solo las tablas de los tres pasados, sin teoria, para quien ya sabe las reglas
-# y quiere recordar las formas (Javi, 7 dic 2026). PDF: build_pdfs.py.
+# y quiere recordar las formas (Javi, 7 dic 2026): una pagina y un PDF por tiempo,
+# primero los regulares y despues, marcados, los irregulares. PDF: build_pdfs.py.
+# (slug, nombre, ejemplo, regulares, irregulares); cada parte: [(tema, bloques)], None = todos
 TABLAS_PASADOS = "tablas-pasados"
 PASADOS = [
-    ("Pretérito perfecto compuesto", "he trabajado", ["preterito-perfecto-compuesto"]),
-    ("Pretérito perfecto simple", "trabajé", ["preterito-indefinido-regulares", "preterito-indefinido-irregulares"]),
-    ("Pretérito imperfecto", "trabajaba", ["imperfecto"]),
+    ("tablas-perfecto-compuesto", "Pretérito perfecto compuesto", "he trabajado",
+     [("preterito-perfecto-compuesto", [0])], [("preterito-perfecto-compuesto", [1])]),
+    ("tablas-perfecto-simple", "Pretérito perfecto simple", "trabajé",
+     [("preterito-indefinido-regulares", None)], [("preterito-indefinido-irregulares", None)]),
+    ("tablas-imperfecto", "Pretérito imperfecto", "trabajaba",
+     [("imperfecto", [0])], [("imperfecto", [1])]),
 ]
 
 
-def build_tablas_pasados():
-    secciones = ""
-    for nombre, ejemplo, temas in PASADOS:
-        tablas = ""
-        for tema in temas:
-            conj = render.cargar_conjugacion(tema)
-            if not conj:
-                raise SystemExit(f"falta content/{tema}.conjugacion.json")
-            bloques = [{k: v for k, v in b.items() if k not in ("intro", "nota")} for b in conj["bloques"]]
-            tablas += f'<div class="tbl">{render.render_conjugacion({"titulo": "", "bloques": bloques}).replace("<h2></h2>", "", 1)}</div>'
-        secciones += (f'<section class="tiempo"><h2>{render.esc(nombre)}<small>{render.esc(ejemplo)}</small></h2>'
-                      f'{tablas}</section>')
-    acciones = (f'<div class="acciones no-print"><a href="../pdf/{TABLAS_PASADOS}.pdf" download>{BAJAR}PDF</a>'
+def _tablas(partes):
+    html = ""
+    for tema, cuales in partes:
+        conj = render.cargar_conjugacion(tema)
+        if not conj:
+            raise SystemExit(f"falta content/{tema}.conjugacion.json")
+        bloques = [{k: v for k, v in b.items() if k not in ("intro", "nota")}
+                   for i, b in enumerate(conj["bloques"]) if cuales is None or i in cuales]
+        html += f'<div class="tbl">{render.render_conjugacion({"titulo": "", "bloques": bloques}).replace("<h2></h2>", "", 1)}</div>'
+    return html
+
+
+def build_tablas_tiempo(slug, nombre, ejemplo, regulares, irregulares):
+    acciones = (f'<div class="acciones no-print"><a href="../pdf/{slug}.pdf" download>{BAJAR}PDF</a>'
                 f'<button onclick="print()" aria-label="Print">{IMPRIMIR}</button></div>')
-    cuerpo = (f'<main class="tablas"><h1>Past tenses<small>Conjugation tables</small></h1>{acciones}'
-              f'<div class="ref">{secciones}</div></main>')
-    return pagina("Past tenses: conjugation tables", cuerpo, ("index.html", "Grammar reference")).replace(
+    cuerpo = (f'<main class="tablas"><h1>{render.esc(nombre)}<small>{render.esc(ejemplo)}</small></h1>{acciones}'
+              f'<div class="ref"><section class="grupo"><h2>Regular verbs</h2>{_tablas(regulares)}</section>'
+              f'<section class="grupo irr"><h2>Irregular verbs</h2>{_tablas(irregulares)}</section></div></main>')
+    return pagina(f"{nombre}: conjugation tables", cuerpo, (f"{TABLAS_PASADOS}.html", "Past tenses")).replace(
         "<body>", '<body class="tablas">', 1)
 
 
-def enlace_tablas():
-    return (f'<a class="solo-tablas" href="{TABLAS_PASADOS}.html">{TABLA}'
-            f'<span>Past tenses<small>Conjugation tables</small></span></a>')
+def build_tablas_pasados():
+    lista = "".join(f'<li>{enlace_tablas(slug, nombre, ejemplo)}</li>' for slug, nombre, ejemplo, _, _ in PASADOS)
+    cuerpo = f'<h1>Past tenses<small>Conjugation tables</small></h1><ul class="temas">{lista}</ul>'
+    return pagina("Past tenses: conjugation tables", cuerpo, ("index.html", "Grammar reference"))
+
+
+def enlace_tablas(slug=TABLAS_PASADOS, nombre="Past tenses", sub="Conjugation tables"):
+    return (f'<a class="solo-tablas" href="{slug}.html">{TABLA}'
+            f'<span>{render.esc(nombre)}<small>{render.esc(sub)}</small></span></a>')
 
 
 def pagina(titulo, cuerpo, volver):
@@ -212,7 +226,7 @@ def build_tema(t):
     sub = f'<small>{render.esc(t["sub"])}</small>' if t.get("sub") else ""
     cuerpo = (f'<h1>{render.esc(t["titulo"])}{sub}</h1>'
               + (f'<p class="resumen">{t["resumen"]}</p>' if t.get("resumen") else "")
-              + (enlace_tablas() if t.get("tablas") else "")
+              + (enlace_tablas(t["tablas"], "Conjugation tables", "Only the tables") if t.get("tablas") else "")
               +               f'<div class="ref">{"".join(partes)}</div>'
               + (f'<section class="practica"><h2>Exercises</h2><div>{practica}</div></section>' if practica else ""))
     return pagina(t["titulo"] + (f": {t['sub']}" if t.get("sub") else ""), cuerpo, ("index.html", "Grammar reference"))
@@ -227,10 +241,13 @@ def main():
         with open(ruta, "w", encoding="utf-8") as f:
             f.write(build_tema(t))
         print(f"✅ {ruta}")
-    ruta = os.path.join(OUT_DIR, f"{TABLAS_PASADOS}.html")
-    with open(ruta, "w", encoding="utf-8") as f:
-        f.write(build_tablas_pasados())
-    print(f"✅ {ruta}")
+    paginas = {TABLAS_PASADOS: build_tablas_pasados()}
+    paginas.update({p[0]: build_tablas_tiempo(*p) for p in PASADOS})
+    for slug, html in paginas.items():
+        ruta = os.path.join(OUT_DIR, f"{slug}.html")
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"✅ {ruta}")
     lista = f"<li>{enlace_tablas()}</li>" + "".join(
         f'<li><a href="{t["slug"]}.html">{render.esc(t["titulo"])}{f'<small>{render.esc(t["sub"])}</small>' if t.get("sub") else ""}</a></li>'
         for t in temas)
