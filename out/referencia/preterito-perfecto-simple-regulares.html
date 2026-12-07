@@ -244,10 +244,36 @@ main img, body img { display: block; max-width: 100%; height: auto; margin: 16px
 .temas { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .temas a { background: var(--card); color: var(--secondary); border: 1px solid var(--line); border-radius: 14px; display: block; }
 .temas a small { display: block; font-weight: 400; color: #777; }
+.temas a.solo-tablas, a.solo-tablas { display: flex; align-items: center; gap: 12px; }
+a.solo-tablas small { display: block; font-weight: 400; color: #777; font-size: .85rem; }
+a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary); }
+.ref + a.solo-tablas, .resumen + a.solo-tablas { display: inline-flex; padding: 10px 18px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--line); color: var(--secondary); text-decoration: none; font-weight: 600; min-height: 44px; margin-bottom: 1em; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin: -.2em 0 1em; }
+.acciones a, .acciones button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    background: var(--primary); color: #fff; text-decoration: none; font: inherit; font-weight: 600; border: 0; min-height: 44px; cursor: pointer; }
+.acciones button { background: var(--card); color: var(--secondary); border: 1px solid var(--line); }
+.acciones svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 620px) { .acciones button { display: none; } }
+.tiempo h2 small { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: #777; }
+.tiempo + .tiempo { margin-top: 2.4em; }
+@media (max-width: 480px) { body.tablas .ref .tbl { margin: 0 -14px; } body.tablas table.conj { font-size: .8rem; } body.tablas table.conj th, body.tablas table.conj td { padding: 5px 3px; } }
+@media print {
+    body.tablas > main { display: block !important; }
+    @page { margin: 12mm; }
+    body.tablas { font-size: 10pt; }
+    body.tablas table.conj { break-inside: avoid; font-size: 9.5pt; margin: 4px 0 10px; }
+    body.tablas table.conj th, body.tablas table.conj td { padding: 2px 8px; }
+    body.tablas .no-print { display: none !important; }
+    .tiempo + .tiempo { break-before: page; margin-top: 0; }
+    .tiempo h2 { margin-top: 0; }
+    .tiempo hr { display: none; }
+    .ref .tbl { overflow: visible; }
+}
 </style>
 </head>
 <body>
-<h1>Pretérito perfecto simple<small>Regular verbs</small></h1><p class="resumen">To say what happened at a specific moment in the finished past.</p><div class="ref"><div class="tbl"><table class="conj"><thead><tr><th></th><th>-ar<small>trabajar</small></th><th>-er / -ir<small>comer / vivir</small></th></tr></thead><tbody><tr><th scope="row">Yo</th><td><span class="r">trabaj</span>-<b>é</b></td><td><span class="r">com</span>-<b>í</b></td></tr><tr><th scope="row">Tú</th><td><span class="r">trabaj</span>-<b>aste</b></td><td><span class="r">com</span>-<b>iste</b></td></tr><tr><th scope="row">Él / Ella / Usted</th><td><span class="r">trabaj</span>-<b>ó</b></td><td><span class="r">com</span>-<b>ió</b></td></tr><tr><th scope="row">Nosotros / Nosotras</th><td><span class="r">trabaj</span>-<b>amos</b></td><td><span class="r">com</span>-<b>imos</b></td></tr><tr><th scope="row">Vosotros / Vosotras</th><td><span class="r">trabaj</span>-<b>asteis</b></td><td><span class="r">com</span>-<b>isteis</b></td></tr><tr><th scope="row">Ellos / Ellas / Ustedes</th><td><span class="r">trabaj</span>-<b>aron</b></td><td><span class="r">com</span>-<b>ieron</b></td></tr></tbody></table><p></p><h3>Watch out</h3>
+<h1>Pretérito perfecto simple<small>Regular verbs</small></h1><p class="resumen">To say what happened at a specific moment in the finished past.</p><a class="solo-tablas" href="tablas-pasados.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Past tenses<small>Conjugation tables</small></span></a><div class="ref"><div class="tbl"><table class="conj"><thead><tr><th></th><th>-ar<small>trabajar</small></th><th>-er / -ir<small>comer / vivir</small></th></tr></thead><tbody><tr><th scope="row">Yo</th><td><span class="r">trabaj</span>-<b>é</b></td><td><span class="r">com</span>-<b>í</b></td></tr><tr><th scope="row">Tú</th><td><span class="r">trabaj</span>-<b>aste</b></td><td><span class="r">com</span>-<b>iste</b></td></tr><tr><th scope="row">Él / Ella / Usted</th><td><span class="r">trabaj</span>-<b>ó</b></td><td><span class="r">com</span>-<b>ió</b></td></tr><tr><th scope="row">Nosotros / Nosotras</th><td><span class="r">trabaj</span>-<b>amos</b></td><td><span class="r">com</span>-<b>imos</b></td></tr><tr><th scope="row">Vosotros / Vosotras</th><td><span class="r">trabaj</span>-<b>asteis</b></td><td><span class="r">com</span>-<b>isteis</b></td></tr><tr><th scope="row">Ellos / Ellas / Ustedes</th><td><span class="r">trabaj</span>-<b>aron</b></td><td><span class="r">com</span>-<b>ieron</b></td></tr></tbody></table><p></p><h3>Watch out</h3>
 <ul>
 <li><b>dar</b> takes <i>-er/-ir</i> endings without accent: di, diste, dio, dimos, disteis, dieron.</li>
 <li><b>ver</b> works the same way: vi, viste, vio, vimos, visteis, vieron.</li>

@@ -975,6 +975,11 @@ def _raices(texto):
 def render_conjugacion(data):
     partes = []
     for b in data["bloques"]:
+        if b.get("pares"):  # formas sueltas (participios irregulares): verbo y su forma
+            filas = "".join(f'<tr><th scope="row">{esc(v)}</th><td><b>{esc(f)}</b></td></tr>' for v, f in b["pares"])
+            partes.append((f"<p>{_raices(b['intro'])}</p>" if b.get("intro") else "")
+                          + f'<table class="conj pares"><tbody>{filas}</tbody></table>')
+            continue
         cols = _fusionar_columnas(b["columnas"])
         cabeceras = ""
         for c in cols:

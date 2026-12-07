@@ -51,11 +51,79 @@ main img, body img { display: block; max-width: 100%; height: auto; margin: 16px
 .temas { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .temas a { background: var(--card); color: var(--secondary); border: 1px solid var(--line); border-radius: 14px; display: block; }
 .temas a small { display: block; font-weight: 400; color: #777; }
+.temas a.solo-tablas, a.solo-tablas { display: flex; align-items: center; gap: 12px; }
+a.solo-tablas small { display: block; font-weight: 400; color: #777; font-size: .85rem; }
+a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary); }
+.ref + a.solo-tablas, .resumen + a.solo-tablas { display: inline-flex; padding: 10px 18px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--line); color: var(--secondary); text-decoration: none; font-weight: 600; min-height: 44px; margin-bottom: 1em; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin: -.2em 0 1em; }
+.acciones a, .acciones button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    background: var(--primary); color: #fff; text-decoration: none; font: inherit; font-weight: 600; border: 0; min-height: 44px; cursor: pointer; }
+.acciones button { background: var(--card); color: var(--secondary); border: 1px solid var(--line); }
+.acciones svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 620px) { .acciones button { display: none; } }
+.tiempo h2 small { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: #777; }
+.tiempo + .tiempo { margin-top: 2.4em; }
+@media (max-width: 480px) { body.tablas .ref .tbl { margin: 0 -14px; } body.tablas table.conj { font-size: .8rem; } body.tablas table.conj th, body.tablas table.conj td { padding: 5px 3px; } }
+@media print {
+    body.tablas > main { display: block !important; }
+    @page { margin: 12mm; }
+    body.tablas { font-size: 10pt; }
+    body.tablas table.conj { break-inside: avoid; font-size: 9.5pt; margin: 4px 0 10px; }
+    body.tablas table.conj th, body.tablas table.conj td { padding: 2px 8px; }
+    body.tablas .no-print { display: none !important; }
+    .tiempo + .tiempo { break-before: page; margin-top: 0; }
+    .tiempo h2 { margin-top: 0; }
+    .tiempo hr { display: none; }
+    .ref .tbl { overflow: visible; }
+}
 """
 
 
 LAPIZ = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
          'stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>')
+
+
+TABLA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+         'stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>')
+BAJAR = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+         'stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>')
+IMPRIMIR = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-8h16v8h-2M6 14h12v7H6z"/></svg>')
+
+# Solo las tablas de los tres pasados, sin teoria, para quien ya sabe las reglas
+# y quiere recordar las formas (Javi, 7 dic 2026). PDF: build_pdfs.py.
+TABLAS_PASADOS = "tablas-pasados"
+PASADOS = [
+    ("Pretérito perfecto compuesto", "he trabajado", ["preterito-perfecto-compuesto"]),
+    ("Pretérito perfecto simple", "trabajé", ["preterito-indefinido-regulares", "preterito-indefinido-irregulares"]),
+    ("Pretérito imperfecto", "trabajaba", ["imperfecto"]),
+]
+
+
+def build_tablas_pasados():
+    secciones = ""
+    for nombre, ejemplo, temas in PASADOS:
+        tablas = ""
+        for tema in temas:
+            conj = render.cargar_conjugacion(tema)
+            if not conj:
+                raise SystemExit(f"falta content/{tema}.conjugacion.json")
+            bloques = [{k: v for k, v in b.items() if k not in ("intro", "nota")} for b in conj["bloques"]]
+            tablas += f'<div class="tbl">{render.render_conjugacion({"titulo": "", "bloques": bloques}).replace("<h2></h2>", "", 1)}</div>'
+        secciones += (f'<section class="tiempo"><h2>{render.esc(nombre)}<small>{render.esc(ejemplo)}</small></h2>'
+                      f'{tablas}</section>')
+    acciones = (f'<div class="acciones no-print"><a href="../pdf/{TABLAS_PASADOS}.pdf" download>{BAJAR}PDF</a>'
+                f'<button onclick="print()" aria-label="Print">{IMPRIMIR}</button></div>')
+    cuerpo = (f'<main class="tablas"><h1>Past tenses<small>Conjugation tables</small></h1>{acciones}'
+              f'<div class="ref">{secciones}</div></main>')
+    return pagina("Past tenses: conjugation tables", cuerpo, ("index.html", "Grammar reference")).replace(
+        "<body>", '<body class="tablas">', 1)
+
+
+def enlace_tablas():
+    return (f'<a class="solo-tablas" href="{TABLAS_PASADOS}.html">{TABLA}'
+            f'<span>Past tenses<small>Conjugation tables</small></span></a>')
 
 
 def pagina(titulo, cuerpo, volver):
@@ -144,6 +212,7 @@ def build_tema(t):
     sub = f'<small>{render.esc(t["sub"])}</small>' if t.get("sub") else ""
     cuerpo = (f'<h1>{render.esc(t["titulo"])}{sub}</h1>'
               + (f'<p class="resumen">{t["resumen"]}</p>' if t.get("resumen") else "")
+              + (enlace_tablas() if t.get("tablas") else "")
               +               f'<div class="ref">{"".join(partes)}</div>'
               + (f'<section class="practica"><h2>Exercises</h2><div>{practica}</div></section>' if practica else ""))
     return pagina(t["titulo"] + (f": {t['sub']}" if t.get("sub") else ""), cuerpo, ("index.html", "Grammar reference"))
@@ -158,7 +227,11 @@ def main():
         with open(ruta, "w", encoding="utf-8") as f:
             f.write(build_tema(t))
         print(f"✅ {ruta}")
-    lista = "".join(
+    ruta = os.path.join(OUT_DIR, f"{TABLAS_PASADOS}.html")
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(build_tablas_pasados())
+    print(f"✅ {ruta}")
+    lista = f"<li>{enlace_tablas()}</li>" + "".join(
         f'<li><a href="{t["slug"]}.html">{render.esc(t["titulo"])}{f'<small>{render.esc(t["sub"])}</small>' if t.get("sub") else ""}</a></li>'
         for t in temas)
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:

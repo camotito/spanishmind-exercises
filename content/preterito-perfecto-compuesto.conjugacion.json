@@ -1,0 +1,144 @@
+{
+ "titulo": "Pretérito perfecto compuesto: forms",
+ "bloques": [
+  {
+   "columnas": [
+    {
+     "verbos": [
+      "trabajar"
+     ],
+     "formas": [
+      [
+       "he trabaj",
+       "ado"
+      ],
+      [
+       "has trabaj",
+       "ado"
+      ],
+      [
+       "ha trabaj",
+       "ado"
+      ],
+      [
+       "hemos trabaj",
+       "ado"
+      ],
+      [
+       "habéis trabaj",
+       "ado"
+      ],
+      [
+       "han trabaj",
+       "ado"
+      ]
+     ],
+     "patron": true,
+     "etiqueta": "-ar"
+    },
+    {
+     "verbos": [
+      "comer"
+     ],
+     "formas": [
+      [
+       "he com",
+       "ido"
+      ],
+      [
+       "has com",
+       "ido"
+      ],
+      [
+       "ha com",
+       "ido"
+      ],
+      [
+       "hemos com",
+       "ido"
+      ],
+      [
+       "habéis com",
+       "ido"
+      ],
+      [
+       "han com",
+       "ido"
+      ]
+     ],
+     "patron": true,
+     "etiqueta": "-er"
+    },
+    {
+     "verbos": [
+      "vivir"
+     ],
+     "formas": [
+      [
+       "he viv",
+       "ido"
+      ],
+      [
+       "has viv",
+       "ido"
+      ],
+      [
+       "ha viv",
+       "ido"
+      ],
+      [
+       "hemos viv",
+       "ido"
+      ],
+      [
+       "habéis viv",
+       "ido"
+      ],
+      [
+       "han viv",
+       "ido"
+      ]
+     ],
+     "patron": true,
+     "etiqueta": "-ir"
+    }
+   ]
+  },
+  {
+   "pares": [
+    [
+     "abrir",
+     "abierto"
+    ],
+    [
+     "decir",
+     "dicho"
+    ],
+    [
+     "escribir",
+     "escrito"
+    ],
+    [
+     "hacer",
+     "hecho"
+    ],
+    [
+     "poner",
+     "puesto"
+    ],
+    [
+     "romper",
+     "roto"
+    ],
+    [
+     "ver",
+     "visto"
+    ],
+    [
+     "volver",
+     "vuelto"
+    ]
+   ]
+  }
+ ]
+}

@@ -244,6 +244,32 @@ main img, body img { display: block; max-width: 100%; height: auto; margin: 16px
 .temas { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .temas a { background: var(--card); color: var(--secondary); border: 1px solid var(--line); border-radius: 14px; display: block; }
 .temas a small { display: block; font-weight: 400; color: #777; }
+.temas a.solo-tablas, a.solo-tablas { display: flex; align-items: center; gap: 12px; }
+a.solo-tablas small { display: block; font-weight: 400; color: #777; font-size: .85rem; }
+a.solo-tablas svg { width: 22px; height: 22px; flex: none; color: var(--primary); }
+.ref + a.solo-tablas, .resumen + a.solo-tablas { display: inline-flex; padding: 10px 18px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--line); color: var(--secondary); text-decoration: none; font-weight: 600; min-height: 44px; margin-bottom: 1em; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin: -.2em 0 1em; }
+.acciones a, .acciones button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    background: var(--primary); color: #fff; text-decoration: none; font: inherit; font-weight: 600; border: 0; min-height: 44px; cursor: pointer; }
+.acciones button { background: var(--card); color: var(--secondary); border: 1px solid var(--line); }
+.acciones svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 620px) { .acciones button { display: none; } }
+.tiempo h2 small { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: #777; }
+.tiempo + .tiempo { margin-top: 2.4em; }
+@media (max-width: 480px) { body.tablas .ref .tbl { margin: 0 -14px; } body.tablas table.conj { font-size: .8rem; } body.tablas table.conj th, body.tablas table.conj td { padding: 5px 3px; } }
+@media print {
+    body.tablas > main { display: block !important; }
+    @page { margin: 12mm; }
+    body.tablas { font-size: 10pt; }
+    body.tablas table.conj { break-inside: avoid; font-size: 9.5pt; margin: 4px 0 10px; }
+    body.tablas table.conj th, body.tablas table.conj td { padding: 2px 8px; }
+    body.tablas .no-print { display: none !important; }
+    .tiempo + .tiempo { break-before: page; margin-top: 0; }
+    .tiempo h2 { margin-top: 0; }
+    .tiempo hr { display: none; }
+    .ref .tbl { overflow: visible; }
+}
 </style>
 </head>
 <body>

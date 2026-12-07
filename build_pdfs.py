@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Genera out/pdf/<tema>-conjugacion.pdf (tablas de conjugacion) y
-out/pdf/<tema>-teoria.pdf (hoja de teoria) para cada tema que los tenga.
+out/pdf/<tema>-teoria.pdf (hoja de teoria) para cada tema que los tenga,
+y out/pdf/tablas-pasados.pdf (solo las tablas de los tres pasados).
 
 Usa Chrome sin ventana sobre out/<tema>.html con el panel abierto (el CSS de
 impresion de render.py deja solo las tablas). Hay que correrlo en local tras
@@ -54,6 +55,14 @@ def main():
                  "--no-pdf-header-footer", f"--print-to-pdf={destino}", f"file://{tmp_html}"],
                 check=True, capture_output=True)
         print(f"✅ {destino}")
+
+    # solo las tablas de los tres pasados (referencia gramatical)
+    destino = os.path.join(OUT, "pdf", "tablas-pasados.pdf")
+    subprocess.run(
+        ["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+         f"--print-to-pdf={destino}", f"file://{os.path.join(OUT, 'referencia', 'tablas-pasados.html')}"],
+        check=True, capture_output=True)
+    print(f"✅ {destino}")
 
 
 if __name__ == "__main__":
