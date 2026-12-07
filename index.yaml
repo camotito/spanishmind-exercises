@@ -333,6 +333,17 @@
   tiempos_permitidos: ["presente de indicativo"]
   grafico: none
 
+- tema: para-o-a
+  etapa: obligation
+  titulo: "para, a or nothing"
+  descripcion_gramatical: "para + infinitivo (finalidad) frente a a + infinitivo (ir a, aprender a) y verbos sin preposición (querer, poder, necesitar)"
+  unidad_libro: null
+  forma_verbal: null
+  depende_de: [tengo-que-vs-debo]
+  ejercicios_permitidos: [T5, T8]
+  tiempos_permitidos: ["presente de indicativo"]
+  grafico: none
+
 - tema: modales-escribir-yo
   etapa: present-basics
   titulo: "Escribe: quiero, puedo, necesito, voy a, intento"

@@ -216,6 +216,12 @@
   "punto": "algun-ninguno-cualquier"
  },
  {
+  "slug": "para-o-a",
+  "titulo": "para + verb",
+  "sub": "",
+  "punto": "para-infinitivo"
+ },
+ {
   "slug": "preterito-perfecto-simple-regulares",
   "titulo": "Pretérito perfecto simple",
   "sub": "Regular verbs",

@@ -1,0 +1,187 @@
+{
+  "tema": "para-o-a",
+  "titulo": "para, a or nothing",
+  "descripcion_gramatical": "para + infinitivo (finalidad) frente a a + infinitivo (ir a, aprender a) y verbos sin preposición (querer, poder, necesitar)",
+  "ejercicios": [
+    {
+      "tipologia": "T5",
+      "enunciado": "para or a?",
+      "items": [
+        {
+          "texto_enunciado": "Trabajo (para/a) vivir.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I work to live."
+        },
+        {
+          "texto_enunciado": "Voy (para/a) estudiar esta noche.",
+          "solucion_correcta": [
+            "a"
+          ],
+          "traduccion": "I'm going to study tonight."
+        },
+        {
+          "texto_enunciado": "Necesito dinero (para/a) comprar un coche.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I need money to buy a car."
+        },
+        {
+          "texto_enunciado": "Aprendo (para/a) cocinar con mi abuela.",
+          "solucion_correcta": [
+            "a"
+          ],
+          "traduccion": "I'm learning to cook with my grandmother."
+        },
+        {
+          "texto_enunciado": "No tengo tiempo (para/a) cocinar.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I don't have time to cook."
+        },
+        {
+          "texto_enunciado": "Es demasiado tarde (para/a) cenar.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "It's too late to have dinner."
+        },
+        {
+          "texto_enunciado": "¿Vas (para/a) venir a la fiesta?",
+          "solucion_correcta": [
+            "a"
+          ],
+          "traduccion": "Are you going to come to the party?"
+        },
+        {
+          "texto_enunciado": "Hace demasiado frío (para/a) ir a la playa.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "It's too cold to go to the beach."
+        },
+        {
+          "texto_enunciado": "Necesito gafas (para/a) leer.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I need glasses to read."
+        },
+        {
+          "texto_enunciado": "Mi hijo aprende (para/a) nadar.",
+          "solucion_correcta": [
+            "a"
+          ],
+          "traduccion": "My son is learning to swim."
+        },
+        {
+          "texto_enunciado": "No gano lo suficiente (para/a) vivir en el centro.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I don't earn enough to live downtown."
+        },
+        {
+          "texto_enunciado": "Llamo al restaurante (para/a) reservar una mesa.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I'm calling the restaurant to make a reservation."
+        },
+        {
+          "texto_enunciado": "Mañana voy (para/a) trabajar en casa.",
+          "solucion_correcta": [
+            "a"
+          ],
+          "traduccion": "Tomorrow I'm going to work from home."
+        },
+        {
+          "texto_enunciado": "Estoy demasiado cansado (para/a) salir.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I'm too tired to go out."
+        }
+      ]
+    },
+    {
+      "tipologia": "T8",
+      "enunciado": "Write para or a. If nothing goes there, leave it empty.",
+      "items": [
+        {
+          "texto_enunciado": "Quiero _____ descansar.",
+          "solucion_correcta": [
+            "ø"
+          ],
+          "traduccion": "I want to rest."
+        },
+        {
+          "texto_enunciado": "Tengo mucho tiempo _____ estudiar.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I have a lot of time to study."
+        },
+        {
+          "texto_enunciado": "Voy _____ estudiar.",
+          "solucion_correcta": [
+            "a"
+          ],
+          "traduccion": "I'm going to study."
+        },
+        {
+          "texto_enunciado": "Leo en el sofá _____ descansar.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I read on the couch to rest."
+        },
+        {
+          "texto_enunciado": "Necesito _____ trabajar mañana.",
+          "solucion_correcta": [
+            "ø"
+          ],
+          "traduccion": "I need to work tomorrow."
+        },
+        {
+          "texto_enunciado": "Estudio español _____ hablar con mis vecinos.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I study Spanish to talk to my neighbors."
+        },
+        {
+          "texto_enunciado": "Aprendo _____ tocar la guitarra.",
+          "solucion_correcta": [
+            "a"
+          ],
+          "traduccion": "I'm learning to play the guitar."
+        },
+        {
+          "texto_enunciado": "No puedo _____ venir hoy.",
+          "solucion_correcta": [
+            "ø"
+          ],
+          "traduccion": "I can't come today."
+        },
+        {
+          "texto_enunciado": "Ahorro dinero _____ viajar.",
+          "solucion_correcta": [
+            "para"
+          ],
+          "traduccion": "I save money to travel."
+        },
+        {
+          "texto_enunciado": "Tengo que _____ llamar a mi madre.",
+          "solucion_correcta": [
+            "ø"
+          ],
+          "traduccion": "I have to call my mother."
+        }
+      ]
+    }
+  ]
+}

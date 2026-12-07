@@ -101,6 +101,12 @@
   resumen: "Three ways to say <i>any</i>."
   punto: algun-ninguno-cualquier
   teoria: [ref-algun-ningun-cualquier]
+- slug: para-o-a
+  titulo: "para + verb"
+  resumen: "When English <i>to</i> means <i>in order to</i>, Spanish says <b>para</b>."
+  punto: para-infinitivo
+  teoria: [ref-para-o-a]
+  practica: [para-o-a]
 - slug: preterito-perfecto-simple-regulares
   titulo: "Pretérito perfecto simple"
   sub: "Regular verbs"
