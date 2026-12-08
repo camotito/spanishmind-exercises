@@ -501,6 +501,139 @@
      "traduccion": "My friend can't stay long."
     }
    ]
+  },
+  {
+   "tipologia": "T5",
+   "enunciado": "Choose the correct word.",
+   "una_a_una": true,
+   "items": [
+    {
+     "texto_enunciado": "Suelo levantar(me/se) a las siete.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "I usually get up at seven."
+    },
+    {
+     "texto_enunciado": "Mi hermana (se/te) suele duchar por la noche.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My sister usually showers at night."
+    },
+    {
+     "texto_enunciado": "¿(Te/Se) sueles despertar temprano?",
+     "solucion_correcta": [
+      "Te"
+     ],
+     "traduccion": "Do you usually wake up early?"
+    },
+    {
+     "texto_enunciado": "Mis padres (me/se) llaman Ana y Luis.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My parents' names are Ana and Luis."
+    },
+    {
+     "texto_enunciado": "Mi novia (me/se) llama por la noche.",
+     "solucion_correcta": [
+      "me"
+     ],
+     "traduccion": "My girlfriend calls me at night."
+    },
+    {
+     "texto_enunciado": "Mi amigo quiere quedar(se/me) en Londres.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My friend wants to stay in London."
+    },
+    {
+     "texto_enunciado": "¿Vas a mudar(te/se) a España?",
+     "solucion_correcta": [
+      "te"
+     ],
+     "traduccion": "Are you going to move to Spain?"
+    },
+    {
+     "texto_enunciado": "(Lo/Se) veo los domingos.",
+     "solucion_correcta": [
+      "Lo"
+     ],
+     "traduccion": "I see him on Sundays."
+    },
+    {
+     "texto_enunciado": "Mi amiga no (se/me) siente bien hoy.",
+     "solucion_correcta": [
+      "se"
+     ],
+     "traduccion": "My friend doesn't feel well today."
+    }
+   ]
+  },
+  {
+   "tipologia": "T4",
+   "enunciado": "Write the missing part in Spanish.",
+   "una_a_una": true,
+   "items": [
+    {
+     "texto_enunciado": "Mi hermano _____ (mudarse) a Valencia en marzo.",
+     "solucion_correcta": [
+      "se muda"
+     ],
+     "traduccion": "My brother is moving to Valencia in March."
+    },
+    {
+     "texto_enunciado": "Los domingos _____ (despertarse) tarde.",
+     "solucion_correcta": [
+      "me despierto"
+     ],
+     "traduccion": "On Sundays I wake up late."
+    },
+    {
+     "texto_enunciado": "Suelo _____ (ducharse) por la mañana.",
+     "solucion_correcta": [
+      "ducharme"
+     ],
+     "traduccion": "I usually shower in the morning."
+    },
+    {
+     "texto_enunciado": "¿A qué hora _____ (levantarse) tu hermana?",
+     "solucion_correcta": [
+      "se levanta"
+     ],
+     "traduccion": "What time does your sister get up?"
+    },
+    {
+     "texto_enunciado": "Creo que mi amigo no _____ (sentirse) bien.",
+     "solucion_correcta": [
+      "se siente"
+     ],
+     "traduccion": "I think my friend doesn't feel well."
+    },
+    {
+     "texto_enunciado": "Mis amigos van a _____ (quedarse) en casa.",
+     "solucion_correcta": [
+      "quedarse"
+     ],
+     "traduccion": "My friends are going to stay at home."
+    },
+    {
+     "texto_enunciado": "Tengo ganas de _____ (quedarse) en la cama.",
+     "solucion_correcta": [
+      "quedarme"
+     ],
+     "traduccion": "I feel like staying in bed."
+    },
+    {
+     "texto_enunciado": "¿_____ (mudarse) a Madrid?",
+     "solucion_correcta": [
+      "Te mudas/Se muda/Se mudan"
+     ],
+     "traduccion": "Are you moving to Madrid?"
+    }
+   ]
   }
  ]
 }
