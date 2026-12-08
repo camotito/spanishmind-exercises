@@ -292,7 +292,6 @@ input.hueco:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
     font: 800 14px/20px system-ui, sans-serif; letter-spacing: .2em; }
 .pasos .comprobar button { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; }
 .paso.fin { gap: 28px; align-items: center; }
-button.siguiente-ej { min-width: 72px; min-height: 52px; border-radius: 14px; font-size: 1.3rem; background: var(--ok); }
 .pasos > .enunciado { font-weight: 400; font-size: .92rem; color: #8a8a8a; }
 body.en-pasos button.ghost.btn-teoria { animation: none; }
 @media (max-width: 620px) {
@@ -302,8 +301,38 @@ body.en-pasos button.ghost.btn-teoria { animation: none; }
     body.en-pasos .pasos > .enunciado { padding-right: 52px; min-height: 44px; }
     body.en-pasos button.ghost.btn-teoria { width: 40px; height: 40px; font-size: 1.1rem; top: 12px; right: 12px; box-shadow: none; }
 }
-.fin-ok { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 0 auto;
-    border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; }
+.paso.fin { justify-content: center; min-height: 60vh; }
+.fin-ok { position: relative; display: flex; align-items: center; justify-content: center; width: 112px; height: 112px; margin: 0 auto;
+    border-radius: 50%; background: var(--ok); color: #fff; box-shadow: 0 10px 30px rgba(79,121,66,.35); }
+.fin-ok svg.check { width: 56px; height: 56px; }
+.fin-ok svg.check path { stroke-dasharray: 40; stroke-dashoffset: 40; }
+.fin-ok i { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%;
+    background: var(--accent); opacity: 0; }
+.fin-ok i:nth-child(even) { background: var(--ok); width: 8px; height: 8px; margin: -4px; }
+.fin-msg { margin: 0; font-size: 1.9rem; font-weight: 700; color: var(--ok); opacity: 0; }
+button.volver-ej { position: relative; width: 64px; height: 64px; padding: 0; border-radius: 50%; background: var(--ok);
+    display: flex; align-items: center; justify-content: center; opacity: 0; }
+button.volver-ej svg.icono { width: 26px; height: 26px; }
+button.volver-ej svg.anillo { position: absolute; inset: -6px; width: 76px; height: 76px; transform: rotate(-90deg); pointer-events: none; }
+button.volver-ej svg.anillo circle { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round;
+    stroke-dasharray: 226; stroke-dashoffset: 226; }
+.fin.celebra .fin-ok { animation: fin-pop .5s cubic-bezier(.3,1.6,.5,1) both; }
+.fin.celebra .fin-ok svg.check path { animation: fin-trazo .4s .3s ease-out forwards; }
+.fin.celebra .fin-ok i { animation: fin-chispa .9s .25s ease-out both; }
+.fin.celebra .fin-msg { animation: fin-sube .5s .45s ease-out forwards; }
+.fin.celebra button.volver-ej { animation: fin-sube .4s .8s ease-out forwards; }
+.fin.celebra button.volver-ej svg.anillo circle { animation: fin-cuenta var(--espera, 8s) 1s linear forwards; }
+@keyframes fin-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes fin-trazo { to { stroke-dashoffset: 0; } }
+@keyframes fin-chispa { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); }
+    100% { opacity: 0; transform: rotate(var(--a)) translateY(-90px) scale(.4); } }
+@keyframes fin-sube { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fin-cuenta { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .fin.celebra .fin-ok, .fin.celebra .fin-ok i { animation: none; }
+    .fin.celebra .fin-ok svg.check path { animation: none; stroke-dashoffset: 0; }
+    .fin.celebra .fin-msg, .fin.celebra button.volver-ej { animation: none; opacity: 1; }
+}
 .sacude { animation: sacude .35s; }
 @keyframes sacude { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .sacude { animation: none; } .pasos .progreso span { transition: none; } }
@@ -423,7 +452,7 @@ function enviarResultados(sec){
 }
 function mostrarPaso(sec, i){
   const pasos = pasosDe(sec), n = pasos.length - 1;
-  if (i === n) enviarResultados(sec);
+  if (i === n) { enviarResultados(sec); celebrar(sec); }
   pasos.forEach((p, k) => { p.hidden = k !== i; });
   sec.querySelector('.progreso span').style.width = (100 * i / n) + '%';
   if (i < n) siguienteHueco(pasos[i], true);
@@ -438,10 +467,17 @@ function siguienteHueco(paso, foco){
   if (h.tagName === 'INPUT' && foco !== false && !paso.closest('.page[hidden]')) h.focus();
   return true;
 }
-// al terminar un ejercicio: el siguiente del tema, o la portada si era el ultimo
-function siguienteEjercicio(){
-  const total = document.querySelectorAll('.page').length;
-  if (currentPage < total - 1) showPage(currentPage + 1); else location.href = '/' + location.search;
+// al terminar un ejercicio: pantalla de celebracion y, tras un rato o con el boton, vuelta al indice
+const ESPERA_FIN = 8000;
+function volverIndice(){ location.href = '/' + location.search; }
+function celebrar(sec){
+  const fin = sec.querySelector('.paso.fin');
+  const fallos = Object.values(sec._fallos || {}).some(f => f.primera);
+  fin.querySelector('.fin-msg').textContent = fallos ? ['¡Muy bien!', '¡Genial!', '¡Bien hecho!'][Math.floor(Math.random() * 3)] : '¡Perfecto!';
+  fin.style.setProperty('--espera', (ESPERA_FIN / 1000) + 's');
+  fin.classList.remove('celebra'); void fin.offsetWidth; fin.classList.add('celebra');
+  clearTimeout(sec._vuelta);
+  sec._vuelta = setTimeout(volverIndice, ESPERA_FIN + 1000);
 }
 // frase fallada: vuelve al final del ejercicio, limpia (como mucho dos veces)
 const originales = new WeakMap();
@@ -817,12 +853,22 @@ def render_paso(item, n):
             f'{"".join(controles)}{seguir}</div>')
 
 
+CHISPAS = "".join(f'<i style="--a:{a}deg"></i>' for a in range(0, 360, 30))
+FIN_OK = (f'<span class="fin-ok" role="img" aria-label="Done">{CHISPAS}'
+          '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" '
+          'stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>')
+FIN_BOTON = ('<svg class="anillo" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36"/></svg>'
+             '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/>'
+             '<rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/>'
+             '<rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>')
+
+
 def render_pasos(items, enunciado, header):
     pasos = "".join(render_paso(it, i) for i, it in enumerate(items, start=1))
     return (f'<section class="ejercicio pasos" data-nv="{esc(enunciado)}">{header}'
             f'<div class="progreso" aria-hidden="true"><span></span></div>{pasos}'
-            f'<div class="paso fin" hidden><span class="fin-ok" role="img" aria-label="Done">&#10003;</span>'
-            f'<button class="siguiente-ej" onclick="siguienteEjercicio()" aria-label="Next exercise">&rarr;</button></div>'
+            f'<div class="paso fin" hidden>{FIN_OK}<p class="fin-msg" aria-live="polite"></p>'
+            f'<button class="volver-ej" onclick="volverIndice()" aria-label="Back to exercises">{FIN_BOTON}</button></div>'
             f'</section>')
 
 
